@@ -14,7 +14,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Given an even probability density on the line, in which Euclidean dimensions does its characteristic function define a positive semidefinite radial kernel? We give sufficient tail conditions under which the quadratic exponential tilt has a finite endpoint in every dimension $d\ge2$. These endpoints decrease strictly to $-\infty$, so every finite dimension occurs as an exact cutoff. The Jacobi theta density of the Riemann Xi function satisfies the conditions. For the quartic density proportional to $\exp(-r^4+\lambda r^2)$, the endpoint in dimension $2m+1$ is minus twice the largest zero of the physicists' Hermite polynomial $H_m$. We deduce $E_d/\sqrt d\to-2$ and give the exact motion of the spectral zero between adjacent odd and even endpoints. For Xi the corresponding motion has been certified on 24 heat-parameter intervals.
+Given an even probability density on the line, in which Euclidean dimensions does its characteristic function define a positive semidefinite radial kernel? We give sufficient tail conditions under which the quadratic exponential tilt has a finite endpoint in every dimension $d\ge2$. These endpoints decrease strictly to $-\infty$, so every finite dimension occurs as an exact cutoff. The Jacobi theta density of the Riemann Xi function satisfies the conditions. For the quartic density proportional to $\exp(-r^4+\lambda r^2)$, the endpoint in dimension $2m+1$ ($m\ge1$) is minus twice the largest zero of the physicists' Hermite polynomial $H_m$. A Lean proof verifies the finite Gram criterion on both sides of this quartic endpoint. We deduce $E_d/\sqrt d\to-2$ and give the exact motion of the spectral zero between adjacent odd and even endpoints. For Xi the corresponding motion has been certified on 24 heat-parameter intervals.
 \end{abstract}
 
 \section{The dimension question}
@@ -145,6 +145,20 @@ The Xi rate $E_d/\sqrt d$ or any alternative high-dimensional scaling remains to
 \href{\fixed/d46-d57-replay.txt}{next six pairs} use the pinned
 \href{\fixed/requirements.txt}{Python requirements}. From that revision's
 \texttt{paper-ii} directory, run \texttt{python d10\_spectral\_global.py} with assertions enabled. The general theorem and quartic calculation have analytic proofs. This draft awaits independent mathematical review.
+
+\paragraph{Formal verification of the quartic cutoff.}
+For $m\ge1$, the
+\href{https://github.com/iqwalker-debug/xi-positive-definiteness-/blob/1835e3abb468ecae49e6d69ec5ab698594897488/heat-dimension-companion/verification/QuarticGramCutoff.lean}{Lean theorem \texttt{quartic\_gram\_iff}}
+proves $\lambda\in A_{2m+1}$ if and only if $\lambda\le-2z_m$ for the normalized quartic kernel.
+In particular, equality is admissible. For every $\lambda>-2z_m$,
+\texttt{quartic\_negative\_witness} proves the existence of finitely many points $v_i\in\R^{2m+1}$ and real coefficients $c_i$ for which
+\[
+  \sum_{i,j}c_ic_j F_\lambda(\|v_i-v_j\|)<0.
+\]
+The converse uses Michael R. Douglas's formalization of Bochner's theorem.
+The \href{https://github.com/iqwalker-debug/xi-positive-definiteness-/tree/1835e3abb468ecae49e6d69ec5ab698594897488/heat-dimension-companion/verification}{verification directory}
+contains the pinned dependencies, replay script, and axiom report for Lean 4.28.0.
+The general endpoint theorem and its Xi specialization are presented with their analytic proofs.
 
 \paragraph{Provenance.} The author developed the Xi research program with AI assistance. ChatGPT assisted in formulating and drafting this companion and checking the quartic calculation. The Xi ordering proof and the finite certificates are shared with the revised Paper II. Priority for the general formulation and the quartic endpoint interpretation has not been established.
 
