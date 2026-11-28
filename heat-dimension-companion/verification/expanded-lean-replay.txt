@@ -1,5 +1,9 @@
-Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
-Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib 6dc31c12d6ffdc9a63ebddee67264ea348cc06f8
+Douglas Bochner 3576537112413586da071d1aaf450fd109abe92d
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+Checking Bochner/PositiveDefinite
+Checking Bochner/FejerPD
+Checking Bochner/Main
 Checking HeatChecks
 'HeatChecks.rodrigues' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeatChecks.ray_nonneg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -45,4 +49,7 @@ Checking QuarticDimension
 'HeatChecks.quartic_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeatChecks.odd_spectralSet' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeatChecks.spectral_dimension_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
-All twelve modules passed.
+Checking QuarticGramCutoff
+'HeatChecks.quartic_gram_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatChecks.quartic_negative_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+All thirteen companion modules and three Bochner modules passed.

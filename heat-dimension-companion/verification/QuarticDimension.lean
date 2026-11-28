@@ -52,10 +52,10 @@ theorem spectralSet_antitone : Antitone spectralSet := by
   let drop (x : Space (d+1)) : Space d := WithLp.toLp 2 (fun i => x i.succ)
   let embed (t : Space d) : Space (d+1) := WithLp.toLp 2 (Fin.cons (0:ℝ) (fun i => t i))
   have hd : Measurable drop := by
-    apply (EuclideanSpace.measurableEquiv (Fin d)).symm.measurable.comp
+    apply (MeasurableEquiv.toLp 2 (Fin d → ℝ)).measurable.comp
     apply measurable_pi_lambda
     intro i
-    exact (measurable_pi_apply i.succ).comp (EuclideanSpace.measurableEquiv (Fin (d+1))).measurable
+    exact (measurable_pi_apply i.succ).comp (MeasurableEquiv.toLp 2 (Fin (d+1) → ℝ)).symm.measurable
   have norm_embed (t : Space d) : ‖embed t‖ = ‖t‖ := by
     apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1
     simp [embed, EuclideanSpace.norm_sq_eq, Fin.sum_univ_succ]

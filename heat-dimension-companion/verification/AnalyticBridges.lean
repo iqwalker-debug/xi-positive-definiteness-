@@ -73,7 +73,7 @@ theorem laplace_lower (μ : Measure ℝ) [IsFiniteMeasure μ] (hne : μ ≠ 0)
   have all := setIntegral_le_integral (s := Iic (n:ℝ)) (hi x hx)
       (Eventually.of_forall fun t => (Real.exp_pos (-t*x)).le)
   have h := mul_le_mul_of_nonneg_left (low.trans all) (Real.exp_pos ((n:ℝ)*x)).le
-  rwa [← mul_assoc, ← Real.exp_add, neg_mul, add_neg_cancel, Real.exp_zero, one_mul] at h
+  rwa [smul_eq_mul, mul_comm (μ.real _) _, ← mul_assoc, ← Real.exp_add, neg_mul, add_neg_cancel, Real.exp_zero, one_mul] at h
 
 theorem no_superexp_laplace (μ : Measure ℝ) [IsFiniteMeasure μ] (hne : μ ≠ 0)
     (g : ℝ → ℝ) (hi : ∀ x ≥ (0:ℝ), Integrable (fun t : ℝ => Real.exp (-t*x)) μ)

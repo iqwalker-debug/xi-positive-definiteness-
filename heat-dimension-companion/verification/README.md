@@ -1,6 +1,6 @@
 # Companion manuscript verification
 
-Lean 4.24.0, Mathlib commit f897ebcf72cd16f89ab4577d0c826cd14afaafc7. The expanded replay builds the following files from source and prints the axiom dependencies of the principal results.
+Lean 4.28.0, Mathlib commit `6dc31c12d6ffdc9a63ebddee67264ea348cc06f8`, and Michael R. Douglas’s Bochner formalization at commit `3576537112413586da071d1aaf450fd109abe92d`. The expanded replay builds the following files from source and prints the axiom dependencies of the principal results.
 
 | File | Verified statement |
 | --- | --- |
@@ -16,10 +16,9 @@ Lean 4.24.0, Mathlib commit f897ebcf72cd16f89ab4577d0c826cd14afaafc7. The expand
 | QuarticSpectrum | For every order and heat parameter, a Gaussian bound gives integrability of the Hermite spectral numerator in any finite dimension. |
 | QuarticMarginal | Integrating over each pair of transverse coordinates gives the previous-order numerator times π. Iteration proves the complete axis identity with its normalization and gives the exact odd-dimensional endpoint for finite positive spectral representation. |
 | QuarticDimension | Projection makes the concrete spectral parameter sets nested. Their odd-dimensional sets are exactly the stated half-lines, and their suprema divided by √d tend to −2 over all dimensions. Below and at each odd endpoint every finite real Gram form of the normalized kernel is nonnegative. |
+| QuarticGramCutoff | For each odd dimension at least three, the normalized quartic kernel has nonnegative real finite Gram forms exactly on the closed half-line ending at minus twice the largest physicists’ Hermite zero. Every larger heat parameter admits a finite point configuration and real coefficients with strictly negative quadratic form. |
 
-For the quartic family the odd endpoint and both-parity asymptotic now refer to positive spectral measures for the actual normalized transform. Both the Fourier identification and integrability of its signed density are derived in Lean. The Gram inequality on the admissible side is verified. On the excluded side the Lean theorem rules out every finite positive spectral measure. Interpreting this exclusion as existence of a negative finite Gram form uses the necessity direction of classical Bochner’s theorem externally. The scaling result concerns suprema and does not assert a formula for each even-dimensional endpoint.
-
-The upstream [Bochner formalization](https://github.com/mrdouglasny/bochner/blob/58405ecd328cf8383a1c0b53d37605fe61a0b3f6/Bochner/Main.lean) supplies a potential source for the converse. That revision targets Lean 4.33.0-rc1. The companion replay uses Lean 4.24.0 and does not import that project.
+The reverse implication uses [Douglas’s finite-dimensional Bochner theorem](https://github.com/mrdouglasny/bochner/blob/3576537112413586da071d1aaf450fd109abe92d/Bochner/Main.lean). The replay compiles the three upstream source modules. The companion proves normalization at zero and decomposes a complex Gram form into the sum of its real and imaginary coefficient forms. Bochner then gives a positive measure, so the established spectral cutoff applies. The witness theorem is existential. The all-dimensional limit concerns suprema.
 
 The general theorem still requires the concrete spectral construction for the general class of densities, the spherical marginal law for downward closure, finite endpoint existence, and Bernstein’s representation implication. The Xi application also requires the all-order differentiated theta bounds and parameter-uniform Schwartz estimates.
 
@@ -27,11 +26,15 @@ Arb at 256 and 512 bits checks the quartic Hermite recurrence through order 64. 
 
 ## Replay
 
-From the pinned Mathlib checkout, install its Lean toolchain and run `lake exe cache get` to populate compiled dependencies. Run the following with Lake on the search path. The script checks the Mathlib commit, uses a fresh output directory and puts that directory first when resolving project imports.
+Use the pinned Mathlib revision and its Lean toolchain. Populate the Mathlib cache before running the verification script. The second argument is optional and accepts an existing checkout of the pinned Bochner revision. Without it, the script fetches that revision into its temporary build directory.
 
 ```sh
+git -C /path/to/mathlib checkout 6dc31c12d6ffdc9a63ebddee67264ea348cc06f8
+(cd /path/to/mathlib && lake exe cache get)
 /path/to/verification/replay-lean.sh /path/to/mathlib
 ```
+
+The script compiles the upstream and companion sources into one fresh output directory. It checks that both final quartic Gram declarations depend only on `propext`, `Classical.choice` and `Quot.sound`. The earlier Lean 4.24 spectral-only replay is preserved in [commit 552d6bc](https://github.com/iqwalker-debug/xi-positive-definiteness-/tree/552d6bc6114e1c1fe06eb12b3fc494cd0464049a/heat-dimension-companion/verification).
 
 With Python 3.12 and python-flint==0.9.0 installed, run `python quartic_arb.py` with assertions enabled. For the Xi replay use the repository's paper-ii requirements, then run from paper-ii:
 

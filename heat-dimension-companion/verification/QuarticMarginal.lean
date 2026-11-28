@@ -131,13 +131,13 @@ theorem quartic_axis (m : ℕ) (l Z t : ℝ) :
       · exact (BoundedContinuousFunction.innerProbChar t).continuous.comp (continuous_apply _)
     · filter_upwards with v
       simp [T, hp]
-  have move := (EuclideanSpace.volume_preserving_measurableEquiv (Fin (2*m+1))).integral_comp' T
-  have idT (v : QuarticSpace m) : T ((EuclideanSpace.measurableEquiv _) v) =
+  have move := (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin (2*m+1))).integral_comp' T
+  have idT (v : QuarticSpace m) : T ((MeasurableEquiv.toLp 2 (Fin (2*m+1) → ℝ)).symm v) =
       (quarticQ m l (‖v‖^2)/(π^m*Z)) • BoundedContinuousFunction.innerProbChar
         (t • EuclideanSpace.single 0 1) v := by
     simp [T,sqsum,phase,EuclideanSpace.norm_sq_eq, Real.norm_eq_abs,
       BoundedContinuousFunction.innerProbChar_apply,real_inner_smul_right,
-      EuclideanSpace.inner_single_right,EuclideanSpace.measurableEquiv]
+      EuclideanSpace.inner_single_right,MeasurableEquiv.toLp]
   simp_rw [idT] at move
   rw [signedTransform, move, peel T hT]
   unfold quarticProfile signedTransform
