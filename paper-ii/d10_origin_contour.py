@@ -19,7 +19,7 @@ def enclose(numerator, denominator, bits, dimension=10):
     ctx.prec = bits
     pi = arb.pi()
     lam = arb(numerator)/denominator
-    assert -45 <= lam <= 0 and dimension in range(10, 45, 2)
+    assert -65 <= lam <= 0 and dimension in range(10, 61, 2)
     height = arb(1)/4
     end = 3
     first_omitted = 12
@@ -33,8 +33,8 @@ def enclose(numerator, denominator, bits, dimension=10):
             theta += (-x).exp()*x*(2*x-3)
         return (lam*z*z+z/2).exp()*theta/z**dimension
 
-    integral = acb.integral(integrand, 0, end, abs_tol=arb(2)**-100,
-                            rel_tol=arb(2)**-100).real
+    integral = acb.integral(integrand, 0, end, abs_tol=arb(2)**-165,
+                            rel_tol=arb(2)**-165).real
     # A=Re X >= 2 exp(2u)n^2; |X|<=2A. Hence the polynomial
     # prefactor times exp(-A/2) is <= 8*(4/e)^2 + 6*(2/e) < 32.
     e = arb(1).exp()
