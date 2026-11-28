@@ -19,7 +19,7 @@ def enclose(numerator, denominator, bits, dimension=10):
     ctx.prec = bits
     pi = arb.pi()
     lam = arb(numerator)/denominator
-    assert -4 <= lam <= 0 and dimension in (10, 12)
+    assert -10 <= lam <= 0 and dimension in (10, 12, 14, 16, 18)
     height = arb(1)/4
     end = 3
     first_omitted = 12
