@@ -1,0 +1,31 @@
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking HeatChecks
+'HeatChecks.rodrigues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatChecks.ray_nonneg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatChecks.moving_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatChecks.positive_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatChecks.endpoints_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatChecks.quartic_sign_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatChecks.squared_radius_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatChecks.quartic_order_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HermiteRoots
+'HeatChecks.quartic_endpoint_all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatChecks.outer_band_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatChecks.quartic_uniform_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HermiteScale
+'HeatChecks.Zscale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatChecks.dimension_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AnalyticBridges
+'HeatChecks.positive_line_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatChecks.no_superexp_laplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatChecks.projected_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatChecks.endpoint_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking XiDecay
+'HeatChecks.theta_supergaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatChecks.xi_no_laplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FourierGram
+'HeatChecks.cosine_spectral_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RadialWalk
+'HeatChecks.radial_two_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+All seven modules passed.
