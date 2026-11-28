@@ -1,6 +1,6 @@
 # Positive-Definiteness Endpoints of Heat-Deformed Riemann Xi Kernels
 
-[Paper II](Paper-II.pdf) by Ian Walker is a working draft awaiting human review. Theorem 5 gives exact endpoints for odd dimensions 3 through 27. The next odd-dimensional case in Conjecture 6 is 29. The paper gives bounds on even-dimensional endpoints.
+[Paper II](Paper-II.pdf) by Ian Walker is a working draft awaiting human review. Theorem 5 gives exact endpoints for odd dimensions 3 through 27. The next odd-dimensional case in Conjecture 6 is 29. Section 6 gives a codimension-one projection lemma and applies it to determine the exact admissible half-lines in dimensions ten and twelve. The D12 endpoint lies strictly between −2.727315988 and −2.727315987. Run `python d10_spectral_global.py` in this directory to replay both applications at 512 and 768 bits. These even-dimensional endpoint results use Arb and the analytic projection proof.
 
 ## Reproduce the numerical certificates
 
