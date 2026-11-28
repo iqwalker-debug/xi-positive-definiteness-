@@ -28,4 +28,21 @@ Checking FourierGram
 'HeatChecks.cosine_spectral_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking RadialWalk
 'HeatChecks.radial_two_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
-All seven modules passed.
+Checking SpectralSign
+'HeatChecks.positive_rep_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RadialSpectrum
+'HeatChecks.radial_transform_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatChecks.radial_rep_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QuarticSpectrum
+'HeatChecks.quarticQ_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatChecks.quartic_spectral_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QuarticMarginal
+'HeatChecks.quartic_transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatChecks.quartic_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatChecks.normalized_quartic_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QuarticDimension
+'HeatChecks.quartic_profile_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatChecks.quartic_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatChecks.odd_spectralSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeatChecks.spectral_dimension_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+All twelve modules passed.

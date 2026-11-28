@@ -10,10 +10,10 @@ echo "Mathlib $pin"
 lake env lean --version
 lake env bash -eu -o pipefail -c '
   export LEAN_PATH="$1:$LEAN_PATH"
-  for module in HeatChecks HermiteRoots HermiteScale AnalyticBridges XiDecay FourierGram RadialWalk; do
+  for module in HeatChecks HermiteRoots HermiteScale AnalyticBridges XiDecay FourierGram RadialWalk SpectralSign RadialSpectrum QuarticSpectrum QuarticMarginal QuarticDimension; do
     echo "Checking $module"
     lean -R "$2" -o "$1/$module.olean" "$2/$module.lean" | tee "$1/$module.log"
     if grep -Eq "sorryAx|declaration uses .sorry." "$1/$module.log"; then exit 1; fi
   done
 ' _ "$build" "$sources"
-echo "All seven modules passed."
+echo "All twelve modules passed."
