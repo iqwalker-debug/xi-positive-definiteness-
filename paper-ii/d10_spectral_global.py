@@ -1,11 +1,10 @@
-"""D10 and D12 spectral shape on their candidate endpoint brackets. Run beside the other
+"""Even-dimensional spectral shape on their candidate endpoint brackets. Run beside the other
 Paper II scripts. See the projection argument in d10-spectral-global.md.
 """
 from fractions import Fraction
 from math import prod
 
-import sympy as sp
-from flint import arb, ctx
+from flint import arb, ctx, fmpq, fmpq_mpoly_ctx
 from certify_sharp import K, RHO, ball, sup_bound, taylor_coeffs, theta_polys
 from d10_origin_contour import enclose
 from d10_spectral_origin import run as real_axis
@@ -18,7 +17,9 @@ def check_global(bits, dimension=10):
     elif dimension == 12:
         lam, upper = Fraction(-2727315988, 10**9), Fraction(-2727315987, 10**9)
     else:
-        raise ValueError(dimension)
+        brackets={14:-505860523,16:-740862649,18:-978024127}
+        low=brackets[dimension]
+        lam,upper=Fraction(low,10**8),Fraction(low+1,10**8)
     m = dimension//2
     sign = (-1)**m
     L = ball(lam).union(ball(upper))
@@ -57,20 +58,25 @@ def check_global(bits, dimension=10):
 
     # For r>=1/2 certify each theta summand individually by the Paper II
     # recurrence for (-d/dx-lambda)^m H, x=r^2, with a positive prefactor.
-    r,X,z,u,h=sp.symbols('r X z u h')
+    ring=fmpq_mpoly_ctx.get(("z","u","h"))
+    z,u,h=ring.gens()
+    r=z+fmpq(1,2)
+    c=fmpq(8539,1000)
+    X=c*(1+2*z+2*z*z)+u
+    assert arb.pi()*arb(1).exp()>ball(Fraction(8539,1000))
+    # With u=X-c*(1+2z+2z²), the theta trajectory has du/dr=2X-c*(2+4z).
     w=2*X**2-3*X
     for k in range(m):
-        w=sp.expand(r*(2*X-sp.Rational(1,2))*w-2*r*X*sp.diff(w,X)
-                    -r*sp.diff(w,r)+2*k*w-2*h*r*r*w)
-    c=sp.Rational(8539,1000)
-    assert arb.pi()*arb(1).exp()>ball(Fraction(8539,1000))
-    tail=sp.Poly(w.subs({r:z+sp.Rational(1,2),X:c*(1+2*z+2*z*z)+u}),z,u)
-    assert tail.coeff_monomial(1) != 0
-    for coeff in tail.coeffs():
-        v=arb(0)
-        for a in sp.Poly(coeff,h).all_coeffs():
-            v=v*L+ball(Fraction(int(a.p),int(a.q)))
-        assert v>0
+        w=(r*(2*X-fmpq(1,2))+2*k-2*h*r*r)*w-r*(w.derivative(0)+(2*X-c*(2+4*z))*w.derivative(1))
+    tail={}
+    for (i,j,k),a in w.to_dict().items():
+        tail.setdefault((i,j),{})[k]=a
+    assert (0,0) in tail
+    for row in tail.values():
+        value=arb(0)
+        for k in reversed(range(max(row)+1)):
+            value=value*L+arb(row.get(k,0))
+        assert value>0
     assert enclose(lam.numerator,lam.denominator,bits,dimension)>0
     assert enclose(upper.numerator,upper.denominator,bits,dimension)<0
     if dimension == 10:
@@ -79,12 +85,12 @@ def check_global(bits, dimension=10):
     else:
         assert real_axis(bits,lam.numerator,lam.denominator,dimension)>0
         assert real_axis(bits,upper.numerator,upper.denominator,dimension)<0
-    print(bits, dimension, "PASS", derivative_cells, positive_cells, len(tail.coeffs()), flush=True)
+    print(bits, dimension, "PASS", derivative_cells, positive_cells, len(tail), flush=True)
 
 
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Run without -O.')
     for precision in (512,768):
-        for dimension in (10,12):
+        for dimension in (10,12,14,16,18):
             check_global(precision,dimension)
