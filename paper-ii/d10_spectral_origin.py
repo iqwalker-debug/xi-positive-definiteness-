@@ -10,7 +10,7 @@ All integrals are on the positive half-line.
 from math import factorial, prod
 from flint import acb, arb, ctx
 
-DEGREE = 48
+DEGREE = 70
 
 def horner(coeff, x):
     y = 0
@@ -43,7 +43,7 @@ def run(bits, numerator, denominator, dimension=10):
     ctx.prec = bits
     pi = arb.pi()
     lam = arb(numerator)/denominator
-    assert -45 <= lam <= 0 and dimension in range(10, 45, 2)
+    assert -65 <= lam <= 0 and dimension in range(10, 61, 2)
     m = dimension//2
     b = arb(1)/4
     c = coefficients(lam, pi)
