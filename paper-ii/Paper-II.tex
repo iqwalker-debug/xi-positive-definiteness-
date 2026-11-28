@@ -29,7 +29,7 @@ For a radial density that increases from negative values up to a single sign cha
 we give a criterion for nonnegativity of its codimension-one marginal. Applying it in
 dimensions ten and twelve identifies both heat endpoints as zeros of the corresponding
 spectral density at the origin, enclosed to widths $10^{-12}$ and $10^{-9}$ respectively.
-The corresponding assertion in odd dimensions starting at twenty-nine remains conjectural.
+For every finite dimension $d\ge2$ we prove that its heat endpoint is finite, that successive endpoints decrease strictly, and that they tend to $-\infty$. Edge certificates and interpolation identify a single moving spectral zero on 24 parameter intervals through dimension 57.
 \end{abstract}
 
 \section{Setting}
@@ -208,10 +208,10 @@ $X_n(r)\ge\pi\ee\,\ee^{2z}\ge\tfrac{8539}{1000}(1+2z+2z^2)$, every summand is po
 \end{proof}
 
 \begin{conjecture}\label{conj}
-For every $m\ge14$, the polynomial $P_m$ has a smallest real root $\lambda_m$, and
+For every $m\ge29$, the polynomial $P_m$ has a smallest real root $\lambda_m$, and
 $A_{2m+1}=(-\infty,\lambda_m]$.
 \end{conjecture}
-The first case is dimension twenty-nine. Section~\ref{sec:d10} determines the endpoints in dimensions ten and twelve. The other even-dimensional endpoints remain open here.
+The first remaining odd case is dimension fifty-nine. The extension through dimension fifty-seven is proved after Theorem~\ref{thm:all-finite}.
 
 \begin{remark}[Prior work and novelty]
 Theorem~\ref{thm:d3} is a corollary of known log-concavity. At $\lambda=0$, membership in $A_5$ is
@@ -385,7 +385,7 @@ Write $d=2m$, $x=r^2$ and $D_m(x)=(-1)^m g_\lambda^{(m)}(x)$.
 The dimension walk identifies $D_m(r^2)$ with
 $\pi^m Z_\lambda f_{d+1,\lambda}(r)$.
 For each of the two intervals the certificate verifies $D_m(0)<0$,
-$D_m'>0$ on $[0,1/16]$, and $D_m>0$ on $[1/16,\infty)$,
+$D_m'>0$ on $[0,s_d]$, and $D_m>0$ on $[s_d,\infty)$ with $s_d=2/(3d)$,
 uniformly for $\lambda\in J_d$. Thus the signed density has the shape
 required by Lemma~\ref{lem:project}. Its marginal is $f_{d,\lambda}$ by
 Fourier uniqueness. Bochner's theorem now gives
@@ -398,7 +398,7 @@ Use the differentiated Cauchy bound for orders $m+1$ and $m$.
 For $r\ge1/2$ the tail substitution of Theorem~\ref{thm:sharp}
 makes every nonzero polynomial coefficient positive, including the constant.
 The respective counts of derivative cells, value cells and positive tail
-coefficients are $(2,39,104)$ for $m=5$ and $(3,99,135)$ for $m=6$.
+coefficients are $(1,1,104)$ for $m=5$ and $(1,2,135)$ for $m=6$.
 
 For $U_\lambda=Z_\lambda F_\lambda$, Fourier inversion gives
 \[
@@ -428,7 +428,7 @@ the supplement. For dimension $d=2m$ the shifted-contour origin calculation
 integrates $\exp(\lambda z^2)\Phi(z)/z^d$ on $z=u+i/4$, $u\ge0$, and takes
 the real part with factor $4(-1)^m(d-1)!/[2^d(m-1)!]$.
 The real-axis check subtracts the Taylor polynomial of $g_\lambda(x)$ at
-zero through degree $m-1$ and uses a degree-48 expansion near zero.
+zero through degree $m-1$ and uses a degree-70 expansion near zero in the current verifier.
 Both enclose $B_d$ in the same normalization. The projection lemma and
 the even-dimensional endpoint theorem remain outside the Lean development.
 
@@ -451,6 +451,113 @@ prefactor is increasing. Thus Lemma~\ref{lem:project} applies and
 \]
 For $a>1/4$ the planar spectral density is negative at zero.
 This recovers the known planar range $0\le a\le1/4$, including equality.
+
+\section{Endpoints in every finite dimension}
+\begin{theorem}\label{thm:all-finite}
+For every $d\ge2$, $A_d=(-\infty,E_d]$ for a finite $E_d$.
+The endpoints decrease strictly and tend to $-\infty$. Thus each finite
+$d\ge2$ is the exact maximum dimension for $E_{d+1}<\lambda\le E_d$.
+Dimension one occurs for $\lambda>E_2$.
+\end{theorem}
+\begin{proof}
+Fix a dimension and a compact parameter interval $J$. In odd dimension
+$2j+1$, the signed derivative in Lemma~\ref{lem:crit} has the sign of the
+spectral density. In each theta summand its polynomial $w_j$ from the tail
+recurrence of Theorem~\ref{thm:sharp} has leading term
+$2(2r)^jX^{j+2}$: only multiplication by $2rX$ raises the degree in $X$.
+On $r\ge1$ all lower coefficients are bounded in absolute value by
+$C(1+r)^N$ uniformly for $\lambda\in J$. Since $X_n\ge\pi e^{2r}$,
+the leading term dominates their sum for all $n$ beyond one common radius
+in $r$. Termwise differentiation is justified by local normal convergence.
+Thus the density is strictly positive on a tail whose starting radius works
+for every $\lambda\in J$. In even dimensions the same conclusion follows
+by integrating the adjacent odd density over one coordinate.
+
+To see that $A_{2m+1}$ is nonempty, take $\lambda=0$ in this tail estimate
+for all orders $0\le j\le m$. For $c>0$, the signed $m$th derivative of
+$e^{-cx}H(x)$ divided by $e^{-cx}$ is
+$\sum_{j=0}^m\binom mj c^{m-j}(-1)^j H^{(j)}(x)$.
+All terms are positive on a common tail. On the remaining compact interval
+the leading coefficient $H$ has a strictly positive minimum and the other
+coefficients are bounded. Sufficiently large $c$ therefore gives admission.
+Restriction proves nonemptiness in even dimensions. Downward closure is
+Lemma~\ref{lem:down-all}, and continuity of every finite Gram form gives closedness.
+
+If $A_2$ were unbounded above, downward closure would give $A_2=\R$.
+For each $\lambda$, the rotation-invariant planar spectral law would then
+have first marginal $\rho_\lambda$. With $R$ its random radius and
+$Z=Z_\lambda$, angular averaging gives
+$Z'/Z=\mathbb E[R^2]/2$ and $Z''/Z=3\mathbb E[R^4]/8$.
+Both coordinates have finite fourth moments, so the radial fourth moment is
+finite. Hence $ZZ''\ge3(Z')^2/2$. The positive function $Z^{-1/2}$
+would be concave on $\R$ with strictly negative derivative at zero.
+Its tangent there eventually becomes negative, a contradiction.
+Dimension restriction now bounds every $E_d$ for $d\ge2$.
+
+At $\lambda_0=E_{d+1}$ the $(d+1)$-dimensional density is everywhere
+nonnegative and strictly positive on a tail. Its one-coordinate marginal is
+strictly positive at every radius in dimension $d$. Apply the first paragraph
+in dimension $d$ to $J=[\lambda_0-1,\lambda_0+1]$ to obtain one tail
+radius $R_J$ for the whole parameter neighborhood. On $[0,R_J]$ the density
+at $\lambda_0$ has a positive minimum. Joint continuity preserves this
+minimum up to a factor of two for all sufficiently small parameter changes:
+the theta density has uniform Schwartz bounds on $J$, as do its Fourier
+transform and the smooth radial lift of that even profile in fixed dimension.
+Together the compact ball and common tail give admission for some
+$\lambda>\lambda_0$. This proves $E_d>E_{d+1}$.
+
+Finally, admission of one $\lambda$ in every dimension would make
+$g_\lambda$ completely monotone by Lemma~\ref{lem:crit}. By Bernstein's
+theorem its nonzero positive representing measure gives
+$g_\lambda(x)\ge \mu([0,T])e^{-Tx}$ for some finite $T$ with positive mass.
+But $X_n=\pi n^2 e^{2\sqrt{x}}$ in the theta series implies
+$e^{Mx}g_\lambda(x)\to0$ for every finite $M$: absorb the polynomial in
+$X_n$ into $e^{X_n/2}$ and sum the remaining Gaussian tail in $n$.
+This contradiction gives $E_d\to-\infty$.
+\end{proof}
+
+\subsection*{One moving spectral zero on 24 parameter intervals}
+For each even $d=2m$ from 10 through 56 and
+$E_{d+1}<\lambda\le E_d$, the spectral density in dimension $d+1$
+has one positive radial zero. It is negative below that radius and positive
+above it. Its squared radius increases strictly with $\lambda$ and tends
+to zero as $\lambda\downarrow E_{d+1}$.
+
+Here are the numerical hypotheses and the interpolation step. Let $a$ be the
+lower end of the odd endpoint bracket, $b$ the upper end of the even bracket,
+and $s=2/(3d)$. The even-edge checks give $Q_m(x;b)>0$ for $x\ge s$.
+They give a single sign change of the $(d+1)$-density at $b$ and a positive
+origin for the $(d-1)$-density. The dimension walk makes the latter density
+increase to one maximum and then decrease to zero, so $Q_{m-1}(x;b)>0$.
+Restriction and the Leibniz formula for a downward shift give
+$Q_{m-1}(x;\lambda)>0$ for $a\le\lambda\le b$.
+The two edge checks give $Q_{m+1}(x;a),Q_{m+1}(x;b)<0$ on $[0,s]$.
+The identities
+\[
+ \partial_\lambda Q_m=-mQ_{m-1},\qquad
+ \partial_\lambda^2 Q_{m+1}=m(m+1)Q_{m-1}
+\]
+extend positivity of $Q_m$ on $[s,\infty)$ and negativity of $Q_{m+1}$
+on $[0,s]$ to the whole parameter interval by monotonicity and convexity.
+Consequently $e^{\lambda x}Q_m$ increases strictly up to $s$.
+The two origin signs in the odd bracket isolate the root $E_{d+1}$ of
+$P_m$; above it the origin is negative. Strict decrease of $Q_m(0;\lambda)$
+extends to all $\lambda\le b$ by the same downward shift argument, making
+this the smallest real root. At the unique spatial zero,
+$\partial_x Q_m=-Q_{m+1}>0$, so implicit differentiation gives
+$x'(\lambda)=m Q_{m-1}/(-Q_{m+1})>0$ and continuity at the odd endpoint.
+The even endpoint is isolated by the projected origin signs and the heat
+identity in Section~\ref{sec:d10}.
+
+The linked replays cover
+\href{https://github.com/iqwalker-debug/xi-positive-definiteness-/blob/9353cf3755aa2ba031a7bb81c1fc3e8b7dbc72d4/paper-ii/band-replay.txt}{18 pairs through D45}
+and \href{https://github.com/iqwalker-debug/xi-positive-definiteness-/blob/9353cf3755aa2ba031a7bb81c1fc3e8b7dbc72d4/paper-ii/d46-d57-replay.txt}{six further pairs through D57}.
+At D46 the degree-120 spatial remainder was inconclusive. The successful
+configuration combined degree 168 in the spatial expansion, degree 70 in
+the real-axis origin expansion, and tighter contour integration tolerances.
+The six further pairs passed at 768 and 1024 bits. The computations certify
+the edge inequalities used above. The one-zero assertion in higher dimensions
+and the asymptotic rate of $E_d$ remain open here.
 
 \section{Reproducibility}\label{sec:repro}
 The \href{https://github.com/iqwalker-debug/xi-positive-definiteness-/tree/f3e8864e02d2257e1d01714c6446548c585dff5b/paper-ii}{versioned verification supplement} contains the programs, pinned dependencies,

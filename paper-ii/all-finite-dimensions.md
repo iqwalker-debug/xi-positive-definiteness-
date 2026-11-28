@@ -20,7 +20,7 @@ The structural proof uses [Bernstein's theorem](https://www.tropp.caltech.edu/no
 
 ## Additional strict enclosures
 
-The existing projection and heat-interpolation tests were run in six further dimension pairs. The degree-120 spatial Taylor remainder became inconclusive at D46. For these pairs the verifier uses degree 168, a degree-70 origin subtraction expansion, and sharper contour integration tolerances. Run d10_spectral_global.py with the pinned requirements. The results below require the analytic lemmas; the Arb replay tests their numerical hypotheses.
+The existing projection and heat-interpolation tests were run in six further dimension pairs. The degree-120 spatial Taylor remainder became inconclusive at D46. The successful configuration combined spatial degree 168, degree 70 in the real-axis origin expansion, and tighter contour integration tolerances. The replay establishes the signs for this combined configuration. Across [the original 18 pairs](band-replay.txt) and [six additional pairs](d46-d57-replay.txt), the edge inequalities combine with the [interpolation proof](xi-one-crossing-bands.md#interpolation-argument) to give one strictly outward-moving zero on 24 full parameter intervals. Run d10_spectral_global.py with the pinned requirements. The results below require the analytic lemmas; the Arb replay tests their numerical hypotheses.
 
 | Dimension | Lower | Upper |
 |---:|---:|---:|
