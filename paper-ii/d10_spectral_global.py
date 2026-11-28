@@ -5,13 +5,14 @@ from fractions import Fraction
 from math import factorial, comb
 
 from flint import arb, arb_poly, ctx, fmpq, fmpq_mpoly_ctx
-from certify_sharp import K, RHO, ball, sup_bound, taylor_coeffs, theta_polys
+from certify_sharp import K as BASE_DEGREE, RHO, ball, sup_bound, taylor_coeffs, theta_polys
 from d10_origin_contour import enclose
 from d10_spectral_origin import run as real_axis
 
 
 def check_global(bits, dimension=10, *, odd_edge=False):
     ctx.prec = bits
+    K = 168 if dimension >= 46 else BASE_DEGREE
     if dimension == 10:
         lam, upper = Fraction(-398449, 10**6), Fraction(-398448, 10**6)
     elif dimension == 12:
@@ -34,6 +35,12 @@ def check_global(bits, dimension=10, *, odd_edge=False):
             40: -3658960483,
             42: -3905107955,
             44: -4151360261,
+            46: -4397692186,
+            48: -4644083590,
+            50: -4890518327,
+            52: -5136983415,
+            54: -5383468386,
+            56: -5629964787,
         }
         low=brackets[dimension]
         lam,upper=Fraction(low,10**8),Fraction(low+1,10**8)
@@ -58,6 +65,12 @@ def check_global(bits, dimension=10, *, odd_edge=False):
             40: -3782019305,
             42: -4028222714,
             44: -4274517635,
+            46: -4520881545,
+            48: -4767296419,
+            50: -5013747784,
+            52: -5260223985,
+            54: -5506715619,
+            56: -5753215084,
         }
         numerator = odd_lower[dimension]
         assert Fraction(numerator+1,10**8) < lam
@@ -165,7 +178,7 @@ def check_global(bits, dimension=10, *, odd_edge=False):
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Run without -O.')
-    for precision in (512,768):
-        for dimension in range(10,45,2):
+    for dimension in range(10,57,2):
+        for precision in ((768,1024) if dimension >= 46 else (512,768)):
             check_global(precision,dimension)
             check_global(precision,dimension,odd_edge=True)
