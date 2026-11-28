@@ -12,7 +12,7 @@
 \newcommand{\ee}{\mathrm{e}}
 \title{Positive-Definiteness Endpoints of\\ Heat-Deformed Riemann Xi Kernels}
 \author{Ian Walker}
-\date{Working draft, November 27, 2026. Awaiting human review.}
+\date{Working draft, November 28, 2026. Awaiting human review.}
 \begin{document}
 \maketitle
 
@@ -25,6 +25,8 @@ an explicit upper bound for the admissible set: the smallest real root of a poly
 the even derivatives of the density at the origin. A computer-assisted proof shows that every one of these bounds is attained.
 The admissible set in each such dimension is the closed half-line ending at that root.
 In dimension five we also derive attainment from second-level log-concavity and one certified sign at the origin.
+In dimension ten we characterize the endpoint by a zero of the spectral density at the origin
+and enclose it in an interval of width $10^{-12}$.
 The corresponding assertion in odd dimensions starting at twenty-nine remains conjectural.
 \end{abstract}
 
@@ -207,7 +209,7 @@ $X_n(r)\ge\pi\ee\,\ee^{2z}\ge\tfrac{8539}{1000}(1+2z+2z^2)$, every summand is po
 For every $m\ge14$, the polynomial $P_m$ has a smallest real root $\lambda_m$, and
 $A_{2m+1}=(-\infty,\lambda_m]$.
 \end{conjecture}
-The first case is dimension twenty-nine. The exact even-dimensional endpoints remain open here.
+The first case is dimension twenty-nine. Section~\ref{sec:d10} determines the dimension-ten endpoint. The other even-dimensional endpoints remain open here.
 
 \begin{remark}[Prior work and novelty]
 Theorem~\ref{thm:d3} is a corollary of known log-concavity. At $\lambda=0$, membership in $A_5$ is
@@ -338,6 +340,74 @@ $1\le m\le4$, and the even-dimensional bounds in item~3 have lower
 endpoint zero. Thus the single parameter $\lambda=0$ realizes
 coexistence simultaneously in dimensions one through nine.
 \end{remark}
+
+\section{The endpoint in dimension ten}\label{sec:d10}
+Write $f_{d,\lambda}(s)$ for the radial spectral density at radius $s$ in
+the angular-frequency convention of Paper~I, and put
+$B_d(\lambda)=\pi^{d/2}Z_\lambda f_{d,\lambda}(0)$.
+These densities exist as signed Schwartz functions before any positivity assertion.
+
+\begin{theorem}\label{thm:d10}
+Let $J=[-0.398449,-0.398448]$. There is a unique zero $E$ of $B_{10}$ in $J$.
+Then $A_{10}=(-\infty,E]$, with
+\[
+ -0.398448207016<E<-0.398448207015 .
+\]
+\end{theorem}
+\begin{proof}
+Fix $\lambda\in J$ and write $h(r)=f_{11,\lambda}(r)$.
+The dimension walk gives $\pi^5 Z_\lambda h(r)=-g_\lambda^{(5)}(r^2)$.
+Uniformly on $J$, the certificate verifies three signs:
+$-g_\lambda^{(5)}(0)<0$,
+$-g_\lambda^{(6)}>0$ on $[0,1/16]$, and
+$-g_\lambda^{(5)}>0$ on $[1/16,\infty)$.
+For $x\le1/4$ the verifier convolves the Taylor series of $H$ with that
+of $\exp(\lambda x)$ and applies the differentiated Cauchy tail bound from
+Theorem~\ref{thm:sharp}, enlarging the disk bound by
+$\exp((3/5)\sup_{\lambda\in J}|\lambda|)$.
+For $r\ge1/2$ it uses the same tail substitution with $m=5$:
+all 104 nonzero polynomial coefficients are positive throughout $J$,
+including the constant coefficient. Thus $h$ increases up to its unique
+zero $c$ and is positive above $c$.
+
+Projection onto ten coordinates gives
+$f_{10,\lambda}(s)=2\int_0^\infty h(\sqrt{s^2+t^2})\,dt$.
+For $0\le s<c$, the contribution from $\min(h,0)$ is at least its
+value at $s=0$, since this truncated function is nondecreasing.
+The positive contribution is
+$2\int_c^\infty h(r)r/\sqrt{r^2-s^2}\,dr\ge2\int_c^\infty h(r)\,dr$.
+For $s\ge c$ the original integrand is positive for $t>0$.
+Hence membership in $A_{10}$ is equivalent on $J$ to $B_{10}(\lambda)\ge0$,
+including the equality case, by Bochner's theorem and Fourier uniqueness.
+
+Set $U_\lambda=Z_\lambda F_\lambda$. Fourier inversion at zero gives
+\[
+ B_d(\lambda)=\frac{2^{1-d}}{\Gamma(d/2)}
+       \int_0^\infty t^{d-1}U_\lambda(t)\,dt .
+\]
+Since $\partial_\lambda U_\lambda=-U_\lambda''$, two integrations by parts
+give $B_{10}'=-(9/2)B_8$: the moment contributes $9\cdot8$, and the
+ratio of the normalization constants is $1/16$. The boundary terms vanish,
+and the theta density gives uniform Schwartz bounds on compact parameter
+intervals. By Theorem~\ref{thm:sharp}, $J\subset A_9$.
+The continuous radial density $f_{9,\lambda}$ is nonnegative with total
+mass one, so $f_{8,\lambda}(0)=2\int_0^\infty f_{9,\lambda}(t)\,dt>0$.
+Consequently $B_{10}$ decreases strictly on $J$.
+
+At the two rational endpoints in the displayed enclosure, in increasing
+order, the certified signs of $B_{10}$ are positive and negative,
+respectively. Continuity and strict decrease give exactly one zero in $J$.
+The projection test admits this zero and excludes every larger parameter
+in $J$. Lemma~\ref{lem:down-all} extends the classification to the whole real line.
+\end{proof}
+
+The \href{https://github.com/iqwalker-debug/xi-positive-definiteness-/tree/c63b53e6dd0e9d32cbb5ecf1d606073681df8325/paper-ii}{D10 verification supplement}
+contains the full sign certificate and both origin calculations.
+Run \texttt{d10\_spectral\_global.py} for the shape bounds and the shifted-contour
+integral. On the real axis the second check uses Taylor subtraction of degree four
+and a series of degree 48 near zero. Both routes enclose the
+same scaled density. Theorem~\ref{thm:d10} is a computer-assisted result;
+its projection and strict-decrease arguments remain outside the Lean development.
 
 \section{Reproducibility}\label{sec:repro}
 The \href{https://github.com/iqwalker-debug/xi-positive-definiteness-/tree/f3e8864e02d2257e1d01714c6446548c585dff5b/paper-ii}{versioned verification supplement} contains the programs, pinned dependencies,
