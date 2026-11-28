@@ -38,7 +38,7 @@ def taylor_coeffs(polys):
     """a_k = Phi^(2k)(0)/(2k)!, 0 <= k <= K, as balls with a rigorous series tail."""
     pi = arb.pi(); N = 60; XN = pi*N*N
     a = []; f = arb(1)
-    for k in range(K+1):
+    for k in range((len(polys)+1)//2):
         j = 2*k
         if k: f = f*(j-1)*j
         assert XN > 2*(j+2)                     # X^(j+2) exp(-X/2) decreasing beyond this
