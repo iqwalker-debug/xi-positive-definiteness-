@@ -347,16 +347,20 @@ coexistence simultaneously in dimensions one through nine.
 \section{A projection criterion and two even-dimensional endpoints}\label{sec:d10}
 Let $f_{d,\lambda}$ be the radial spectral density in the angular-frequency convention
 of Paper~I and put $B_d(\lambda)=\pi^{d/2} Z_\lambda f_{d,\lambda}(0)$.
-The following sign test applies to any continuous radial Schwartz density, including signed ones.
+The next lemma states the sign test directly for a radial profile.
 
 \begin{lemma}[Projection of a density with one sign change]\label{lem:project}
-Let $h$ be the radial profile of a signed Schwartz density on $\R^{d+1}$.
+Let $h:[0,\infty)\to\R$ be continuous with $\int_0^\infty |h(r)|\,dr<\infty$.
 Suppose there is a $c>0$ such that $h$ is nonpositive and nondecreasing
-on $[0,c]$, and $h\ge0$ on $[c,\infty)$. Its marginal on $\R^d$ is
+on $[0,c]$, and $h\ge0$ on $[c,\infty)$. Then the line integral $p(s)=2\int_0^\infty h(\sqrt{s^2+t^2})\,dt$ is
 everywhere nonnegative if and only if $\int_0^\infty h(t)\,dt\ge0$.
 \end{lemma}
 \begin{proof}
-The marginal at radius $s$ is $p(s)=2\int_0^\infty h(\sqrt{s^2+t^2})\,dt$.
+Each line integral converges absolutely. On a bounded $t$-interval
+this follows from continuity. In the tail, changing variables to
+$r=\sqrt{s^2+t^2}$ gives the bounded factor $r/\sqrt{r^2-s^2}$ for $r>2s$.
+When $h(|\cdot|)$ is an integrable density on $\R^{d+1}$, $p$ is the
+radial profile of its codimension-one marginal.
 For $s<c$, the contribution from $\min(h,0)$ is at least its value at
 zero because this function is nondecreasing everywhere. For the positive part,
 changing variables to $r=\sqrt{s^2+t^2}$ gives
@@ -428,6 +432,26 @@ zero through degree $m-1$ and uses a degree-48 expansion near zero.
 Both enclose $B_d$ in the same normalization. The projection lemma and
 the even-dimensional endpoint theorem remain outside the Lean development.
 
+\paragraph{A known covariance boundary recovered by projection.}
+Posa \cite[Section 3.1]{Posa} treats differences of Mat\'ern covariances
+of equal smoothness. Take smoothness $1/2$ and the planar kernel
+$K_a(r)=\exp(-2r)-a\exp(-r)$, with $a\ge0$.
+Its three-dimensional spectral density, up to a common positive constant, is
+\[
+ h_a(t)=\frac{2}{(4+t^2)^2}-\frac{a}{(1+t^2)^2}.
+\]
+This density has an integrable algebraic tail in three dimensions.
+When $a\le1/8$, it is everywhere nonnegative. For $1/8<a\le1/4$,
+factor out $(4+t^2)^{-2}$. The remaining factor
+$2-a[(4+t^2)/(1+t^2)]^2$ increases from $2-16a<0$ to $2-a>0$.
+While this factor is negative, its product with the decreasing positive
+prefactor is increasing. Thus Lemma~\ref{lem:project} applies and
+\[
+ \int_0^\infty h_a(t)\,dt=\frac{\pi}{16}(1-4a).
+\]
+For $a>1/4$ the planar spectral density is negative at zero.
+This recovers the known planar range $0\le a\le1/4$, including equality.
+
 \section{Reproducibility}\label{sec:repro}
 The \href{https://github.com/iqwalker-debug/xi-positive-definiteness-/tree/f3e8864e02d2257e1d01714c6446548c585dff5b/paper-ii}{versioned verification supplement} contains the programs, pinned dependencies,
 inputs and replay commands. The \href{https://github.com/iqwalker-debug/xi-positive-definiteness-/actions/runs/45672731858}{GitHub Actions run} records the certificate replay.
@@ -477,6 +501,9 @@ hypothesis}, Constr. Approx. 4 (1988), 175--198.
 Riemann $\xi$-function}, \href{https://arxiv.org/abs/1309.0055}{arXiv:1309.0055}.
 \bibitem{PS} M. Planat and P. Sol\'e, \emph{Second-Level Concavity of the
 Riemann $\Xi$ Kernel}, \href{https://arxiv.org/abs/2608.19160}{arXiv:2608.19160} (2026).
+\bibitem{Posa} D. Posa, \emph{Covariance models through difference between Mat\'ern families},
+Stoch. Environ. Res. Risk Assess. 39 (2025), 1345--1358.
+\href{https://doi.org/10.1007/s00477-025-02916-2}{doi:10.1007/s00477-025-02916-2}.
 \bibitem{SraReciprocal} S. Sra, \emph{On some positivity properties of the Riemann $\Xi$ function}, \href{https://arxiv.org/abs/2611.02944}{arXiv:2611.02944} (2026).
 \bibitem{Sra} S. Sra, \emph{Sharp order-four sign regularity of a Jacobi theta kernel},
 \href{https://hexagonmath.org/pdf/2610.00721v1}{hexagon:2610.00721v1} (2026).
