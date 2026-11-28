@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\fixed}{https://github.com/iqwalker-debug/xi-positive-definiteness-/blob/9353cf3755aa2ba031a7bb81c1fc3e8b7dbc72d4/paper-ii}
+\title{Dimension Endpoints for Heat-Weighted Radial Kernels\\[3pt]\large The Riemann Xi density and a solvable quartic model}
+\author{Ian Walker}
+\date{Research draft, November 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given an even probability density on the line, in which Euclidean dimensions does its characteristic function define a positive semidefinite radial kernel? We give sufficient tail conditions under which the quadratic exponential tilt has a finite endpoint in every dimension $d\ge2$. These endpoints decrease strictly to $-\infty$, so every finite dimension occurs as an exact cutoff. The Jacobi theta density of the Riemann Xi function satisfies the conditions. For the quartic density proportional to $\exp(-r^4+\lambda r^2)$, the endpoint in dimension $2m+1$ is minus twice the largest zero of the physicists' Hermite polynomial $H_m$. We deduce $E_d/\sqrt d\to-2$ and give the exact motion of the spectral zero between adjacent odd and even endpoints. For Xi the corresponding motion has been certified on 24 heat-parameter intervals.
+\end{abstract}
+
+\section{The dimension question}
+Take a smooth positive function $H$ on $[0,\infty)$ and form the probability density and characteristic function
+\[
+ g_\lambda(x)=e^{\lambda x}H(x),\quad
+ Z_\lambda=\int_\R g_\lambda(r^2)\,dr,\quad
+ F_\lambda(t)=Z_\lambda^{-1}\int_\R e^{itr}g_\lambda(r^2)\,dr.
+\]
+Write $A_d$ for the set of real $\lambda$ for which
+$F_\lambda(\|u-v\|)$ is positive semidefinite on $\R^d$: every finite Gram matrix is positive semidefinite. Restriction gives $A_{d+1}\subseteq A_d$, and Bochner's theorem gives $A_1=\R$. The problem is to decide when these inclusions are strict and how the transition depends on the original density.
+
+Paper II \cite{walker} contains the Xi-specific ordering theorem, the Fourier criterion used below, and computer-assisted Xi endpoints. Here we isolate conditions on a general density under which the ordering argument works. A quartic example yields exact odd endpoints, an asymptotic for both parities, and a spectral zero whose squared radius has constant velocity. Section~\ref{sec:xi} identifies precisely which Xi computations are carried over from Paper II.
+
+\section{Strictly ordered endpoints}
+Assume the following conditions on $H$.
+\begin{enumerate}
+\item[(i)] For each compact interval $J\subset\R$, the even functions $r\mapsto g_\lambda(r^2)$ have bounded Schwartz seminorms uniformly for $\lambda\in J$. For every $M>0$, $e^{Mx}H(x)\to0$ as $x\to\infty$.
+\item[(ii)] For each integer $j\ge0$ and each compact $J\subset\R$, there is an $X$ such that $(-1)^j g_\lambda^{(j)}(x)>0$ for all $x\ge X$ and $\lambda\in J$.
+\end{enumerate}
+Condition (ii) is eventual positivity at each fixed derivative order. It permits either sign on a compact interval.
+
+\begin{theorem}\label{thm:general}
+Under (i)--(ii), for every $d\ge2$ there is a finite $E_d$ with
+$A_d=(-\infty,E_d]$. Moreover,
+\[
+ E_2>E_3>E_4>\cdots,\qquad \lim_{d\to\infty}E_d=-\infty.
+\]
+At $E_d$ the $d$-dimensional spectral density has a zero at a finite radius.
+\end{theorem}
+
+We use the angular-frequency convention in which the spectral density $f_{d,\lambda}$ has Fourier transform $F_\lambda(\|\cdot\|)$. Fourier inversion, the radial dimension recurrence \cite{gt}, and one-coordinate projection give
+\begin{align}
+ f_{2j+1,\lambda}(\sqrt{x})&=\frac{(-1)^j}{\pi^j Z_\lambda}g_\lambda^{(j)}(x),\label{eq:odd}\\
+ f_{d,\lambda}(s)&=\int_\R f_{d+1,\lambda}(\sqrt{s^2+t^2})\,dt.\label{eq:marg}
+\end{align}
+Indeed $f_{1,\lambda}(r)=g_\lambda(r^2)/Z_\lambda$, and each lift through two dimensions acts by $-\pi^{-1}\partial_x$. Restriction of the transform to a coordinate subspace gives \eqref{eq:marg}, including for signed densities. Evenness and smoothness at the origin make the radial lift of a Schwartz profile Schwartz in each fixed dimension. Bochner's theorem and Fourier uniqueness identify admission with $f_{d,\lambda}\ge0$.
+
+\begin{lemma}\label{lem:down}
+Each $A_d$ is closed and downward closed.
+\end{lemma}
+\begin{proof}
+Continuity of every finite Gram form in $\lambda$ proves closedness. For downward closure we include the argument of \cite{walker}. At an admissible $\lambda$ the spectral probability in dimension $d\ge2$ is rotation invariant. Conditional on a positive radius $R$, its first coordinate has a density proportional to $(R^2-u^2)^{(d-3)/2}$ on $|u|<R$. For $c>0$, multiplying that density by
+\[
+ e^{-cu^2}=e^{-cR^2}\sum_{k\ge0}\frac{c^k}{k!}(R^2-u^2)^k
+\]
+gives a positive mixture of first-coordinate densities of spheres in dimensions $d+2k$. Project their uniform laws to dimension $d$ and integrate over the original radii. Tonelli's theorem applies; an atom at radius zero, if present, keeps its mass. The first marginal of the resulting finite measure is proportional to $g_{\lambda-c}(u^2)$. After normalization, rotation invariance identifies its characteristic function with $F_{\lambda-c}(\|\cdot\|)$. Dimension one is immediate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+\emph{Existence.} Fix $m$. Take a common tail in (ii) at $\lambda=0$ for $0\le j\le m$. There every term of
+\[
+ e^{cx}(-1)^m g_{-c}^{(m)}(x)
+ =\sum_{j=0}^m\binom mj c^{m-j}(-1)^jH^{(j)}(x)
+\]
+is positive for $c>0$. On the remaining compact interval the leading coefficient $H$ has a positive minimum and all other coefficients are bounded. Thus one sufficiently large $c$ gives admission in dimension $2m+1$ and below.
+
+\emph{Finiteness.} If $A_2$ were unbounded above, Lemma~\ref{lem:down} would give $A_2=\R$. Write $Z=Z_\lambda$. For the resulting planar spectral probability with random radius $R$, angular averaging gives
+$Z'/Z=\E[R^2]/2$ and $Z''/Z=3\E[R^4]/8$. Both coordinates have finite fourth moments, hence so does $R$. It follows that $ZZ''\ge 3(Z')^2/2$, making $Z^{-1/2}$ positive and concave on the line. Its derivative at zero is strictly negative, so its tangent there eventually becomes negative, a contradiction. Restriction and Lemma~\ref{lem:down} now give the finite closed endpoints.
+
+\emph{Strict ordering.} On a compact parameter neighborhood of $E_{d+1}$, (ii) and \eqref{eq:odd} give a common radius beyond which every odd-dimensional density under consideration is positive. Equation~\eqref{eq:marg} does the same in even dimensions. At $E_{d+1}$ the density in dimension $d+1$ is nonnegative everywhere and strictly positive on its tail. Each line in \eqref{eq:marg} meets that tail in a set of positive length, giving $f_{d,E_{d+1}}(s)>0$ for every $s$. On the ball bounded by the common tail radius the minimum is strictly positive. Joint continuity in radius and parameter follows from (i) by Fourier transformation; parameter derivatives before transformation amount to polynomial factors in $r$. This preserves positivity on the ball after a small increase of $\lambda$. The common tail then gives $E_d>E_{d+1}$. The same argument at $E_d$ would increase $E_d$ if its density were positive everywhere, proving finite-radius contact.
+
+\emph{Limit.} A finite lower bound for all $E_d$ would give one $\lambda$ admissible in every dimension. By \eqref{eq:odd}, $g_\lambda$ would be completely monotone. Bernstein's theorem \cite{bernstein} gives a nonzero positive representing measure $\mu$, hence $g_\lambda(x)\ge\mu([0,T])e^{-Tx}$ for some finite $T$ with $\mu([0,T])>0$. This contradicts (i).
+\end{proof}
+
+\section{A solvable quartic model}
+Set $H(x)=e^{-x^2}$, so the density on the Fourier line is proportional to $e^{-r^4+\lambda r^2}$. Write $\mathcal H_m$ for the physicists' Hermite polynomial and $z_m$ for its largest zero ($m\ge1$).
+\begin{theorem}\label{thm:quartic}
+For the quartic model,
+\[
+ E_{2m+1}=-2z_m\quad(m\ge1),\qquad
+ \lim_{d\to\infty}\frac{E_d}{\sqrt d}=-2.
+\]
+For $E_{2m+1}<\lambda\le E_{2m}$ the spectrum in dimension $2m+1$ has exactly one positive radial zero. Its squared radius is
+\[
+ x(\lambda)=z_m+\lambda/2=\tfrac12(\lambda-E_{2m+1}).
+\]
+\end{theorem}
+\begin{proof}
+Completing the square and applying Rodrigues' formula \cite{dlmf} yields
+\[
+ (-1)^m g_\lambda^{(m)}(x)
+ =e^{-x^2+\lambda x}\mathcal H_m(x-\lambda/2).
+\]
+This proves (ii), since $z_m$ is finite at each fixed order; (i) follows from quartic decay. The Hermite zeros are real and simple with positive leading coefficient. The polynomial is nonnegative throughout $[-\lambda/2,\infty)$ precisely when $-\lambda/2\ge z_m$: if the left end is below $z_m$, a subinterval immediately below $z_m$ has negative sign. Equation~\eqref{eq:odd} proves the endpoint formula, including equality.
+
+For $m\ge2$, strict endpoint ordering gives $-\lambda/2>z_{m-1}$ on the stated band. Consecutive Hermite polynomials have strictly interlacing zeros, so only $z_m$ can lie to its right. The strict lower bound on $\lambda$ puts $z_m$ in the interior of the interval. For $m=1$ the polynomial has just one zero. Translating this zero gives the displayed formula. Finally the classical largest-zero asymptotic $z_m/\sqrt{2m}\to1$ \cite[Section 18.16(v)]{dlmf} gives the limit along odd dimensions. Squeezing $E_{2m}$ between its two odd neighbors gives the same limit along even dimensions.
+\end{proof}
+For example, the values in dimensions 3, 5, and 7 are $0,-\sqrt 2,-\sqrt 6$, respectively. This example separates two questions about a heat family: ordering requires tail and compactness estimates; the rate of divergence here comes from the zeros of a specific orthogonal polynomial.
+
+\section{The Xi profile and the computed bands}\label{sec:xi}
+For the theta density put $X_n(r)=\pi n^2e^{2r}$ and
+\[
+ \Phi(r)=\sum_{n\ge1}e^{r/2-X_n(r)}X_n(r)(2X_n(r)-3),
+ \qquad H(x)=\Phi(\sqrt x).
+\]
+This is the even positive Fourier density for the normalized Xi profile \cite{walker}. On $r\ge0$, each fixed derivative has polynomial factors in $X_n$ times the same rapidly decaying exponential. Evenness handles the negative half-line. This proves (i), including uniformity for bounded heat parameters.
+
+For (ii), factor the signed $j$th $x$-derivative of each tilted summand into the positive factor $e^{\lambda r^2+r/2-X}/(2^jr^{2j})$ and a polynomial $w_j$. With $w_0=2X^2-3X$, differentiation gives
+\[
+ w_{j+1}=[r(2X-\tfrac12)+2j-2\lambda r^2]w_j
+             -2rX\partial_Xw_j-r\partial_rw_j .
+\]
+Only the factor $2rX$ raises the $X$-degree. Thus the leading term is $2(2r)^j X^{j+2}$. On $r\ge1$ the lower coefficients grow at most polynomially in $r$, uniformly for bounded $\lambda$. Since $X_n\ge\pi e^{2r}$, the leading term dominates uniformly in $n$ for sufficiently large $r$; termwise differentiation follows by local normal convergence. This proves (ii) and recovers Theorem~\ref{thm:general} for Xi.
+
+\paragraph{What the finite certificates establish.}
+Paper II's computer-assisted argument gives a unique outward-moving spectral zero on $E_{d+1}<\lambda\le E_d$ for $d=10,12,\ldots,56$. For clarity, write $Q_j=e^{-\lambda x}(-1)^j g_\lambda^{(j)}$. On each certified parameter band $Q_{m-1}>0$, $m=d/2$. Thus $\partial_\lambda Q_m=-mQ_{m-1}<0$ and $\partial_\lambda^2Q_{m+1}=m(m+1)Q_{m-1}>0$. The certified edge signs and these identities make $Q_{m+1}<0$ at the crossing and give positivity of $Q_m$ beyond the short-radius region. At its unique zero, implicit differentiation gives
+\[
+ x'(\lambda)=\frac{mQ_{m-1}}{-Q_{m+1}}>0.
+\]
+Table~\ref{tab:brackets} reproduces selected strict enclosures from the six most recent pairs. At D46 the spatial Taylor bound of degree 120 was inconclusive. The successful configuration combined spatial degree 168, degree 70 in the real-axis origin expansion, and tighter contour integration tolerances. These computations were recorded at 768 and 1024 bits.
+
+\begin{table}[ht]\centering
+\begin{tabular}{rrr}\toprule
+Dimension & Lower bound for $E_d$ & Upper bound for $E_d$\\\midrule
+46 & $-43.97692186$ & $-43.97692185$\\
+50 & $-48.90518327$ & $-48.90518326$\\
+54 & $-53.83468386$ & $-53.83468385$\\
+57 & $-57.53215084$ & $-57.53215083$\\\bottomrule
+\end{tabular}
+\caption{Selected Xi endpoints from the pinned Paper II replay.}\label{tab:brackets}
+\end{table}
+
+\paragraph{Scope and reproducibility.}
+The Xi rate $E_d/\sqrt d$ or any alternative high-dimensional scaling remains to be determined. A single moving spectral zero on every Xi band is also open. The quartic formula concerns the separate density specified in Theorem~\ref{thm:quartic}. The archived
+\href{\fixed/d10_spectral_global.py}{Xi verifier},
+\href{\fixed/band-replay.txt}{first 18 pairs}, and
+\href{\fixed/d46-d57-replay.txt}{next six pairs} use the pinned
+\href{\fixed/requirements.txt}{Python requirements}. From that revision's
+\texttt{paper-ii} directory, run \texttt{python d10\_spectral\_global.py} with assertions enabled. The general theorem and quartic calculation have analytic proofs. This draft awaits independent mathematical review.
+
+\paragraph{Provenance.} The author developed the Xi research program with AI assistance. ChatGPT assisted in formulating and drafting this companion and checking the quartic calculation. The Xi ordering proof and the finite certificates are shared with the revised Paper II. Priority for the general formulation and the quartic endpoint interpretation has not been established.
+
+\begin{thebibliography}{9}
+\bibitem{walker} I. Walker, \emph{Positive-Definiteness Endpoints of Heat-Deformed Riemann Xi Kernels}, research draft (2026).
+\href{https://github.com/iqwalker-debug/xi-positive-definiteness-/blob/c1fe37610245d0dd4a15300749c3bb6ef6e79f66/paper-ii/Paper-II.pdf}{Pinned manuscript}.
+\bibitem{gt} L. Grafakos and G. Teschl, On Fourier transforms of radial functions and distributions, \emph{J. Fourier Anal. Appl.} 19 (2013), 167--179. \href{https://doi.org/10.1007/s00041-012-9242-5}{DOI}.
+\bibitem{bernstein} J. A. Tropp, \emph{Matrix Analysis}, Caltech CMS Lecture Notes 2022-01, Theorem 19.48. \href{https://doi.org/10.7907/nwsv-df59}{DOI}.
+\bibitem{dlmf} NIST, \emph{Digital Library of Mathematical Functions}, \href{https://dlmf.nist.gov/18.5}{Section 18.5 (Rodrigues formulas)}, \href{https://dlmf.nist.gov/18.2}{Section 18.2 (zeros and interlacing)}, and \href{https://dlmf.nist.gov/18.16}{Section 18.16(v) (Hermite extreme zeros)}.
+\end{thebibliography}
+\end{document}
