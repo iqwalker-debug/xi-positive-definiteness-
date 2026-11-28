@@ -1,5 +1,5 @@
-"""Certify even-dimensional heat endpoints from D10 through D42.
-Run beside the other Paper II scripts. See even-heat-through-d42.md.
+"""Certify paired Xi heat endpoints and the edges used in the one-crossing bands.
+Run beside the other Paper II scripts. See xi-one-crossing-bands.md.
 """
 from fractions import Fraction
 from math import factorial, comb
@@ -10,7 +10,7 @@ from d10_origin_contour import enclose
 from d10_spectral_origin import run as real_axis
 
 
-def check_global(bits, dimension=10):
+def check_global(bits, dimension=10, *, odd_edge=False):
     ctx.prec = bits
     if dimension == 10:
         lam, upper = Fraction(-398449, 10**6), Fraction(-398448, 10**6)
@@ -33,9 +33,35 @@ def check_global(bits, dimension=10):
             38: -3412949537,
             40: -3658960483,
             42: -3905107955,
+            44: -4151360261,
         }
         low=brackets[dimension]
         lam,upper=Fraction(low,10**8),Fraction(low+1,10**8)
+    if odd_edge:
+        # Candidate enclosure for the neighboring odd endpoint (d+1).
+        odd_lower = {
+            10: -156452214,
+            12: -389117330,
+            14: -623091285,
+            16: -859180628,
+            18: -1097357708,
+            20: -1337326202,
+            22: -1578747291,
+            24: -1821317233,
+            26: -2064786062,
+            28: -2308955359,
+            30: -2553669997,
+            32: -2798809324,
+            34: -3044279509,
+            36: -3290007382,
+            38: -3535935663,
+            40: -3782019305,
+            42: -4028222714,
+            44: -4274517635,
+        }
+        numerator = odd_lower[dimension]
+        assert Fraction(numerator+1,10**8) < lam
+        lam,upper = Fraction(numerator,10**8), Fraction(numerator+1,10**8)
     m = dimension//2
     sign = (-1)**m
     L = ball(lam).union(ball(upper))
@@ -85,14 +111,23 @@ def check_global(bits, dimension=10):
                          for j in range(order+1))
         return (-1)**order * derivative
 
-    assert signed_origin(m) < 0
+    if odd_edge:
+        def origin_polynomial(parameter):
+            value = arb(0)
+            for j in range(m+1):
+                value = value*ball(parameter) + theta[j]/factorial(m-j)
+            return sign*value
+        assert origin_polynomial(lam)>0 and origin_polynomial(upper)<0
+    else:
+        assert signed_origin(m) < 0
     # For k(x) = f_(d-1)(sqrt(x)), k'(x) = -pi*f_(d+1)(sqrt(x)).
     # Its positive origin and single maximum imply positivity everywhere.
     assert signed_origin(m-1) > 0
-    split = Fraction(1,32) if dimension >= 22 else Fraction(1,16)
-    if dimension >= 36:
-        split = Fraction(1,40)
+    split = Fraction(2,3*dimension)
     derivative_cells=certify(m+1,Fraction(0),split)
+    if odd_edge:
+        print(bits, dimension+1, "PASS odd bracket and derivative", derivative_cells, flush=True)
+        return
     positive_cells=certify(m,split,Fraction(1,4))
 
     # For r>=1/2 certify each theta summand individually by the Paper II
@@ -131,5 +166,6 @@ if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Run without -O.')
     for precision in (512,768):
-        for dimension in range(10,43,2):
+        for dimension in range(10,45,2):
             check_global(precision,dimension)
+            check_global(precision,dimension,odd_edge=True)
