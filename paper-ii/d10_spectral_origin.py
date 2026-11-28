@@ -4,12 +4,13 @@ Angular frequency convention: let g(x)=exp(lambda*x)*Phi(sqrt(x)), Z>0.
 Projection from 11 dimensions gives pi^5*Z*f_10(0)=-int g^(5)(x)/sqrt(x) dx.
 Subtract the degree-4 Taylor polynomial T(x) and integrate by parts five times:
 pi^5*Z*f_10(0) = -2*(1/2)_5 * J, J=int (g(r^2)-T(r^2))/r^10 dr.
+For d=2m use a degree-(m-1) subtraction and factor 2*(-1)^m*(1/2)_m.
 All integrals are on the positive half-line.
 """
-from math import factorial
+from math import factorial, prod
 from flint import acb, arb, ctx
 
-DEGREE = 28
+DEGREE = 48
 
 def horner(coeff, x):
     y = 0
@@ -38,19 +39,20 @@ def coefficients(lam, pi):
     return [sum(a[k]*lam**(j-k)/factorial(j-k) for k in range(j+1))
             for j in range(DEGREE+1)]
 
-def run(bits, numerator, denominator):
+def run(bits, numerator, denominator, dimension=10):
     ctx.prec = bits
     pi = arb.pi()
     lam = arb(numerator)/denominator
-    assert -1 <= lam <= 0
+    assert -4 <= lam <= 0 and dimension in (10,12)
+    m = dimension//2
     b = arb(1)/4
     c = coefficients(lam, pi)
     # For |x|=1/4, |r|=1/2: |X_n|<9n^2 and Re(X_n)>n^2/2.
     # n^4 exp(-n^2/4)<=64/e^2<9 and sum exp(-n^2/4)<=1/(exp(1/4)-1).
     assert pi*arb(1).exp()<9 and pi/arb(1).exp()*arb(1).cos()>arb(1)/2
     M = 9*21*9*(arb(1)/4 + abs(lam)/4).exp()/((arb(1)/4).exp()-1)
-    near = sum(c[j]*b**(2*j-9)/(2*j-9) for j in range(5, DEGREE+1))
-    rem = M*4**(DEGREE+1)*b**(2*DEGREE-7)/((2*DEGREE-7)*(1-4*b*b))
+    near = sum(c[j]*b**(2*j+1-dimension)/(2*j+1-dimension) for j in range(m, DEGREE+1))
+    rem = M*4**(DEGREE+1)*b**(2*DEGREE+3-dimension)/((2*DEGREE+3-dimension)*(1-4*b*b))
     near += arb(0, rem.upper())
 
     def integrand(r, analytic):
@@ -60,20 +62,20 @@ def run(bits, numerator, denominator):
         for n in range(1, 10):
             x = base*n*n
             phi += (r/2-x).exp()*x*(2*x-3)
-        return ((lam*r2).exp()*phi-horner(c[:5], r2))/r**10
+        return ((lam*r2).exp()*phi-horner(c[:m], r2))/r**dimension
 
     mid = acb.integral(integrand, b, 2, abs_tol=1e-20).real
     # On [b,2], 2X^2 exp(-X/2)<=16 and X/2>=n^2.
     # n>=10: sum exp(-n^2)<= exp(-100)/(1-exp(-1)).
-    mid_err = 2*4**10*16*arb(1).exp()*arb(-100).exp()/(1-arb(-1).exp())
+    mid_err = 2*4**dimension*16*arb(1).exp()*arb(-100).exp()/(1-arb(-1).exp())
     mid += arb(0,mid_err.upper())
-    far = -sum(c[j]*arb(2)**(2*j-9)/(9-2*j) for j in range(5))
+    far = -sum(c[j]*arb(2)**(2*j+1-dimension)/(dimension-1-2*j) for j in range(m))
     # r>=2: X/4 >= 3r/2, X/4 >= 40+n as pi*exp(4)/4>41.
     # Thus 0<=exp(lam*r^2)*Phi(r)/r^10 <=16*exp(-r-40)/(e-1).
     assert pi*arb(4).exp()/4>41
     far += arb(0,(16*arb(-42).exp()/(arb(1).exp()-1)).upper())
-    scaled = -2*(arb(945)/32)*(near+mid+far)
-    print(bits, f"lambda={numerator}/{denominator}", "pi^5 Z f10(0) =", scaled, flush=True)
+    scaled = 2*(-1)**m*arb(prod(range(1,dimension,2)))/2**m*(near+mid+far)
+    print(bits, f"lambda={numerator}/{denominator}", f"B_{dimension} =", scaled, flush=True)
     return scaled
 
 if __name__ == "__main__":

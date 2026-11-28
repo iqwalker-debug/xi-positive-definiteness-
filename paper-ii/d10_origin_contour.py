@@ -8,18 +8,18 @@ Theta is analytic in this strip and rapidly decreasing at both ends
 Z F(t) = 2 Re integral_0^infty exp(it*z) exp(lambda*z^2)*Phi(z) du,
 z=u+i/4. Since |exp(it*z)|=exp(-t/4), absolute convergence allows
 integration in t first. Its ninth moment is 9!/(-iz)^10 = -9!/z^10.
-With area(S^9)=2*pi^5/4!, this gives the factor below. No Taylor
+With area(S^9)=2*pi^5/4!, this gives the factor below. For d=12 the eleventh moment gives +11!/z^12 by the same integral. No Taylor
 coefficients, singular real-axis quadrature or dimension walk is used.
 """
 from math import factorial
 from flint import acb, arb, ctx
 
 
-def enclose(numerator, denominator, bits):
+def enclose(numerator, denominator, bits, dimension=10):
     ctx.prec = bits
     pi = arb.pi()
     lam = arb(numerator)/denominator
-    assert -1 <= lam <= 0
+    assert -4 <= lam <= 0 and dimension in (10, 12)
     height = arb(1)/4
     end = 3
     first_omitted = 12
@@ -31,7 +31,7 @@ def enclose(numerator, denominator, bits):
         for n in range(1, first_omitted):
             x = base*n*n
             theta += (-x).exp()*x*(2*x-3)
-        return (lam*z*z+z/2).exp()*theta/z**10
+        return (lam*z*z+z/2).exp()*theta/z**dimension
 
     integral = acb.integral(integrand, 0, end, abs_tol=arb(2)**-100,
                             rel_tol=arb(2)**-100).real
@@ -40,14 +40,15 @@ def enclose(numerator, denominator, bits):
     e = arb(1).exp()
     assert pi*(2*height).cos()>2 and (2*height).cos()>arb(1)/2
     assert 8*(4/e)**2+12/e<32
-    omitted = (end*4**10*32*(arb(end)/2+height**2).exp()
+    omitted = (end*4**dimension*32*(arb(end)/2+abs(lam)*height**2).exp()
                *arb(-first_omitted**2).exp()/(1-1/e))
     # u>=3: exp(2u)n^2 >= 300+2u+n, by its value and derivative
     # at u=3 for n=1 and n^2-1>=n-1. |z|>=1 on this tail.
     assert (arb(2)*end).exp()>300+2*end+1
-    far = 32*(height**2-300).exp()/(e-1)  # integral exp(-3u/2) < 1
+    far = 32*(abs(lam)*height**2-300).exp()/(e-1)  # integral exp(-3u/2) < 1
     integral += arb(0, (omitted+far).upper())
-    factor = -arb(4)*factorial(9)/(factorial(4)*2**10)
+    m = dimension//2
+    factor = (-1)**m*arb(4)*factorial(dimension-1)/(factorial(m-1)*2**dimension)
     value = factor*integral
     print(bits, numerator, denominator, value, flush=True)
     return value
