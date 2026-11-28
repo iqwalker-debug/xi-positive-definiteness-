@@ -43,7 +43,7 @@ def run(bits, numerator, denominator, dimension=10):
     ctx.prec = bits
     pi = arb.pi()
     lam = arb(numerator)/denominator
-    assert -10 <= lam <= 0 and dimension in (10, 12, 14, 16, 18)
+    assert -40 <= lam <= 0 and dimension in range(10, 43, 2)
     m = dimension//2
     b = arb(1)/4
     c = coefficients(lam, pi)
