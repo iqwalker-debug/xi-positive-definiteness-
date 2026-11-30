@@ -4,6 +4,7 @@
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
@@ -11,7 +12,7 @@
 \newcommand{\ee}{\mathrm{e}}
 \title{Positive-Definiteness Endpoints of\\ Heat-Deformed Riemann Xi Kernels}
 \author{Ian Walker}
-\date{Working draft, November 27, 2026. Awaiting human review.}
+\date{Working draft, November 28, 2026. Awaiting human review.}
 \begin{document}
 \maketitle
 
@@ -24,7 +25,11 @@ an explicit upper bound for the admissible set: the smallest real root of a poly
 the even derivatives of the density at the origin. A computer-assisted proof shows that every one of these bounds is attained.
 The admissible set in each such dimension is the closed half-line ending at that root.
 In dimension five we also derive attainment from second-level log-concavity and one certified sign at the origin.
-The corresponding assertion in odd dimensions starting at twenty-nine remains conjectural.
+For a radial density that increases from negative values up to a single sign change,
+we give a criterion for nonnegativity of its codimension-one marginal. Applying it in
+dimensions ten and twelve identifies both heat endpoints as zeros of the corresponding
+spectral density at the origin, enclosed to widths $10^{-12}$ and $10^{-9}$ respectively.
+For every finite dimension $d\ge2$ we prove that its heat endpoint is finite, that successive endpoints decrease strictly, and that they tend to $-\infty$. Edge certificates and interpolation identify a single moving spectral zero on 24 parameter intervals through dimension 57.
 \end{abstract}
 
 \section{Setting}
@@ -203,10 +208,10 @@ $X_n(r)\ge\pi\ee\,\ee^{2z}\ge\tfrac{8539}{1000}(1+2z+2z^2)$, every summand is po
 \end{proof}
 
 \begin{conjecture}\label{conj}
-For every $m\ge14$, the polynomial $P_m$ has a smallest real root $\lambda_m$, and
+For every $m\ge29$, the polynomial $P_m$ has a smallest real root $\lambda_m$, and
 $A_{2m+1}=(-\infty,\lambda_m]$.
 \end{conjecture}
-The first case is dimension twenty-nine. The exact even-dimensional endpoints remain open here.
+The first remaining odd case is dimension fifty-nine. The extension through dimension fifty-seven is proved after Theorem~\ref{thm:all-finite}.
 
 \begin{remark}[Prior work and novelty]
 Theorem~\ref{thm:d3} is a corollary of known log-concavity. At $\lambda=0$, membership in $A_5$ is
@@ -223,6 +228,7 @@ studied heat-weighted theta moments \cite{CV88}. For odd dimensions seven
 through twenty-seven, Theorem~\ref{thm:sharp} gives a global sign
 certificate at each origin-polynomial endpoint. Priority for the explicit
 D5 endpoint and for the higher-dimensional classification remains open.
+Sra \cite[Theorem 1.1]{SraReciprocal} proves positive definiteness in all dimensions for powers of a reciprocal xi kernel on the real axis. Here the radial profile is the Fourier transform of the heat-weighted theta density.
 \end{remark}
 
 \begin{remark}[The de Bruijn--Newman family]
@@ -237,6 +243,321 @@ $t\ge\Lambda$, and $0\le\Lambda\le0.22$ \cite{RT,Polymath}. That threshold and t
 $\lambda_m$ concern different properties: reality of zeros in one case, radial positive
 definiteness in the other.
 \end{remark}
+
+\section{Coexistence of real zeros and positive definiteness}\label{sec:coexist}
+Let $B=\{\lambda\in\R:\text{ every zero of }F_\lambda\text{ is real}\}$
+and $C_d=A_d\cap B$. The zeros are those of the entire extension of $F_\lambda$.
+To decide coexistence in dimension ten we first extend Lemma~\ref{lem:down}.
+The sphere-mixture representation used below is Schoenberg's theorem
+in the form of Steerneman and van Perlo-ten Kleij \cite[Theorem~1]{SV}.
+If $h_R(u)$ denotes the first-coordinate density of a single sphere,
+then $h_R(\sqrt{x})$ is proportional on $0<x<R^2$ to $(R^2-x)^{k-1}$, with $k=(d-1)/2$.
+This is the truncated-power kernel used in the real-order mixture
+representation of Lef\'evre and Utev \cite[eq.~(1.1)]{LU}.
+Here we use that representation to track the factor $\ee^{-cx}$ and
+apply the resulting closure property to the Xi family.
+
+
+\begin{lemma}[Downward closure in every dimension]\label{lem:down-all}
+For every integer $d\ge1$, if $\lambda\in A_d$ and $c>0$, then $\lambda-c\in A_d$.
+\end{lemma}
+\begin{proof}
+In dimension one, $\rho_\lambda$ is an even probability density for every real
+$\lambda$, so Bochner's theorem gives $A_1=\R$. Suppose $d\ge2$ and $\lambda\in A_d$.
+By Bochner's theorem and uniqueness, the spectral probability measure on $\R^d$
+is rotation invariant. Disintegrating it over the radius gives a mixture of
+uniform sphere laws. Its first coordinate has law $\rho_\lambda(u)\,du$ by
+Fourier uniqueness. A sphere of radius $R>0$ has first-coordinate density
+proportional to $(R^2-u^2)^{(d-3)/2}$ on $|u|<R$, by the spherical
+surface element. The radius-zero component, if present, is a point mass
+at zero and is preserved by the tilt.
+
+For $|u|<R$, put $\alpha=(d-3)/2$. Then
+\[
+ \ee^{-cu^2}(R^2-u^2)^\alpha
+ =\ee^{-cR^2}\sum_{k=0}^\infty\frac{c^k}{k!}(R^2-u^2)^{\alpha+k}.
+\]
+Each summand, extended by zero outside the interval, is a positive multiple
+of the first-coordinate density of a uniform sphere of radius $R$ in
+$\R^{d+2k}$. Orthogonal projection of that sphere law onto the first $d$
+coordinates gives a rotation-invariant probability law on $\R^d$ with the
+same first coordinate. Tonelli's theorem allows these projected laws to
+be mixed over $k$ and $R$ with their positive weights. The resulting
+measure has first marginal $\ee^{-cu^2}\rho_\lambda(u)\,du$ and total mass
+$Z_{\lambda-c}/Z_\lambda$. After normalization its first marginal is
+$\rho_{\lambda-c}(u)\,du$. Rotation invariance therefore identifies its
+characteristic function at $\xi\in\R^d$ with $F_{\lambda-c}(\|\xi\|)$,
+proving the claim.
+\end{proof}
+
+\begin{corollary}[Coexistence]\label{thm:coexist}
+One has $B=[\Lambda/4,\infty)$. Put $\lambda_0=+\infty$. Then
+\begin{enumerate}
+\item $C_1=B$.
+\item $C_{2m+1}=[\Lambda/4,\lambda_m]$ for $1\le m\le4$.
+\item $[\Lambda/4,\lambda_m]\subseteq C_{2m}\subseteq[\Lambda/4,\lambda_{m-1}]$
+for $1\le m\le4$, with an unbounded upper interval for $m=1$.
+\item $C_d=\varnothing$ for every $d\ge10$.
+\end{enumerate}
+Consequently $C_d\ne\varnothing$ exactly for $1\le d\le9$.
+\end{corollary}
+\begin{proof}
+Since $F_\lambda(s)=H_{4\lambda}(2s)/H_{4\lambda}(0)$ with positive
+denominator, the closed real-zero threshold for $H_t$ gives the stated
+$B$ \cite{RT,Polymath}. The first assertion follows from $A_1=\R$.
+For the second, intersect Theorem~\ref{thm:sharp} with $B$ and use
+$\Lambda/4\le0.055<0.77<\lambda_4\le\lambda_m$ for $1\le m\le4$.
+The third follows by intersecting
+$A_{2m+1}\subseteq A_{2m}\subseteq A_{2m-1}$ with $B$.
+
+Paper~I \cite{PaperI} gives $0\notin A_{10}$. If $\lambda>0$ belonged
+to $A_{10}$, Lemma~\ref{lem:down-all} with $c=\lambda$ would imply
+$0\in A_{10}$. Thus $A_{10}\cap[0,\infty)=\varnothing$. Since
+$\Lambda\ge0$ \cite{RT}, this gives $C_{10}=\varnothing$, and restriction
+gives $C_d\subseteq C_{10}$ for every $d\ge10$.
+\end{proof}
+
+\begin{remark}[A uniform finite witness in dimension ten]
+Let $c_j$ and $N>0$ be the squared-distance histogram and normalization of
+the spacing-$7$ grid in Paper~I. Put
+\[
+ q(r)=N^{-1}\sum_j c_j\cos(7\sqrt j\,r).
+\]
+The \href{https://github.com/iqwalker-debug/xi-positive-definiteness-/blob/4e53689a04e144a8aabd716e19852d295be38157/paper-ii/D10-heat-witness.md}{uniform certificate and error bounds}
+give $\int_0^\infty \ee^{\lambda r^2}\Phi(r)q(r)\,dr<-1/1000$
+for every $0\le\lambda\le1$. Dividing by the positive half-line mass gives
+the normalized Gram form of the same grid for $F_\lambda$. For $\lambda>1$
+the D9 upper bound already excludes D10. This proves the D10 exclusion
+in the coexistence corollary independently of Lemma~\ref{lem:down-all}.
+A companion certificate verifies $Q_4(x;1/16)>0$ for all $x>0$.
+Thus $1/16\in C_9$, since $\Lambda/4\le0.055<1/16$.
+\end{remark}
+
+\begin{remark}[The value of $\Lambda$]
+The dimension classification uses the bounds $0\le\Lambda\le0.22$.
+The Riemann hypothesis is equivalent to $\Lambda\le0$ \cite{RT};
+the proof announced by Alp\"oge and its verification
+\cite{Alpoge,LeanRH} therefore specialize $\Lambda$ to zero.
+In particular $C_1=[0,\infty)$, $C_{2m+1}=[0,\lambda_m]$ for
+$1\le m\le4$, and the even-dimensional bounds in item~3 have lower
+endpoint zero. Thus the single parameter $\lambda=0$ realizes
+coexistence simultaneously in dimensions one through nine.
+\end{remark}
+
+\section{A projection criterion and two even-dimensional endpoints}\label{sec:d10}
+Let $f_{d,\lambda}$ be the radial spectral density in the angular-frequency convention
+of Paper~I and put $B_d(\lambda)=\pi^{d/2} Z_\lambda f_{d,\lambda}(0)$.
+The next lemma states the sign test directly for a radial profile.
+
+\begin{lemma}[Projection of a density with one sign change]\label{lem:project}
+Let $h:[0,\infty)\to\R$ be continuous with $\int_0^\infty |h(r)|\,dr<\infty$.
+Suppose there is a $c>0$ such that $h$ is nonpositive and nondecreasing
+on $[0,c]$, and $h\ge0$ on $[c,\infty)$. Then the line integral $p(s)=2\int_0^\infty h(\sqrt{s^2+t^2})\,dt$ is
+everywhere nonnegative if and only if $\int_0^\infty h(t)\,dt\ge0$.
+\end{lemma}
+\begin{proof}
+Each line integral converges absolutely. On a bounded $t$-interval
+this follows from continuity. In the tail, changing variables to
+$r=\sqrt{s^2+t^2}$ gives the bounded factor $r/\sqrt{r^2-s^2}$ for $r>2s$.
+When $h(|\cdot|)$ is an integrable density on $\R^{d+1}$, $p$ is the
+radial profile of its codimension-one marginal.
+For $s<c$, the contribution from $\min(h,0)$ is at least its value at
+zero because this function is nondecreasing everywhere. For the positive part,
+changing variables to $r=\sqrt{s^2+t^2}$ gives
+$2\int_c^\infty h(r)r/\sqrt{r^2-s^2}\,dr\ge2\int_c^\infty h(r)\,dr$.
+Thus $p(s)\ge p(0)$ for $s<c$. For $s\ge c$ the original integrand is
+nonnegative. Necessity follows by evaluating at zero.
+\end{proof}
+
+\begin{theorem}\label{thm:d10}
+For $d=10,12$, let $J_d$ be the interval in the second column below.
+There is a unique zero $E_d$ of $B_d$ in $J_d$, and $A_d=(-\infty,E_d]$.
+\[
+\begin{array}{c|c|c}
+ d & J_d & \text{strict enclosure of } E_d\\ \hline
+ 10 & [-0.398449,-0.398448] & (-0.398448207016,-0.398448207015)\\
+ 12 & [-2.727315988,-2.727315987] & (-2.727315988,-2.727315987)
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+Write $d=2m$, $x=r^2$ and $D_m(x)=(-1)^m g_\lambda^{(m)}(x)$.
+The dimension walk identifies $D_m(r^2)$ with
+$\pi^m Z_\lambda f_{d+1,\lambda}(r)$.
+For each of the two intervals the certificate verifies $D_m(0)<0$,
+$D_m'>0$ on $[0,s_d]$, and $D_m>0$ on $[s_d,\infty)$ with $s_d=2/(3d)$,
+uniformly for $\lambda\in J_d$. Thus the signed density has the shape
+required by Lemma~\ref{lem:project}. Its marginal is $f_{d,\lambda}$ by
+Fourier uniqueness. Bochner's theorem now gives
+$\lambda\in A_d$ if and only if $B_d(\lambda)\ge0$ on $J_d$.
+
+Here are the certificate details. On $x\le1/4$, convolve the Taylor
+series of $H$ with the exponential series, enlarging the disk bound from
+Theorem~\ref{thm:sharp} by $\exp((3/5)\sup_{J_d}|\lambda|)$.
+Use the differentiated Cauchy bound for orders $m+1$ and $m$.
+For $r\ge1/2$ the tail substitution of Theorem~\ref{thm:sharp}
+makes every nonzero polynomial coefficient positive, including the constant.
+The respective counts of derivative cells, value cells and positive tail
+coefficients are $(1,1,104)$ for $m=5$ and $(1,2,135)$ for $m=6$.
+
+For $U_\lambda=Z_\lambda F_\lambda$, Fourier inversion gives
+\[
+ B_d=\frac{2^{1-d}}{\Gamma(d/2)}\int_0^\infty t^{d-1}U_\lambda(t)\,dt,
+ \qquad B_d'=-\frac{d-1}{2}B_{d-2}\quad(d>2).
+\]
+Indeed $\partial_\lambda U_\lambda=-U_\lambda''$; two integrations by parts
+give $(d-1)(d-2)$ and the ratio of normalization constants is
+$1/[2(d-2)]$. The boundary terms vanish by the uniform Schwartz bounds
+on compact parameter intervals and the powers of $t$ at zero.
+Theorem~\ref{thm:sharp} gives $J_{10}\subset A_9$ and $J_{12}\subset A_{11}$
+(the odd endpoints are respectively $\lambda_4>0$ and $\lambda_5>-1.565$).
+In either case the continuous radial density $f_{d-1,\lambda}$ is
+nonnegative with total mass one. Hence
+$f_{d-2,\lambda}(0)=2\int_0^\infty f_{d-1,\lambda}(t)\,dt>0$.
+Thus $B_d$ decreases strictly on $J_d$.
+
+At the left and right ends of each strict enclosure the computed signs of
+$B_d$ are positive and negative, respectively. Strict decrease and continuity
+give the unique root. The projection test admits that root and excludes the
+part of $J_d$ above it. Downward closure (Lemma~\ref{lem:down-all}) gives
+the asserted half-line.
+\end{proof}
+
+To replay both applications run \texttt{d10\_spectral\_global.py} in
+the supplement. For dimension $d=2m$ the shifted-contour origin calculation
+integrates $\exp(\lambda z^2)\Phi(z)/z^d$ on $z=u+i/4$, $u\ge0$, and takes
+the real part with factor $4(-1)^m(d-1)!/[2^d(m-1)!]$.
+The real-axis check subtracts the Taylor polynomial of $g_\lambda(x)$ at
+zero through degree $m-1$ and uses a degree-70 expansion near zero in the current verifier.
+Both enclose $B_d$ in the same normalization. The projection lemma and
+the even-dimensional endpoint theorem remain outside the Lean development.
+
+\paragraph{A known covariance boundary recovered by projection.}
+Posa \cite[Section 3.1]{Posa} treats differences of Mat\'ern covariances
+of equal smoothness. Take smoothness $1/2$ and the planar kernel
+$K_a(r)=\exp(-2r)-a\exp(-r)$, with $a\ge0$.
+Its three-dimensional spectral density, up to a common positive constant, is
+\[
+ h_a(t)=\frac{2}{(4+t^2)^2}-\frac{a}{(1+t^2)^2}.
+\]
+This density has an integrable algebraic tail in three dimensions.
+When $a\le1/8$, it is everywhere nonnegative. For $1/8<a\le1/4$,
+factor out $(4+t^2)^{-2}$. The remaining factor
+$2-a[(4+t^2)/(1+t^2)]^2$ increases from $2-16a<0$ to $2-a>0$.
+While this factor is negative, its product with the decreasing positive
+prefactor is increasing. Thus Lemma~\ref{lem:project} applies and
+\[
+ \int_0^\infty h_a(t)\,dt=\frac{\pi}{16}(1-4a).
+\]
+For $a>1/4$ the planar spectral density is negative at zero.
+This recovers the known planar range $0\le a\le1/4$, including equality.
+
+\section{Endpoints in every finite dimension}
+\begin{theorem}\label{thm:all-finite}
+For every $d\ge2$, $A_d=(-\infty,E_d]$ for a finite $E_d$.
+The endpoints decrease strictly and tend to $-\infty$. Thus each finite
+$d\ge2$ is the exact maximum dimension for $E_{d+1}<\lambda\le E_d$.
+Dimension one occurs for $\lambda>E_2$.
+\end{theorem}
+\begin{proof}
+Fix a dimension and a compact parameter interval $J$. In odd dimension
+$2j+1$, the signed derivative in Lemma~\ref{lem:crit} has the sign of the
+spectral density. In each theta summand its polynomial $w_j$ from the tail
+recurrence of Theorem~\ref{thm:sharp} has leading term
+$2(2r)^jX^{j+2}$: only multiplication by $2rX$ raises the degree in $X$.
+On $r\ge1$ all lower coefficients are bounded in absolute value by
+$C(1+r)^N$ uniformly for $\lambda\in J$. Since $X_n\ge\pi e^{2r}$,
+the leading term dominates their sum for all $n$ beyond one common radius
+in $r$. Termwise differentiation is justified by local normal convergence.
+Thus the density is strictly positive on a tail whose starting radius works
+for every $\lambda\in J$. In even dimensions the same conclusion follows
+by integrating the adjacent odd density over one coordinate.
+
+To see that $A_{2m+1}$ is nonempty, take $\lambda=0$ in this tail estimate
+for all orders $0\le j\le m$. For $c>0$, the signed $m$th derivative of
+$e^{-cx}H(x)$ divided by $e^{-cx}$ is
+$\sum_{j=0}^m\binom mj c^{m-j}(-1)^j H^{(j)}(x)$.
+All terms are positive on a common tail. On the remaining compact interval
+the leading coefficient $H$ has a strictly positive minimum and the other
+coefficients are bounded. Sufficiently large $c$ therefore gives admission.
+Restriction proves nonemptiness in even dimensions. Downward closure is
+Lemma~\ref{lem:down-all}, and continuity of every finite Gram form gives closedness.
+
+If $A_2$ were unbounded above, downward closure would give $A_2=\R$.
+For each $\lambda$, the rotation-invariant planar spectral law would then
+have first marginal $\rho_\lambda$. With $R$ its random radius and
+$Z=Z_\lambda$, angular averaging gives
+$Z'/Z=\mathbb E[R^2]/2$ and $Z''/Z=3\mathbb E[R^4]/8$.
+Both coordinates have finite fourth moments, so the radial fourth moment is
+finite. Hence $ZZ''\ge3(Z')^2/2$. The positive function $Z^{-1/2}$
+would be concave on $\R$ with strictly negative derivative at zero.
+Its tangent there eventually becomes negative, a contradiction.
+Dimension restriction now bounds every $E_d$ for $d\ge2$.
+
+At $\lambda_0=E_{d+1}$ the $(d+1)$-dimensional density is everywhere
+nonnegative and strictly positive on a tail. Its one-coordinate marginal is
+strictly positive at every radius in dimension $d$. Apply the first paragraph
+in dimension $d$ to $J=[\lambda_0-1,\lambda_0+1]$ to obtain one tail
+radius $R_J$ for the whole parameter neighborhood. On $[0,R_J]$ the density
+at $\lambda_0$ has a positive minimum. Joint continuity preserves this
+minimum up to a factor of two for all sufficiently small parameter changes:
+the theta density has uniform Schwartz bounds on $J$, as do its Fourier
+transform and the smooth radial lift of that even profile in fixed dimension.
+Together the compact ball and common tail give admission for some
+$\lambda>\lambda_0$. This proves $E_d>E_{d+1}$.
+
+Finally, admission of one $\lambda$ in every dimension would make
+$g_\lambda$ completely monotone by Lemma~\ref{lem:crit}. By Bernstein's
+theorem its nonzero positive representing measure gives
+$g_\lambda(x)\ge \mu([0,T])e^{-Tx}$ for some finite $T$ with positive mass.
+But $X_n=\pi n^2 e^{2\sqrt{x}}$ in the theta series implies
+$e^{Mx}g_\lambda(x)\to0$ for every finite $M$: absorb the polynomial in
+$X_n$ into $e^{X_n/2}$ and sum the remaining Gaussian tail in $n$.
+This contradiction gives $E_d\to-\infty$.
+\end{proof}
+
+\subsection*{One moving spectral zero on 24 parameter intervals}
+For each even $d=2m$ from 10 through 56 and
+$E_{d+1}<\lambda\le E_d$, the spectral density in dimension $d+1$
+has one positive radial zero. It is negative below that radius and positive
+above it. Its squared radius increases strictly with $\lambda$ and tends
+to zero as $\lambda\downarrow E_{d+1}$.
+
+Here are the numerical hypotheses and the interpolation step. Let $a$ be the
+lower end of the odd endpoint bracket, $b$ the upper end of the even bracket,
+and $s=2/(3d)$. The even-edge checks give $Q_m(x;b)>0$ for $x\ge s$.
+They give a single sign change of the $(d+1)$-density at $b$ and a positive
+origin for the $(d-1)$-density. The dimension walk makes the latter density
+increase to one maximum and then decrease to zero, so $Q_{m-1}(x;b)>0$.
+Restriction and the Leibniz formula for a downward shift give
+$Q_{m-1}(x;\lambda)>0$ for $a\le\lambda\le b$.
+The two edge checks give $Q_{m+1}(x;a),Q_{m+1}(x;b)<0$ on $[0,s]$.
+The identities
+\[
+ \partial_\lambda Q_m=-mQ_{m-1},\qquad
+ \partial_\lambda^2 Q_{m+1}=m(m+1)Q_{m-1}
+\]
+extend positivity of $Q_m$ on $[s,\infty)$ and negativity of $Q_{m+1}$
+on $[0,s]$ to the whole parameter interval by monotonicity and convexity.
+Consequently $e^{\lambda x}Q_m$ increases strictly up to $s$.
+The two origin signs in the odd bracket isolate the root $E_{d+1}$ of
+$P_m$; above it the origin is negative. Strict decrease of $Q_m(0;\lambda)$
+extends to all $\lambda\le b$ by the same downward shift argument, making
+this the smallest real root. At the unique spatial zero,
+$\partial_x Q_m=-Q_{m+1}>0$, so implicit differentiation gives
+$x'(\lambda)=m Q_{m-1}/(-Q_{m+1})>0$ and continuity at the odd endpoint.
+The even endpoint is isolated by the projected origin signs and the heat
+identity in Section~\ref{sec:d10}.
+
+The linked replays cover
+\href{https://github.com/iqwalker-debug/xi-positive-definiteness-/blob/9353cf3755aa2ba031a7bb81c1fc3e8b7dbc72d4/paper-ii/band-replay.txt}{18 pairs through D45}
+and \href{https://github.com/iqwalker-debug/xi-positive-definiteness-/blob/9353cf3755aa2ba031a7bb81c1fc3e8b7dbc72d4/paper-ii/d46-d57-replay.txt}{six further pairs through D57}.
+At D46 the degree-120 spatial remainder was inconclusive. The successful
+configuration combined degree 168 in the spatial expansion, degree 70 in
+the real-axis origin expansion, and tighter contour integration tolerances.
+The six further pairs passed at 768 and 1024 bits. The computations certify
+the edge inequalities used above. The one-zero assertion in higher dimensions
+and the asymptotic rate of $E_d$ remain open here.
 
 \section{Reproducibility}\label{sec:repro}
 The \href{https://github.com/iqwalker-debug/xi-positive-definiteness-/tree/f3e8864e02d2257e1d01714c6446548c585dff5b/paper-ii}{versioned verification supplement} contains the programs, pinned dependencies,
@@ -254,7 +575,17 @@ A second implementation, using directed integer arithmetic, recomputes the brack
 checks from the same analytic reduction. Five Lean modules check polynomial and heat-derivative
 identities, finite arithmetic on supplied coefficient enclosures, and implications used in the
 endpoint and remainder arguments. The theta enclosures, Fourier criterion for this kernel, and
-full regional inequalities remain external to Lean.
+full regional inequalities remain external to Lean. The Gaussian-tilt module
+checks the shell argument under its spectral representation hypotheses.
+A separate Lean proof connects the concrete heat family and the Paper~I grid
+to the uniform integral bound above. It uses the classical zero threshold,
+its published bounds, the D9 upper bound, the D9 fourth-derivative sign
+at $1/16$, and three fixed bounds on the D10 moments
+$m_j=\int_0^\infty\Phi(r)q(r)r^{2j}/j!\,dr$.
+Arb checks $m_0\le-3/2000$, $m_1\le-1$, and
+$\sum_{j=2}^{48}\max(m_j,0)\le3/4$. Lean bounds the integrated
+exponential remainder by $10^{-6}$ and deduces the stronger upper bound
+$-1499/10^6-\lambda/4$ on the half-line integral for $0\le\lambda\le1$.
 
 \section*{Acknowledgments}
 The endpoints were first observed in computations carried out with ChatGPT (OpenAI). The
@@ -277,6 +608,10 @@ hypothesis}, Constr. Approx. 4 (1988), 175--198.
 Riemann $\xi$-function}, \href{https://arxiv.org/abs/1309.0055}{arXiv:1309.0055}.
 \bibitem{PS} M. Planat and P. Sol\'e, \emph{Second-Level Concavity of the
 Riemann $\Xi$ Kernel}, \href{https://arxiv.org/abs/2608.19160}{arXiv:2608.19160} (2026).
+\bibitem{Posa} D. Posa, \emph{Covariance models through difference between Mat\'ern families},
+Stoch. Environ. Res. Risk Assess. 39 (2025), 1345--1358.
+\href{https://doi.org/10.1007/s00477-025-02916-2}{doi:10.1007/s00477-025-02916-2}.
+\bibitem{SraReciprocal} S. Sra, \emph{On some positivity properties of the Riemann $\Xi$ function}, \href{https://arxiv.org/abs/2611.02944}{arXiv:2611.02944} (2026).
 \bibitem{Sra} S. Sra, \emph{Sharp order-four sign regularity of a Jacobi theta kernel},
 \href{https://hexagonmath.org/pdf/2610.00721v1}{hexagon:2610.00721v1} (2026).
 \bibitem{GT} L. Grafakos and G. Teschl, \emph{On Fourier transforms of radial functions and
@@ -286,5 +621,14 @@ Forum Math. Pi 8 (2020), e6.
 \bibitem{Polymath} D. H. J. Polymath, \emph{Effective approximation of heat flow evolution of the
 Riemann $\xi$ function, and a new upper bound for the de Bruijn--Newman constant},
 Res. Math. Sci. 6 (2019), Paper No. 31.
+\bibitem{SV} A. G. M. Steerneman and F. van Perlo-ten Kleij,
+\href{https://doi.org/10.1016/j.exmath.2005.01.002}{Spherical distributions: Schoenberg (1938) revisited},
+Expo. Math. 23 (2005), 281--287.
+\bibitem{LU} C. Lef\'evre and S. Utev,
+\href{https://doi.org/10.1051/ps/2012012}{Convolution property and exponential bounds for symmetric monotone densities},
+ESAIM Probab. Stat. 17 (2013), 605--613.
+\bibitem{Alpoge} L. Alp\"oge, \href{https://alpo.ge/remark.pdf}{announcement of a formal proof of the Riemann hypothesis}, November 20, 2026.
+\bibitem{LeanRH} Lean FRO and Mathlib Initiative, \href{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{Lean verification of the Riemann Hypothesis}, November 21, 2026.
 \end{thebibliography}
 \end{document}
+
