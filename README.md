@@ -1,5 +1,7 @@
 # xi-positive-definiteness-
 
+[November 29 findings and verification data](supplements/2026-11-29-endpoints/README.md) include the exact first obstructed correlation rank for a sextic marginal, the explicit rank-six and rank-seven matrices, and the radial endpoint proofs.
+
 ## How to cite these papers
 
 For Papers I–IV, cite Ian Walker and the title of the manuscript containing the result. The [paper-specific BibTeX entries](papers.bib) link to the exact manuscript versions. For the collection and its verification materials, use the [repository citation](CITATION.cff).
