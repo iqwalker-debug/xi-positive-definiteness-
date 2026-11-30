@@ -9,4 +9,5 @@ for mod in AxiomDraft D9Coverage D9Fourier D9Mellin ThetaSeries ThetaCosine Thet
 done
 lean -o "$out/EndpointHeat.olean" EndpointHeat.lean
 lean -o "$out/HeatMomentCertificate.olean" HeatMomentCertificate.lean
-lean XiCoexistence.lean
+lean -o "$out/XiCoexistence.olean" XiCoexistence.lean
+lean XiRH.lean
