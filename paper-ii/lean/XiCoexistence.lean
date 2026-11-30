@@ -465,6 +465,14 @@ theorem concreteCutoff {L : ℝ} (hL : 0 ≤ L) (hupper : L ≤ 0.22)
     change L/4 ≤ 1/16
     linarith
 
+/-- Public form of the decay bound for the weight tilted by `3`. -/
+theorem positiveWeight_three_decay :
+    ∃ C : ℝ, ∀ r > 0, ‖positiveWeight 3 r‖ ≤ C * Real.exp (-r) :=
+  ⟨tailConstant, fun _ hr => weight_bound_triple le_rfl hr⟩
+
+/-- Public form of the continuity of the theta weight. -/
+theorem phi_continuous : Continuous phi := phi_smooth.continuous
+
 #print axioms entire_on_real
 #print axioms heatScaling
 #print axioms zeroThreshold
