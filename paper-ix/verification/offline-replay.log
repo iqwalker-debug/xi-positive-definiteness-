@@ -1,0 +1,9 @@
+PASS 22 supplement file hashes
+PASS capacity_check regenerated records
+PASS hierarchy_check regenerated records
+PASS cube_check regenerated records
+PASS dimension_check.py matches archived records
+PASS star_fixed_check.py matches archived records
+PASS check_uniform_star.py matches archived records
+PASS interval oracle recorded outputs
+PASS 4 oracle controls; 8 direct 56-point Gram forms enclosed

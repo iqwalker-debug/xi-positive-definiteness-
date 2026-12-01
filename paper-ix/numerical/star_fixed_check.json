@@ -1,0 +1,31 @@
+{
+  "assumptions": "fixed-TV family, every real S>=16 and every t in [0,10^-5] giving TV=10^-6",
+  "lower_t": "1176044209/552738816000000",
+  "two_shell": {
+    "q": "31/32",
+    "second_squared_radius_ratio": 21,
+    "axes": [
+      3040000,
+      4960000
+    ],
+    "dimension": 8000000,
+    "points": 8000001,
+    "distinct_kernel_values": 6,
+    "h_squared": "\u2212256 log(31/32)",
+    "coefficients": "(c0,c1/n1 repeated n1 times,c2/n2 repeated n2 times); see code",
+    "stationary_response_upper": "-66/1000",
+    "certified_form_upper": "-1/100000000",
+    "positive_control": "strictly positive (checked exactly)",
+    "count_includes_origin": true
+  },
+  "one_probe": {
+    "v": "1/68719476736",
+    "perpendicular_axes": 30000000000000,
+    "probe_radius": "16 sqrt(log(2))",
+    "dimension": 30000000000001,
+    "points": 60000000000002,
+    "normalized_residual_norm_squared_upper": "201813311778807283097/2992430846155161600000000000000000",
+    "normalized_probe_pairing_lower": "1047332743920034519867/1215485510630277906432000000",
+    "compressed_determinant_upper": "-3116461929600599523912465280847642587540919981/4616890707975460704624105749925952959283200000000000000000"
+  }
+}

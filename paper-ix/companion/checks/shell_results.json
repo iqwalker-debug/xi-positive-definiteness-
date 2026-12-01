@@ -1,0 +1,44 @@
+{
+  "ambient_dimension": 4,
+  "admitted_dimension": 3,
+  "delta_bits": 27,
+  "polynomial_coefficients": [
+    "0",
+    "2700/157",
+    "-9900/157",
+    "8595/157",
+    "-2637/157",
+    "312/157",
+    "-12/157"
+  ],
+  "moment_orders_matched": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "input_derivative_orders_matched_at_zero": [
+    0,
+    2
+  ],
+  "exclusion_dimension_origin_ratio": "1",
+  "shell_radius_squared": "1/18014398509481984",
+  "scaled_shell_radius_squared": 1,
+  "P_at_shell": "-6",
+  "exclusion_ratio_strict_upper": "-1",
+  "admission_ratio_lower": "21069520853/21072183296",
+  "relative_density_error_upper": "887481/189801353679496780428869632",
+  "log_density_curvature_upper": "-851208084248861292897389411885953496015821/427394652852698710108000077383851676008448",
+  "observation_residuals": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "control": "zero polynomial gives all spectral ratios 1 and log curvature -2",
+  "method": "rational nullspace, Gaussian projection, global polynomial envelopes; no grid"
+}

@@ -1,0 +1,352 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{163F4B}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Ian Walker},pdftitle={Gaussian moment matching and the largest admissible dimension}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\TV}{\operatorname{TV}}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+{\small\color{ink}\sffamily GENERAL DIMENSION THEORY \quad PAPER IX \hfill Research draft, 1 December 2026}
+\medskip
+
+{\LARGE\bfseries Gaussian moment matching and the largest admissible dimension}
+
+Ian Walker \quad {\small GENESIS--AXIOM programme; AI-assisted mathematical development}
+
+\textbf{Question.} Gaussian moments of every fixed finite order allow every dimension capacity from three upwards, arbitrarily close to the Gaussian [1]. What if the distance from the Gaussian is specified exactly? The number of matched moments then governs how high the dimension can be.
+
+Take $g$ to be the standard normal density. For an even density $f$, put $K_f(s)=\int\cos(sx)f(x)\,dx$ (angular frequency). A dimension $d$ is admissible when $[K_f(\|x_i-x_j\|)]_{ij}$ is positive semidefinite for every finite configuration in $\R^d$. Write $\TV(f,g)=\frac12\int |f-g|$. Fix $C>1$, $0<\eta<1$ and an integer $m\ge1$. Let $D_m(r)$ be the supremum of admissible dimensions among positive, even, real-analytic Schwartz densities satisfying
+\[
+ f\le Cg,\qquad -(\log f)''\ge\eta,\qquad
+ \TV(f,g)=r,\qquad \int x^j f(x)\,dx=\int x^j g(x)\,dx\quad(0\le j\le 2m).
+\]
+
+\begin{theorem}[Sharp dimension law at fixed Gaussian distance]\label{hierarchy}
+For every fixed $m,C,\eta$ above, there are positive constants $c,B,r_0$ such that for $0<r<r_0$,
+\[
+                 c\,r^{-2/m}\ \le\ D_m(r)\ \le\ B\,r^{-2/m}.
+\]
+The upper bound needs only the envelope and the moment conditions on a $d$-admissible even density. When $m$ is even, the upper bound also holds without the envelope. The lower bound retains analyticity, curvature, envelope and exact distance simultaneously.
+\end{theorem}
+
+\begin{center}\begin{tabular}{lc}
+\toprule Gaussian moments matched & Largest possible admissible dimension\\\midrule
+Through order 4 & $\Theta(r^{-1})$\\
+Through order 6 & $\Theta(r^{-2/3})$\\
+Through order 8 & $\Theta(r^{-1/2})$\\
+Through order 12 & $\Theta(r^{-1/3})$\\\bottomrule
+\end{tabular}\end{center}
+If normalized moment errors up to $\varepsilon$ are allowed, the sharp discrepancy in dimension $d$ is of order $d^{-m/2}+\varepsilon$ (page 5). The constants depend on the fixed matching order. The result gives an extremum over the stated class; it does not assign a capacity to an individual density from its moments and distance.
+
+\textbf{Geometric consequence.} A negative Gram matrix witnesses failure. Sections 1--5 give two explicit detection strategies under matching through order four, together with rigorous finite examples. One uses polynomially many points; the other achieves the optimal dimension exponent at a potentially much larger point count. In the first failing dimension alone there is no finite uniform point budget even at one specified positive Gaussian distance [1].
+\newpage
+\section*{Dimension law: upper bound}
+Let $T_d=\sqrt d\,U_1$, with $U$ uniform on the
+unit sphere. A $d$-admitting input has the law $\sqrt A\,T_d$, $A\ge0$
+independent of $T_d$, by its spherical representing measure. $g$ has the
+same representation with $A_*=\chi^2_d/d$ independent of $T_d$. Comparison
+of even moments gives $\mathbb E A^j=\mathbb E A_*^j$ for $j\le m$
+and $\mathbb E A^j\le C\mathbb E A_*^j$ for all integers $j\ge0$.
+By summing the exponential series, $\mathbb E e^{tdA}\le
+C(1-2t)^{-d/2}$ for $0<t<1/2$. Optimization in $t$ gives
+\[
+  \mathbb P(A-1>u)\le C\exp[-d(u-\log(1+u))/2]\qquad(u>0).
+\]
+Integration of this bound gives $\mathbb E(A-1)_+^m=O_{m,C}(d^{-m/2})$:
+the exponent is bounded above by $-c d u^2$ for $0<u<1$ and $-c d u$ for $u\ge1$.
+The same bound on both tails of $A_*$ follows from its chi-square MGF,
+using $\mathbb P(1-A_*>u)\le\exp(d(u+\log(1-u))/2)$ for $0<u<1$.
+For even $m$, the matched centered moment controls
+$\mathbb E|A-1|^m$. For odd $m$, write this as
+$2\mathbb E(A-1)_+^m-\mathbb E(A_*-1)^m$. Both give $O_{m,C}(d^{-m/2})$.
+
+Let $Q_d(a)$ denote the law of $\sqrt a\,T_d$ on the line. The Taylor
+polynomial $P_{m-1}(a)$ in $a$ about $1$ satisfies, in signed-measure
+mass norm,
+\[
+     \|Q_d(a)-P_{m-1}(a)\|\le B_m |a-1|^m
+                 \qquad(d\ge 4m+10,\ a\ge0).
+\]
+Indeed, writing $y=x^2/(da)$ and $\beta=(d-3)/2$, the density is a constant
+times $a^{-1/2}(1-y)_+^\beta$. Its $j$th $a$ derivative for $j\le m$ is
+$a^{-j}$ times the density times a linear combination of
+$\beta(\beta-1)\cdots(\beta-l+1)(y/(1-y))^l$, $0\le l\le j$, with
+coefficients depending only on $j$. This follows by differentiating once
+and induction. Since $\beta>m$, extension by zero at the edge contributes
+no boundary distributions for these derivatives. Under the density,
+$y$ is beta with parameters $1/2,(d-1)/2$. In particular
+$\mathbb E(y/(1-y))^l=(1/2)_l\big/\prod_{i=1}^l((d-1)/2-i)$.
+The products with falling $\beta$ are uniformly bounded. Thus the mass norms
+of all these derivatives are bounded on $1/2\le a\le3/2$, and Taylor's
+formula with integral remainder applies there (the pointwise derivatives are
+continuous across the boundary and their $L^1$ norms are uniformly bounded).
+Away from this interval the bound follows from unit mass and bounded Taylor
+coefficients; $Q_d(0)$ is the atom at zero. On averaging the Taylor polynomials
+for $A,A_*$ cancel exactly, proving $\mathrm{TV}(f,g)=O_{m,C}(d^{-m/2})$.
+
+For even $m$ the signed centered $m$th moment of $A$ is already its absolute moment; the Chernoff argument for $A$ can be omitted entirely. For the bound on $D_m(r)$, small dimensions outside the Taylor estimate can be absorbed into $B$.
+
+\newpage
+\section*{Dimension law: attaining the exponent}
+Begin with $A_*$ and use coordinates
+$u=\sqrt{d}(a-1)$. The density of this variable converges uniformly on
+each fixed compact interval to the $N(0,2)$ density, by the chi-square
+density formula and Stirling's approximation. Choose $m+1$ distinct fixed
+centres and fixed translates $\psi_i$ of a smooth compactly supported
+probability density, all supported in a fixed bounded interval. The matrix
+$M_{ji}=\int u^j\psi_i(u)du$, $0\le j\le m$, is invertible: these integrals
+are monic polynomials in the translation centres of successive degrees.
+Fix $a_0=1/2$, $u_0=\sqrt d(a_0-1)$ and $\rho=\kappa d^{-m/2}$.
+Add mass $\rho$ at $u_0$ and subtract the signed density
+$\sum_i c_i\psi_i$, with $Mc=(\rho u_0^j)_{j=0}^m$. All
+$|c_i|=O_m(\kappa)$ uniformly in $d$, and all moments through $m$ in
+$u$ (thus also in $a$) are retained exactly. Small fixed $\kappa>0$
+makes the resulting mixing law nonnegative: the subtracted density is
+supported on the compact interval where the unperturbed density has a
+uniform positive lower bound. All modified $a$ are nonnegative for large
+$d$. The resulting $d$-dimensional spherical law gives a first marginal
+$q_d$ with the required moments.
+
+For fixed nonzero $t$ let $F_d(a,t)=\mathbb E e^{it\sqrt{a}T_d}$.
+The sphere moment formula gives the entire series in $a$
+\[
+ F_d(a,t)=\sum_{j\ge0}\frac{(-at^2/2)^j}{j!}
+      \prod_{k=0}^{j-1}(1+2k/d)^{-1}.
+\]
+It and all fixed $a$ derivatives converge on compact sets to those of
+$e^{-at^2/2}$ by domination. Subtract the degree-$m$ Taylor polynomial
+in $a$ at 1; its contribution to the expectation against the signed change
+of mixing measure is zero. Over the compact $u$-supports the remainder
+is $O_{m,t}(d^{-(m+1)/2})$, giving total signed-bump error
+$O_{m,t}(\kappa d^{-(m+1)/2})$. At $a_0$ it tends to
+\[
+ e^{-t^2/2}\left(e^{(1-a_0)t^2/2}-
+       \sum_{j=0}^m\frac{((1-a_0)t^2/2)^j}{j!}\right)>0 .
+\]
+Thus $K_{q_d}(t)-K_g(t)\ge c_{m,t}\kappa d^{-m/2}$ for large $d$.
+
+\emph{Shape and exact distance.} The shell marginal density divided by $g$
+is bounded uniformly when $a=a_0$ or $a=1+u/\sqrt d$ for $u$ in the
+fixed interval. Indeed its constant prefactor
+$\sqrt{2/(da)}\,\Gamma(d/2)/\Gamma((d-1)/2)$ is bounded by $1/\sqrt a$,
+by Jensen's inequality for the square root of a gamma variable. Its exponent
+is $da y/2+\beta\log(1-y)$ for $0\le y<1$. The inequality
+$\log(1-y)\le-y-y^2/2$ gives a uniform upper bound by maximizing the
+quadratic, since $(da-d+3)_+=O(\sqrt d)$. Consequently
+$\|q_d/g-1\|_\infty=O_m(\kappa)$. Replace the marginal $X$ by
+$(X+Z)/\sqrt2$ with independent standard Gaussian $Z$, and make the same
+isotropic operation in $d$ dimensions. All the moment equalities and admission
+remain valid. The characteristic gap at $\sqrt2 t$ equals its pre-smoothing
+gap at $t$ times $e^{-t^2/2}$. The new relative density is the Gaussian
+Ornstein--Uhlenbeck average of $q_d/g$, by reversibility. For this fixed
+smoothing the first two derivatives of such an average are bounded by the
+supremum norm of the input times fixed constants, by differentiating the
+Gaussian convolution kernel. Thus the smoothed density $f$ obeys
+$\|f/g-1\|_{C^2}=O_m(\kappa)$, is positive, analytic and Schwartz
+(the original one-dimensional marginal is a Gaussian plus compactly supported signed terms,
+and convolution with a Gaussian is entire and Schwartz here). With
+$\kappa$ sufficiently small it meets the specified curvature and envelope.
+Taking $\kappa$ in a fixed interval $[0,\kappa_0]$ yields $f=g+\kappa h_d$
+exactly, so the possible distances include $[0,c\kappa_0d^{-m/2}]$.
+For a given small $r$, choose an integer $d$ of order $r^{-2/m}$ inside this
+range and then choose $\kappa$ for exact equality. The resulting input admits
+at least $d$, as needed for the lower bound on the maximal capacity.
+
+This completes Theorem~\ref{hierarchy}. The constructed density can vary with $d$ and $r$. Sharpness concerns the largest admissible dimension across densities; the proof does not need to identify the first excluded dimension of each lower example.
+
+\newpage
+\section*{Which upper bounds need a Gaussian envelope?}
+The envelope in Theorem~\ref{hierarchy} bounds the upper tail of the radial mixing variable. To see its role, enlarge the class to all even probability densities with the specified Gaussian moments and exact TV distance $r$, dropping both envelope and curvature constraints. Write $D_m^{\rm free}(r)$ for the resulting supremum.
+
+For $m=1$, $D_1^{\rm free}(r)=\infty$ at every sufficiently small $r>0$: a nonconstant positive Gaussian variance mixture with mean variance one is admissible in all dimensions. Mixing it with $g$ gives all small exact distances at the same variance.
+For $m\ge2$, put $k=2\lfloor m/2\rfloor$. Then
+\[
+                         D_m^{\rm free}(r)\asymp_m r^{-2/k}.
+\]
+Indeed the $k$th centered radial moment is an even moment. The upper proof for Theorem~\ref{hierarchy} at order $k$ applies without the envelope. For even $m$ its original lower examples suffice.
+
+For odd $m\ge3$, modify the lower proof with $A_*$ as baseline. At both $a=1-h_0$ and $a=1+h_0$ for a fixed $0<h_0<1$, add equal masses $\rho/2$, where $\rho=\kappa d^{-k/2}$. The signed corrections to subtract are supported on the same fixed compact interval in $u=\sqrt d(a-1)$ as before. The added atoms have zero odd centered moments, including order $m$. Their even moments in $u$ through degree $k$ are bounded by constants times $\kappa$. Thus all correction coefficients are $O_m(\kappa)$, positivity of the radial law follows as before, and Gaussian moments through $2m$ are matched. In the Fourier argument subtract the Taylor polynomial of degree $m$ about $a=1$. The two-atom contribution divided by $\rho$ tends to the positive number
+\[
+  e^{-z}\left(\cosh(zh_0)-\sum_{2j\le m}(zh_0)^{2j}/(2j)!\right),\qquad z=t^2/2>0.
+\]
+The central contribution is $O_{m,t}(\kappa d^{-(m+1)/2})=o(\rho)$, giving a discrepancy of order $d^{-k/2}$ from below. Gaussian smoothing as before gives a positive analytic density and preserves this Fourier discrepancy up to a fixed positive factor. Exact-distance tuning completes the proof. These examples do not assert a common Gaussian envelope or curvature bound.
+
+For example, matching through degree six gives order $r^{-1}$ in this unrestricted class and $r^{-2/3}$ with Gaussian domination and the stipulated shape conditions. For the latter upper estimate, Gaussian domination suffices without a curvature assumption. This comparison isolates the pointwise domination hypothesis at odd $m$ without claiming a classification under curvature alone.
+
+\newpage
+\section*{How much do errors in the moments cost?}
+The upper and lower methods also give a sharp result for deterministic errors in the population moments. Use variance-one reference units, $M_j=\int x^{2j}g(x)\,dx=(2j-1)!!$, and the same fixed $m,C,\eta$ as in Theorem~\ref{hierarchy}. Let $S_m(d,\varepsilon)$ be the supremum of $\TV(f,g)$ over $d$-admissible densities in the same smoothness, envelope and curvature class, now satisfying
+\[
+  \max_{1\le j\le m}\left|\int x^{2j}f(x)\,dx/M_j-1\right|\le \varepsilon .
+\]
+Variance is one of the moments allowed this tolerance.
+
+\begin{theorem}[Sharp error bound for approximate moment matching]
+Uniformly for $d\ge d_0$ and $0\le\varepsilon\le\varepsilon_0$,
+\[
+ S_m(d,\varepsilon)\asymp_{m,C,\eta} d^{-m/2}+\varepsilon .
+\]
+The thresholds depend only on the displayed fixed parameters.
+\end{theorem}
+
+\emph{Proof.} With $A,A_*,T_d$ as on page 2, division by $\E T_d^{2j}$ gives
+\[
+ |\E A^j-\E A_*^j|\le\varepsilon\E A_*^j
+       = \varepsilon\prod_{i=0}^{j-1}(1+2i/d)=O_m(\varepsilon)
+       \qquad(1\le j\le m).
+\]
+The centered moments through order $m$ consequently differ by $O_m(\varepsilon)$ as well. For even $m$, $\E|A-1|^m$ is at most the corresponding centered absolute moment of $A_*$ plus that error. For odd $m$, the one-sided Chernoff estimate still applies because it only uses the envelope. The signed centered $m$th moment and the positive part together bound $\E|A-1|^m$ by $O_{m,C}(d^{-m/2}+\varepsilon)$. Take expectations in the signed-measure Taylor estimate on page 2. Each of the finitely many Taylor coefficients has bounded mass norm, so the difference of the two expected polynomials costs $O_m(\varepsilon)$. The two remainder bounds give the proposed upper rate.
+
+For the lower bound, the exact construction on page 3 supplies a distance at least $c_{m,C,\eta}d^{-m/2}$ for every sufficiently large $d$. A second example is the Gaussian of variance $v=1-\varepsilon/m$, admissible in all dimensions. Its normalized moments $v^j$ lie in $[1-\varepsilon,1]$ by Bernoulli's inequality. Its curvature is $1/v\ge1$ and its ratio to $g$ is at most $v^{-1/2}\le C$ for sufficiently small $\varepsilon$. Testing with $\cos(\sqrt2 x)$ gives
+\[
+ \TV(N(0,v),g)\ \ge\ \tfrac12e^{-1}(e^{\varepsilon/m}-1)
+                  \ \ge\ \frac{\varepsilon}{2em}.
+\]
+The larger of the two lower bounds is at least half their sum. \hfill$\square$
+
+The transition is at $\varepsilon\asymp d^{-m/2}$. An extension test that uses moment enclosures can apply this deterministic bound directly when their hypotheses have been certified. Interpreting sample estimates as such enclosures requires an additional statistical model. Varying $v$ continuously from $1$ to $1-\varepsilon/m$ realizes every distance $r\le\varepsilon/(2em)$ at infinite capacity. If variance is instead exact, Theorem~\ref{hierarchy} at $m=1$ forces $\TV(f,g)=O_C(d^{-1/2})$ even with fixed errors in the higher moments.
+
+\newpage
+\section*{From dimension bounds to finite tests}
+For Sections 1--3 use $G(x)=\exp(-x^2)/\sqrt\pi$ (variance $1/2$), $K(s)=\int \cos(sx)f(x)\,dx$, $F(u)=K(\sqrt u)$ and $\TV(f,G)=\tfrac12\int|f-G|$. A negative witness is a finite configuration with real coefficients and strictly negative quadratic form for the matrix $K(\|x_i-x_j\|)$. Normalize its coefficients to have $\ell^1$ norm one when measuring margins. Let $\mathcal F(C,r)$ consist of even unimodal probability densities with $f\le CG$, second moment $1/2$, fourth moment $3/4$ and $\TV(f,G)\ge r$, where $C\ge1$ and $0<r\le1$.
+
+\begin{theorem}[Explicit tests with polynomially many points]\label{star}
+There is a predetermined configuration and a finite list of predetermined real weight vectors such that every member of $\mathcal F(C,r)$ gives a negative form on that list. For fixed $C$ and $r\downarrow0$, the configuration uses $O_C(r^{-3}\sqrt{\log(1/r)})$ points. Every listed test consists of a symmetric orthogonal star, its center and one point on a perpendicular axis. It takes five nontrivial radial ordinates to evaluate a test. Section 2 supplies the full construction, a nonzero uniform margin and an error tolerance.
+\end{theorem}
+
+\begin{theorem}[Sharp order of the dimension budget]\label{dim}
+For $C=2$, even if inputs are required to be real analytic and satisfy $-(\log f)''\ge1$, the smallest dimension in which a single finite configuration can detect every eligible input is $\Theta(1/r)$ as $r\downarrow0$. The order is the same on the exact-distance class $\TV(f,G)=r$. Section 4 gives both bounds. Section 5 constructs an explicit, much larger, finite lattice at the order-optimal dimension.
+\end{theorem}
+
+The point count and dimension are separate resources. Theorem~\ref{star} offers polynomial point count. Theorem~\ref{dim} gives explicit dimension constants for the fourth-moment case of the sharp hierarchy. Whether both advantages are attainable by one polynomial-size design in order-optimal dimension is open.
+
+
+
+\textbf{Two roles of separation.} Exact moments can hide failure at a fixed radius of total variation distance when one insists on testing in the first failing dimension. The uniform tests below are free to raise the ambient dimension. Their number of radial queries, point count and ambient dimension are reported separately.
+
+\newpage
+\section*{1. What an orthogonal star measures}
+Take $m$ mutually perpendicular axes with points $\pm h e_i$, a center, and the probe $s e_{m+1}$. Put $u=s^2$, $b_j=F(jh^2)$, and write $U$ for the coefficient vector placing weight $1/(2m)$ on each arm. For center coefficient $-\beta$ let $Y=U-\beta e_0$, where $e_0$ here denotes unit mass at the center. Summing the diagonal, opposite-arm and different-axis pairs gives the following exact signed energies and pairings, whether or not the matrix is positive:
+\[
+ A_\beta= b_2+\frac{(1+b_4)/2-b_2}{m}-2\beta b_1+\beta^2,
+ \qquad B_\beta(u)=F(u+h^2)-\beta F(u).
+\]
+The energy for $Y\pm t e_{\rm probe}$ is $A_\beta\pm 2t B_\beta(u)+t^2$.
+
+\textbf{A local dimension test.} With $\beta=b_1$ and with the probe projected off the center, the residual two-by-two determinant is $A_{b_1}(1-F(u)^2)-B_{b_1}(u)^2$. Gaussian moment matching through four yields
+\[
+ \lim_{h\downarrow0}h^{-4}\det
+ =\frac{1-F(u)^2}{8m}-\big(F'(u)+F(u)/4\big)^2.          \tag{1}
+\]
+Indeed $b_2-b_1^2=o(h^4)$ and $((1+b_4)/2-b_2)/h^4\to1/8$. The other symmetry subspaces of the star have eigenvalues $1-b_4$ and $1+b_4-2b_2$, both strictly positive for small $h$. For $s>0$ and $|F(u)|<1$, a strictly negative limit gives failure for all sufficiently small steps, while a strictly positive limit gives a positive definite matrix for all sufficiently small steps. Equality requires higher-order information.
+
+Thus the differential equation of the Gaussian, $F'+F/4=0$, appears as a geometric certificate. Every non-Gaussian even density with these two moments violates the equation somewhere; a sufficiently high-dimensional star detects that fixed density. This pointwise statement uses no unimodality or Gaussian envelope. Those assumptions below give uniform sizes and margins.
+
+\textbf{Controlling the geometry.} For the uniform test fix $\beta=e^{-h^2/4}$ independently of the input. The sixth moment of $f$ is at most $15C/8$. The cosine remainder after order four gives
+\[
+ |b_j-e^{-jh^2/4}|\le j^3(C+1)h^6/384.
+\]
+For $G$, $A_\beta=(1-e^{-h^2/2})^2/(2m)\le h^4/(8m)$. The sum of the error coefficients for $j=1,2,4$ is at most $42$ in units of $(C+1)h^6/384$. Hence
+\[
+                 A_\beta/h^4\le 1/(8m)+(C+1)h^2/8.           \tag{2}
+\]
+In particular we have an upper bound on a signed form without assuming that the tested kernel is positive definite.
+
+\newpage
+\section*{2. A fixed bank of tests and a noise margin}
+Fix the following parameters in order:
+\[
+ L=\sqrt{\log(4(C+1)/r)},\quad T=16(C+1)/r,\quad
+ \epsilon=\frac{r}{2\sqrt{LT}},\quad h=\frac{\epsilon}{16\sqrt{C+1}},
+\]
+\[
+ m=\lceil256/\epsilon^2\rceil,\quad t=h^2\epsilon/8,\quad
+ s_j=j\epsilon/16\quad (1\le j\le \lceil16T/\epsilon\rceil).
+\]
+Use the same center and $2m$ arms for all the probes at radii $s_j$. Both signs of the probe coefficient are fixed in advance. A single test uses at most $2m+2$ points in $\R^{m+1}$. Entries between different probes never enter a test.
+
+\textbf{A separated density must leave the Gaussian Fourier profile.}
+If $|K(s)-K_G(s)|\le\epsilon$ on $|s|\le T$, then
+\[
+ \TV(f,G)\le(C+1)e^{-L^2}+4(C+1)/T+\epsilon\sqrt{LT/(2\pi)}<r.       \tag{3}
+\]
+For details use the probability kernel $k(x)=3\,\operatorname{sinc}(x/4)^4/(8\pi)$, $\operatorname{sinc}(x)=\sin(x)/x$ with its continuous value at zero. Its Fourier transform is supported on $[-1,1]$ by the interval convolution formula; Plancherel gives $\int\operatorname{sinc}(x)^4 dx=2\pi/3$. Splitting at $|x|=4$ gives $\int |x|k(x)dx\le12/\pi<4$. Convolve with $Tk(Tx)$. Unimodality bounds the variation of $f$ by $2C/\sqrt\pi$, so the two smoothing costs in TV total at most $4(C+1)/T$ by the translation inequality for functions of bounded variation. Outside $[-L,L]$ the original densities cost at most $(C+1)e^{-L^2}$ by the Gaussian tail bound. Inside, Cauchy--Schwarz followed by Plancherel bounds the smoothed contribution by the last term of (3).
+
+\textbf{Finding the probe.} Put $H(u)=F'(u)+F(u)/4$. Solving the inhomogeneous first-order equation gives $F(u)-e^{-u/4}=\int_0^u e^{-(u-v)/4}H(v)\,dv$. Equation (3) forces $|H|>\epsilon/4$ somewhere up to $u=T^2$. The identity
+$F'(s^2)=-\tfrac12\E[X^2\int_0^1\cos(asX)\,da]$
+bounds the radial Lipschitz constant of $H(s^2)$ by $(\E|X|^3+\E|X|)/4<1$. Some positive grid radius therefore has $|H(s_j^2)|\ge3\epsilon/16$; $H(0)=0$. The same integral formula gives $|F''|\le\E X^4/12=1/16$ by differentiating in squared radius. Thus $|B_\beta(u)/h^2-H(u)|\le h^2/16$ and $|B_\beta(s_j^2)|\ge t$ at that probe. Equation (2) gives $A_\beta\le h^4\epsilon^2/1024$. The better of the two signs yields $Q\le A_\beta-t^2$. After division by $(1+\beta+t)^2\le9$ this gives
+\[
+             Q_{\rm normalized}<-\gamma,\qquad \gamma=h^4\epsilon^2/1024.
+\]
+There are at most $1+2m+\lceil16T/\epsilon\rceil$ distinct points, proving Theorem~\ref{star}. Entrywise errors less than $\gamma/4$ allow separation at threshold $-\gamma/2$. With independent raw observations, Hoeffding's inequality and a union bound give this event with probability at least $1-\alpha$ using $n\ge(32/\gamma^2)\log(2q/\alpha)$ draws for $q\le4+2\lceil16T/\epsilon\rceil$ distinct cosines. This is a confidence guarantee under the sampling model. The constants are intentionally conservative.
+\newpage
+\section*{3. Certificates on specific inputs}
+\textbf{A star with 130 points.} For this example only use variance one. Mix, with equal probabilities, uniforms on $[-a,a]$ and $[-b,b]$, where $a^2=3-\sqrt6$, $b^2=3+\sqrt6$. Its variance and fourth moment are exactly 1 and 3. Its characteristic function is the mean of two sinc functions. Use $m=64$, $h=1/4$, $s=h\sqrt{109}$, $\beta=31/32$ and probe weight $-1/128$. Only the five nonzero frequencies $h\sqrt j$, $j=1,2,4,109,110$, are needed. Rational Taylor enclosures give a normalized quadratic form below $-4.90\times10^{-6}$ in $\R^{65}$. The same weights give a form above $2.29\times10^{-5}$ for the standard Gaussian. The symmetric moments are generated by a two-term recurrence, so no rounding of the square roots is needed. This benchmark illustrates the test outside the signed Gaussian families; the uniform mixture is not strongly log-concave.
+
+\textbf{The fixed-distance family of [1].} In the original variance-$1/2$ units, let $G_s(x)=sG(sx)$ and $P(z)=\prod_{j=0}^2(z-4^{-j})=\sum b_i z^i$. For $S\ge16$, $0\le t_0\le10^{-5}$ consider
+\[
+ G+t_0\sum_i b_iG_{2^i}-(2/P(16)+t_0)S^{-4}\sum_i b_iG_{S2^i},
+ \qquad \TV(f,G)=10^{-6}.
+\]
+Every four-dimensional test with at most $1000 S^4$ points passes, although capacity is three [1]. Two configurations detect \emph{every} member of this same family, uniformly in $S$ and the admissible choice of $t_0$.
+
+\begin{center}\begin{tabular}{lrrr}
+\toprule Configuration & Dimension & Points & Kernel ordinates incl. zero\\\midrule
+Boolean cube &35 & $2^{35}$ &36\\
+Two orthogonal shells plus center &8,000,000&8,000,001&6\\\bottomrule
+\end{tabular}\end{center}
+For the cube take $e^{-h^2/256}=19/20$. For Gaussian scale $s$ write $q_s=e^{-h^2/(4s^2)}$. The Walsh degree-two normalized form equals $((1+q_s)/2)^{33}((1-q_s)/2)^2$ by tensor multiplication. Summing the signed weights and bounding the moving terms gives a value below $-4.03\times10^{-11}$. The exact search verified 5,040 bounds before the first successful dimension on the declared grid. It establishes no minimality for 35.
+
+For the two-shell configuration, let $q=31/32$, $h^2=-256\log q$. Take 3,040,000 distinct axes at radius $h$ and 4,960,000 other axes at radius $h\sqrt{21}$. For $z=e^{-h^2/(4s^2)}$ use $P_*(z)=c_0+c_1 z+c_2z^{21}$ fixed by its zeros at $q^{64},q$ and $c_1-c_2=1$. The center has weight $c_0$; total shell weights $c_1,c_2$ are shared equally on each shell. For a Gaussian component the resulting form is $P_*(z)^2+c_1^2(1-z^2)/n_1+c_2^2(1-z^{42})/n_2$. Rational bounds give a value below $-10^{-8}$ for the family and a positive control for $G$. The form for a new profile uses only the six distances $0,h,\sqrt2h,\sqrt{21}h,\sqrt{22}h,\sqrt{42}h$. These smaller designs are tailored to the displayed family.
+\newpage
+\section*{4. How much dimension can be necessary?}
+Use variance-one units in Sections 4--5, writing $g$ for the standard normal density. Rescaling the real input (and hence rescaling all test coordinates) preserves capacity, Gram order, total variation and the relative envelope. Curvature parameter $1/2$ here corresponds to parameter 1 in Theorem~\ref{dim}.
+
+\textbf{Upper dimension bound.} A $d$-admissible density with Gaussian variance and fourth moment is the first coordinate of $RU$, with $U$ uniform on the unit sphere independent of $R$. For $A=R^2/d$, $\E A=1$, $\E(A-1)^2=2/d$. The spherical coordinate $\sqrt d U_1$ is within $2\sqrt2/(d-1)$ of $g$ in TV [2]. Replacing it by an independent standard normal inside the scale mixture costs at most that amount. Taylor expansion of the normal variance density $g_a$ about $a=1$ costs at most $5\E(A-1)^2$ in TV after the linear term cancels. Indeed the signed-measure mass norm of $g_a-g_1-(a-1)g'_1$ is at most $10(a-1)^2$: use $\|g''_a\|\le3/a^2$ for $|a-1|\le1/2$ and $2+|a-1|$ elsewhere. Thus $\TV(f,g)\le2\sqrt2/(d-1)+10/d$. Finite detection at such a dimension once the bound is below $r$ follows from compactness in [1], and constructively from Section 5 with a larger constant.
+
+\textbf{Lower dimension bound with exact Gaussian kurtosis.} For $d\ge4$ put mass $2/(d+2)$ at zero in $\R^d$, and the remaining mass uniformly on the sphere of radius $\sqrt{d+2}$. Its first coordinate $X$ has Gaussian second and fourth moments. Add independent isotropic Gaussian noise and rescale: let $Y=(X+Z)/\sqrt2$ with $Z$ standard normal. Mix the law of $Y$ with $g$, giving it weight $\lambda=1/100$. Call the resulting univariate density $f_d$. The operations all preserve spherical representability in dimension $d$, symmetry, variance and Gaussian fourth moment. Gaussian convolution of the compactly supported component gives an entire density with Gaussian tails.
+
+On the sphere component the marginal density divided by $g$ is at most $e^{5/2}<13$. Its value at zero is $\sqrt{2/(d+2)}\,\Gamma(d/2)/\Gamma((d-1)/2)\le1$ by Jensen applied to a gamma random variable; at squared relative radius $y=x^2/(d+2)<1$ the remaining factor is $(1-y)^{(d-3)/2}e^{(d+2)y/2}\le e^{5y/2}$. Smoothing sends the relative density $v$ to $\E v((x+Z)/\sqrt2)$ by Gaussian reversibility. Its second derivative is bounded by $\|v\|_\infty\E|Z^2-1|\le26$ by differentiating the smoothing kernel. The smoothed atom has relative density $\sqrt2e^{-x^2/2}$, with the same upper bounds. Thus $f_d/g\le28/25$ and $-(\log f_d)''\ge1-26\lambda/(1-\lambda)=73/99$ uniformly in $d$.
+
+\textbf{Visible discrepancy.} For $k\ge1$ the ratio $r_k=\E X^{2k}/(2k-1)!!$ equals $\prod_{j=1}^{k-1}(d+2)/(d+2j)$. For $a_k=1-r_k$, $a_1=a_2=0$, $a_3=2/(d+4)$. For $k\ge3$, the increment $a_{k+1}-a_k=r_k(2k-2)/(d+2k)$ is at most twice the preceding increment, hence $a_{k+1}\le3a_k$. The characteristic-function series at $\sqrt2$ gives an alternating gap at least $a_3/6-a_4/24\ge a_3/24$. At frequency 2 after smoothing and mixing the gap is multiplied by $\lambda e^{-1}$. Consequently $\TV(f_d,g)>1/(14400d)$. For small $r$, choose $d=\lfloor 1/(14400r)\rfloor$. Further mixing with $g$ achieves distance exactly $r$, preserving the envelope and curvature bounds by the same derivative estimate. No test in dimension $d$ detects this alternative. This proves the dimension lower bound, without asserting its precise capacity.
+\newpage
+\section*{5. An explicit configuration at order-optimal dimension}
+This alternative gives an explicit point count at $d=1+\lceil32/r\rceil$. It is much larger than the star. Let $\sqrt t=r/[8(C+1)]$, $v=1+t$. In variance-one units take the inverse Fourier density $q$ on $\R^d$ of $K(\|x\|)e^{-t\|x\|^2/2}$, normalized to total mass one. It can be signed. Its coordinate marginal is $f*g_t$. We first bound it globally:
+\[
+ |q(w)|\le2C(2\pi t)^{-d/2}\exp[-\|w\|^2/(2v)].                 \tag{4}
+\]
+Indeed the radial kernel extends as $\E\cos(X\sqrt{z\cdot z})$, entire by its even series and Gaussian domination. For $z=x+iy$ one has $|\Im\sqrt{z\cdot z}|\le\|y\|$, so the extension is bounded by $2C e^{\|y\|^2/2}$. Shift the Gaussian-damped Fourier integral to $x-iw/v$ to get (4); shifting one coordinate at a time is justified by Gaussian decay on each horizontal strip. This also justifies ordinary Fourier inversion and all radial moment calculations below.
+
+Put $A=\|w\|^2/(dv)$, $e=\int(1+A)^2 q_-(w)dw$. The signed radial law has $\int(A-1)q=0$ and $\int(A-1)^2 q=2/d$, by its coordinate moments $v,3v^2$ and spherical angular integration. For the probability $P=q_+/(1+\int q_-)$ these yield $|\E_P(A-1)|\le e$ and $\E_P(A-1)^2\le 2/d+e$. Its projection differs from $f*g_t$ in TV by at most $e$. The sphere and normal-variance estimates from Section 4, keeping the possible linear term, now imply
+\[
+ \TV(f,g)\le (C+1)\sqrt t + 2\sqrt2/(d-1)+10/d+13e/2 .
+\]
+The first term bounds the cost of smoothing $f$ and $g$ by the translation estimate of Section 2. Thus $e>r/32$. Define
+\[
+ J=34 C(2v/t)^{d/2},\quad B^2=4v\log(64J/r),\quad
+ \kappa=\frac{r}{64(2B)^d(1+B^2/(dv))^2}.
+\]
+By (4) the weighted tail beyond $B$ is at most $J e^{-B^2/(4v)}$: under $N(0,2vI)$ the mean of $(1+A)^2$ is $9+8/d$. The ball inside $B$ has volume at most $(2B)^d$. Hence $q(w)<-\kappa$ for some $\|w\|\le B$.
+
+Set $a=\kappa(2\pi t)^{d/2}$, $h_0=a/[8(1+B)\sqrt d]$, and $m_0=\lceil4d(1+B)/(ta h_0)\rceil$. Use the grid $h_0\{-m_0,\ldots,m_0\}^d$. For independent $X,Y\sim N(0,(2t)^{-1}I)$, the mean of $e^{iw\cdot(X-Y)}K(\|X-Y\|)$ equals $(2\pi t)^{d/2}q(w)<-a$. Quantize each point to the grid by clipping then rounding. Its expected displacement is at most $h_0\sqrt d/2+d/(2t m_0h_0)$, using $\E\|X\|^2=d/(2t)$ for the clipping tail. The integrand as a function of the difference is $(1+B)$-Lipschitz since $\E|X_1^{\rm input}|\le1$. Quantization changes the mean by at most $3a/8$. The new mean is a finite Gram form with complex weights (grid probabilities times phases); negativity implies a real negative form as well. This proves the explicit upper bound in Theorem~\ref{dim}. The grid is a size bound and may be computationally prohibitive.
+\newpage
+\section*{6. Evidence and prior results}\small
+\textbf{Scope.} The point-count upper bound concerns a uniform certificate for an entire separated class. The reciprocal dimension lower bound concerns a different resource: for every sufficiently small $r$ a member remains admissible up to dimension of order $1/r$. Any $n$ points embed isometrically in affine dimension at most $n-1$, so the counterexample also gives a point-count lower bound of order $1/r$. There remains a gap between this and the uniform polynomial point upper bound. The lower construction uses moments through four. Theorem~\ref{hierarchy} determines how higher exact moment orders change the sharp dimension scale for fixed $C,\eta$.
+
+\textbf{Verification.} The exact- and approximate-moment laws and both uniform detector theorems have written proofs (E4). For $m=3,4$ an independent finite construction uses uniform interval corrections in the standardized radial variable at $d=256,1024,4096,16384,65536$. All ten controls matched the required radial moments exactly; rational Fourier enclosures at orders 32 and 48 gave a strictly positive departure from the Gaussian. These verify specific examples for the sixth- and eighth-moment cases. The asymptotic theorem rests on the preceding proof. The benchmark signs and the finite checks of the dimension example are exact rational or interval certificates (E3). The fixed-TV control in the precursor uses exact arithmetic to bracket a parameter chosen by continuity; no numerical choice of that parameter is required here. The cube benchmark preserves the entire capped search, including unsuccessful bounds, alongside its controls. The 130-point test uses independent rational bounds on the cosine and Gaussian exponentials. These checks do not establish the two universal theorems by enumeration.
+
+\textbf{Closest solved problems.} Bobkov, Chistyakov and G\"otze [7, Theorem 1.1] bound weighted total variation from a fixed standard normal by a constant times $1/d+\operatorname{Var}(\sqrt A)$. Under fourth-moment matching $\operatorname{Var}(\sqrt A)\le\operatorname{Var}(A)=2/d$, so their stronger metric already gives the $m=2$ upper rate. We claim no priority for that rate. Classical spherical Gaussian approximation already produces order $1/d$ for the uniform sphere or ball [2,3]. A sphere marginal alone has fourth moment $3d/(d+2)$ at variance one; the lower family here has Gaussian kurtosis exactly, is analytic and retains a uniform strong log-concavity bound. Classical Fourier-positivity tests use Bochner matrices, and fixed-order positive definiteness on spheres has an established literature [4,5]. Gaussian characteristic-function differential identities have been used to test normality [6]. Diaconis and Freedman also approximate a finite spherical marginal by a Gaussian scale mixture; the hierarchy estimates distance to one fixed Gaussian. Extra cancellation takes place in the spherical radius after the moment constraints are imposed. The contribution proposed here is the two-sided all-order dimension law and the explicit conversion of differential departure to a negative radial Gram form with a uniform point count and tolerance, together with the sharp dimension budget on the constrained class. Priority for this combination requires specialist assessment. These are geometric certificates; the normality-testing literature addresses additional statistical questions.
+
+\textbf{Reproducibility record.} The [1] assumptions, exact $10^{-6}$ fixed-TV construction, and original order-23 witness brackets can be replayed from the companion packet. The new supplement contains the exact inputs, source, raw search results and independent positive controls. Lean verified the finite orthogonal-shell energy and optimized exclusion rule (E5). Arb certified all ten hierarchy gaps at 192 and 256 bits in workflow 115. The Gaussian controls give nonnegative forms. A negative upper bound for one listed Gram form certifies failure for the corresponding dimension. Exhausting a finite search without such a bound is inconclusive outside the uniform theorem's promises.
+
+{\small
+[1] I. Walker, \href{companion/Paper-IX-Witnesses.pdf}{The size of the first negative radial Gram matrix}, Paper IX, revised draft and referee packet (2026).\par
+[2] E. Meckes, \href{https://pi.math.cornell.edu/~esmeckes/thesis.pdf}{An infinitesimal version of Stein's method of exchangeable pairs}, Chapter 2, estimate after (2.6).\par
+[3] E. Meckes and M. Meckes, \href{https://arxiv.org/abs/math/0505618}{The central limit problem for random vectors with symmetries}, Corollary 9; P. Diaconis and D. Freedman, \href{https://www.numdam.org/item/AIHPB_1987__23_S2_397_0/}{A dozen de Finetti-style results in search of a theory} (1987).\par
+[4] B. Giraud and R. Peschanski, \href{https://arxiv.org/abs/1405.3155}{On the positivity of Fourier transforms} (2014).\par
+[5] A. Ron and X. Sun, Strictly positive definite functions on spheres in Euclidean spaces, Math. Comp. 65 (1996); L. Golinskii, M. Malamud and L. Oridoroga, \href{https://doi.org/10.1090/tran/6876}{Radial positive definite functions and Schoenberg matrices with negative eigenvalues} (2018).\par
+[6] B. Ebner and N. Henze, \href{https://doi.org/10.1007/s11749-020-00740-0}{Tests for multivariate normality: a critical review with emphasis on weighted $L^2$-statistics} (2020).\par
+[7] S. Bobkov, G. Chistyakov and F. G\"otze, \href{https://www-users.cse.umn.edu/~bobko001/papers/2017_BCG_Zapiski_Sudakov.typical.distributions.pdf}{Gaussian mixtures and normal approximation for V. N. Sudakov's typical distributions}, Theorem 1.1 (2017).
+}
+\end{document}

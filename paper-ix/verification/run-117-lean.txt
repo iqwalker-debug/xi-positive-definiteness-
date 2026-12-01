@@ -1,0 +1,10 @@
+Paper IX verification, workflow 117 (46721711994), job 142908592931, passed
+Source commit 168a8dbcd0830ab6d94e0bd0a9a97d05e31efec9
+Lean 4.35.0, Mathlib v4.35.0
+
+2026-12-01T19:05:48.8060465Z 'PaperIX.paperIX_general_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T19:05:53.7915740Z 'PaperIX.matched23_input_exact_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T19:05:56.9578522Z 'PaperIX.arbitrary_input_moments_exact_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T19:05:56.9582569Z 'PaperIX.positive_density_moments_exact_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T19:05:56.9596783Z 'PaperIX.orthogonal_shell_energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T19:05:56.9604937Z 'PaperIX.orthogonal_probe_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]

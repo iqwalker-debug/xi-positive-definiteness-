@@ -1,0 +1,142 @@
+[
+  {
+    "label": "signed Gaussian example, exact",
+    "dimension": 28,
+    "points": 56,
+    "coefficients_l1_norm_squared": "120409/102400",
+    "status": "certified negative",
+    "signs": [
+      {
+        "sign": -1,
+        "quadratic_interval": [
+          "28799/19660800",
+          "28799/19660800"
+        ],
+        "l1_normalized_interval": [
+          "28799/23118528",
+          "28799/23118528"
+        ],
+        "certified_negative_margin": "0",
+        "status": "unresolved"
+      },
+      {
+        "sign": 1,
+        "quadratic_interval": [
+          "-8833/19660800",
+          "-8833/19660800"
+        ],
+        "l1_normalized_interval": [
+          "-8833/23118528",
+          "-8833/23118528"
+        ],
+        "certified_negative_margin": "8833/23118528",
+        "status": "certified negative"
+      }
+    ]
+  },
+  {
+    "label": "Gaussian control, exact",
+    "dimension": 28,
+    "points": 56,
+    "coefficients_l1_norm_squared": "120409/102400",
+    "status": "unresolved",
+    "signs": [
+      {
+        "sign": -1,
+        "quadratic_interval": [
+          "185329/9830400",
+          "185329/9830400"
+        ],
+        "l1_normalized_interval": [
+          "185329/11559264",
+          "185329/11559264"
+        ],
+        "certified_negative_margin": "0",
+        "status": "unresolved"
+      },
+      {
+        "sign": 1,
+        "quadratic_interval": [
+          "185329/9830400",
+          "185329/9830400"
+        ],
+        "l1_normalized_interval": [
+          "185329/11559264",
+          "185329/11559264"
+        ],
+        "certified_negative_margin": "0",
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "label": "signed Gaussian example, ±1/2^20",
+    "dimension": 28,
+    "points": 56,
+    "coefficients_l1_norm_squared": "120409/102400",
+    "status": "certified negative",
+    "signs": [
+      {
+        "sign": -1,
+        "quadratic_interval": [
+          "530424703/362387865600",
+          "531221633/362387865600"
+        ],
+        "l1_normalized_interval": [
+          "530424703/426120708096",
+          "531221633/426120708096"
+        ],
+        "certified_negative_margin": "0",
+        "status": "unresolved"
+      },
+      {
+        "sign": 1,
+        "quadratic_interval": [
+          "-163208321/362387865600",
+          "-162411391/362387865600"
+        ],
+        "l1_normalized_interval": [
+          "-163208321/426120708096",
+          "-162411391/426120708096"
+        ],
+        "certified_negative_margin": "162411391/426120708096",
+        "status": "certified negative"
+      }
+    ]
+  },
+  {
+    "label": "signed Gaussian example, ±1/64",
+    "dimension": 28,
+    "points": 56,
+    "coefficients_l1_norm_squared": "120409/102400",
+    "status": "unresolved",
+    "signs": [
+      {
+        "sign": -1,
+        "quadratic_interval": [
+          "-2928529/176947200",
+          "3446911/176947200"
+        ],
+        "l1_normalized_interval": [
+          "-2928529/208066752",
+          "3446911/208066752"
+        ],
+        "certified_negative_margin": "0",
+        "status": "unresolved"
+      },
+      {
+        "sign": 1,
+        "quadratic_interval": [
+          "-3267217/176947200",
+          "3108223/176947200"
+        ],
+        "l1_normalized_interval": [
+          "-3267217/208066752",
+          "3108223/208066752"
+        ],
+        "certified_negative_margin": "0",
+        "status": "unresolved"
+      }
+    ]
+  }
+]

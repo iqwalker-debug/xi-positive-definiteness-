@@ -1,0 +1,34 @@
+{
+  "b_i": [
+    "-1/64",
+    "21/64",
+    "-21/16",
+    "1"
+  ],
+  "S_min": 16,
+  "t_max": "1/100000",
+  "exact_TV_selected_by_continuity": "1/1000000",
+  "D4_origin_ratio": "-1",
+  "first_six_moment_orders_matched": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "D3_admission_ratio_global_lower": "11865916801/12185600000",
+  "input_over_G_global_lower": "3119073567187/3119513600000",
+  "log_density_second_derivative_global_upper": "-5747113740710/3119073567187",
+  "cosine_response_of_stationary_correction": "493456314946241429503/1180591620717411303424",
+  "TV_at_t_zero_upper": "1/92897280",
+  "TV_at_t_max_lower": "278321447320755191676361/133879089789354441808281600000",
+  "D4_stationary_baseline_spectral_ratio_floor": "1223203/1280000",
+  "negative_moving_mass_times_S4_upper": "521639/725760000",
+  "Gram_order_safe_through_this_factor_times_S4": "693556101/521639",
+  "certified_minimum_failing_order": "strictly greater than 1000*S^4 in dimension 4",
+  "controls": {
+    "G_alone_D4_origin": 1,
+    "omitting_moving_block_D4_spectrum_uniformly_positive": true
+  }
+}

@@ -1,0 +1,4 @@
+Paper IX workflow 115 at 17d732a2052916f256ec054bc4492b4a28756021
+GitHub Actions run 46720494976, job 142904258100
+2026-12-01T18:59:28.6729724Z 'PaperIX.orthogonal_shell_energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T18:59:28.6731115Z 'PaperIX.orthogonal_probe_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
