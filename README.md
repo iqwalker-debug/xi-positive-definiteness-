@@ -1,5 +1,7 @@
 # xi-positive-definiteness-
 
+[Paper IX — Gaussian moment matching and the largest admissible dimension](paper-ix/README.md) · [Preprint PDF](paper-ix/Paper-IX.pdf) · [Reproducibility ZIP](paper-ix/downloads/Paper-IX-2026-12-01.zip)
+
 [November 29 findings and verification data](supplements/2026-11-29-endpoints/README.md) include the exact first obstructed correlation rank for a sextic marginal, the explicit rank-six and rank-seven matrices, and the radial endpoint proofs.
 
 ## How to cite these papers

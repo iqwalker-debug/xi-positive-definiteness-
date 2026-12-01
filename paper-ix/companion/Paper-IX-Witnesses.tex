@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{173F4B}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,pdftitle={The size of the first negative radial Gram matrix},pdfauthor={Ian Walker}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\E}{\mathbb E}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+{\small\color{ink}\sffamily GENERAL DIMENSION THEORY \quad PAPER IX \hfill Research draft, 1 December 2026}
+\medskip
+
+{\LARGE\bfseries The size of the first negative radial Gram matrix}
+
+Ian Walker \quad {\small GENESIS--AXIOM programme; AI-assisted research}
+
+\textbf{Question.} A radial kernel is admissible through dimension $D$ and fails in $D+1$. How many points does a certificate of failure require? We construct kernels for which the least number is of order $1/\TV(f,F)$, where $f$ is the one-dimensional input density and $F$ is its reference density. Any prescribed finite list of exact linear measurements of $f$ can be held fixed throughout. At a fixed positive distance from the Gaussian, the minimum order can nevertheless be unbounded in the first failing dimension. Sections 5--7 identify the distinction and the consequence of allowing higher-dimensional tests.
+
+\textbf{Definitions.} For an even probability density $f$ on $\R$ use the angular-frequency kernel $K_f(r)=\int \cos(rt)f(t)\,dt$. Admission in dimension $d$ means that $[K_f(\|x_i-x_j\|)]_{ij}$ is positive semidefinite for every finite configuration in $\R^d$. Let $m_d(f)$ be the smallest order of a matrix violating this condition, with value $\infty$ if all pass. Capacity is the largest admissible dimension, or $\infty$. Write $G_s(t)=s e^{-s^2t^2}/\sqrt\pi$. Let $F=\int G_s\,d\mu(s)$ for a probability measure supported on $[a,b]\subset(0,\infty)$, and suppose $-(\log F)''\ge\eta_0>0$. The simplest case is $F=G_1$, with $\eta_0=2$.
+
+\begin{theorem}\label{main}
+Fix an integer $D\ge3$, write $p=D+1$, and fix a finite list of $q_0$ real linear observations on the algebraic span of $F$ and the $G_s$ ($s>0$). For all sufficiently large $S$ there exists a positive even analytic Schwartz density $f_S$ with exactly the observations of $F$ and exact capacity $D$. Moreover
+\[
+ \|f_S/F-1\|_{C^{D-1}}=O(S^{-1}),\qquad
+ \TV(f_S,F)\asymp S^{-p},\qquad m_p(f_S)\asymp S^{p}.
+\]
+Here $C^k$ uses the uniform norms of derivatives through order $k$, and $\asymp$ denotes upper and lower bounds by fixed positive multiples. Every $0<\eta<\eta_0$ is eventually a lower bound on $-(\log f_S)''$. The lower bound on witness order holds in every ambient dimension. The upper bound is attained as an existence bound already in $\R^p$. Constants can depend on $D,q_0,F$, and are uniform in $S$ and the chosen observations of that fixed count.
+\end{theorem}
+
+For the explicit order-23 Gaussian-moment example, every negative matrix has at least $5.01\times10^{38}$ rows. A negative matrix of fewer than $4.07\times10^{44}$ rows exists in dimension ten. These are mathematical bounds on order. Section 4 gives the exact integers and their verification.
+
+\newpage
+\section*{1. Hiding a prescribed failure from finite linear data}
+Adjoin mass to the observations and call their number $q=q_0+1$. Put $s_i=S2^i$ for $0\le i\le q$. The $q\times(q+1)$ matrix whose $i$th column evaluates all observations on $G_{s_i}/s_i^p$ has a real null vector $v$ with $\|v\|_\infty=1$. Dependence on $S$ is allowed. For a fixed amplitude $A>0$ and a sign chosen below, set
+\[
+ c_i=A v_i/s_i^p,\qquad f_S=F+\sum_i c_i G_{s_i}.
+\]
+All equalities of linear observations are exact, including normalization. They require no continuity of the observations.
+
+With the Fourier convention above, the dimension-$d$ signed spectrum, multiplied by $\pi^{d/2}$, is
+\[
+ H_d(w)=\int t^d e^{-t^2\|w\|^2}d\mu(t)+
+                   \sum_i c_i s_i^d e^{-s_i^2\|w\|^2}.
+\]
+For these integrable continuous densities, Bochner's theorem and Fourier uniqueness give admission exactly when $H_d\ge0$ everywhere. A negative value persists on an open ball and excludes admission. For $d=D$ the baseline is bounded below by $a^D e^{-b^2\|w\|^2}$. Once $S\ge b$, the correction divided by this lower bound has absolute value at most $Aa^{-D}\sum_i s_i^{-1}=O(S^{-1})$.
+
+In dimension $p$ evaluate the correction at $\|w\|=\sqrt{l\log2}/S$, $l=1,\dots,q+1$. After division by $A$, these values are $(Vv)_l$ where $V_{li}=(2^{-4^i})^l$. This is an invertible Vandermonde matrix times an invertible diagonal. Thus $\|Vv\|_\infty\ge 1/\|V^{-1}\|_\infty$ for the induced matrix norm. Put $M_p=\int t^p d\mu(t)$ and $A=2M_p\|V^{-1}\|_\infty$. Reverse the sign of $v$ if needed. Some tested $w_*$ then satisfies $H_p(w_*)\le -M_p$. The shell may vary with $S$. This argument still works if a measurement fixes the dimension-$p$ spectrum at the origin. By restriction to subspaces the capacity is exactly $D$.
+
+\textbf{Approximation and shape.} The baseline satisfies $F(x)\ge a e^{-b^2x^2}/\sqrt\pi$. Differentiation of its scale integral gives $|F^{(j)}|/F\le C_j(1+|x|)^j$, by averaging the Gaussian derivative polynomials with positive weights. Successive differentiation of $1/F$ gives the same polynomial bound for $F|(1/F)^{(j)}|$. Leibniz's rule, $y=sx$, and $s\ge\max(2b,1)$ now give $\|(G_s/F)^{(j)}\|_\infty\le C'_j s^{j+1}$: each polynomial in $y$ is bounded after multiplication by $e^{-(1-b^2/s^2)y^2}$. For $u=f_S/F-1$ it follows that $\|u^{(j)}\|_\infty=O(S^{j-D})$ for $j<D$. Thus $1+u>0$, and $(\log(1+u))''=u''/(1+u)-(u'/(1+u))^2$ tends uniformly to zero. Compactness of the mixing interval gives an entire extension of $F$ and Schwartz decay on the real line, also inherited by $f_S$.
+
+\newpage
+\section*{2. A lower bound for every point configuration}
+On an arbitrary $m$-point configuration write $K_s$ for the matrix of $\exp(-\|x-y\|^2/(4s^2))$. For $s\ge t>0$,
+\[
+                         K_s\preceq m K_t.                     \tag{1}
+\]
+Indeed $K_t=K_s\circ B$ where $B_{ij}=\exp[-(t^{-2}-s^{-2})\|x_i-x_j\|^2/4]$ and $\circ$ is entrywise product. The entrywise square root of $B$ is a positive semidefinite unit-diagonal Gaussian matrix, hence the Gram matrix of unit vectors $u_i\in\R^m$. Then $B$ is the Hilbert--Schmidt Gram matrix of $P_i=u_i u_i^\top$. For real $z$, Cauchy--Schwarz gives
+\[
+ z^\top B z=\left\|\sum z_iP_i\right\|_F^2
+       \ge \frac{1}{m}\left|\mathrm{tr}\sum z_iP_i\right|^2
+       = \frac{1}{m}\left|\sum z_i\right|^2 .
+\]
+The Schur product theorem applied to $K_s$ and $B-\mathbf1\mathbf1^\top/m$ proves (1). This argument specializes Vyb\'iral's quantitative Schur inequality [2].
+
+Since $s_i\ge b$, integrate (1) over $t$ to obtain $K_{s_i}\preceq mK_F$. Set $B_-=\sum_{c_i<0}|c_i|$. Discarding the positive coefficients yields
+\[
+                     K_{f_S}\succeq(1-mB_-)K_F .              \tag{2}
+\]
+Every $m\le 1/B_-$ therefore passes, in every Euclidean dimension, for every placement and every coefficient vector. We have $B_-\le A\sum_i s_i^{-p}=O(S^{-p})$, proving the lower bound in Theorem~\ref{main}. In particular even the collection of \emph{all} Gram tests with a fixed upper limit on point count can pass while dimension $p$ fails.
+
+\textbf{Intrinsic size of the perturbation.} Scaling $y=Sx$ gives
+\[
+ 2\TV(f_S,F)=\frac{AS^{-p}}{\sqrt\pi}
+ \int_\R\!\left|\sum_{i=0}^{q}v_i (2^i)^{1-p} e^{-4^i y^2}\right|dy .
+\]
+The integral defines a norm on the coefficient space: the exponentials with distinct rates are linearly independent (successively take the slowest-decaying term as $y\to\infty$). On the compact sphere $\|v\|_\infty=1$ this norm has a positive minimum and finite maximum. Hence $\TV(f_S,F)\asymp S^{-p}$. The inverse-distance formulation of the witness bound is intrinsic to this family; no universal inverse-distance law for arbitrary kernels is asserted.
+
+\textbf{Adaptive data.} A deterministic procedure that stops after finitely many exact linear queries on $F$ has a fixed finite transcript there. Apply Theorem~\ref{main} to those queries. Induction on the transcript gives the same answer sequence and stopping decision on $f_S$. This holds for nonlinear processing of the answers. Access to an unrestricted nonlinear functional of the unknown input is a different model.
+
+\newpage
+\section*{3. A matching upper bound in the first failing dimension}
+We now construct a probability distribution on finite witnesses. Write $h_S(y)=H_p(y/S)$. The family $h_S$ is uniformly Lipschitz for $S\ge\max(1,b)$: its finitely many perturbation profiles are $A v_i e^{-4^i\|y\|^2}$ with bounded coefficients, and the baseline is a compact integral of Gaussians with uniformly bounded first derivatives. Section 1 gives $y_*=Sw_*$ with $h_S(y_*)\le-M_p$. Choose a constant $t>0$ large enough that $L\E\|Z\|/t<M_p/2$, where $L$ is a uniform Lipschitz bound and $Z$ has density $\pi^{-p/2}e^{-\|z\|^2}$.
+
+Draw $m$ independent $X_j\sim N(0,t^2 S^2 I_p)$ and use coefficients $c'_j=e^{i w_*\cdot X_j}/m$. Fourier inversion and the characteristic function of $X_j-X_k$ give
+\[
+ \E Q_m=\frac1m+\left(1-\frac1m\right)I_S,\qquad
+ I_S=(tS)^{-p}\E h_S(y_*+Z/t)\le-\frac{M_p}{2(tS)^p}.
+\]
+The diagonal is $K_{f_S}(0)=1$. A negative expectation implies some configuration has a negative quadratic form; at least one of the real and imaginary coefficient vectors then also gives a negative form. Choosing $m>1+2(tS)^p/M_p$ proves the matching $O(S^p)$ upper bound. Together with (2) this completes the proof. It certifies existence without materializing a matrix with astronomically many entries.
+
+\textbf{What the rate measures.} With $p=D+1$, the negative spectrum retains a fixed absolute depth while its decisive feature is concentrated at a frequency scale $1/S$. The lower bound rules out every lower-order geometric strategy simultaneously. The upper bound gives the same exponent through independent sampling in the ambient space. Both are necessary to determine the order of the first witness.
+
+\textbf{Boundary of exact-information inference.} Suppose $F=G_1$ and include moments through four. By Schoenberg's Gaussian scale-mixture representation, infinite capacity in this moment class forces a constant mixing variance [1]. An ideal oracle given a single uniformly sampled frequency $U\in[1,2]$ can test $K_f(U)=K_{G_1}(U)$ exactly: each fixed alternative constructed here has an entire transform different from the Gaussian, with a discrete real coincidence set. The random-frequency method has precedent [7]. It detects a fixed departure almost surely under the Gaussian-versus-finite promise. It does not return the integer capacity. For a test based on finitely many raw observations, the total variation bound above and the product bound $\TV(f_S^{\otimes n},F^{\otimes n})\le n\TV(f_S,F)$ instead give maximum-error minimax risk $1/2$ against this full unseparated family, as in [1].
+
+\newpage
+\section*{4. Reproducible certificates and comparison}
+\textbf{Order 23, capacity nine.} Use the signed sum of [1] with $S=8192$, $s_i=S2^{-i}$, $0\le i\le12$, $P(z)=\prod_{j=0}^{11}(1-z/4^j)=\sum b_i z^i$ and $c_i=-2S^{-10}b_i/P(2^{-10})$. Here $S$ denotes the largest perturbation scale; all scale ratios stay fixed as $S$ increases. Its dimension-ten origin ratio is $-1$. Equation (2) gives $1+\lfloor1/B_-\rfloor$ as a lower bound. For the upper bound take $w_*=0$, $T=(23/8)S$ and compute the off-diagonal expectation exactly:
+\[
+ I=(1+T^2)^{-5}+\sum_i c_i\big(1+(T/s_i)^2\big)^{-5}<0.
+\]
+Then $2+\lfloor-1/I\rfloor$ is an upper bound. The resulting interval for $m_{10}$ is
+\[
+\begin{split}
+ m_{10} &\ \ge\ 501\,271\,493\,056\,942\,068\,393\,588\,000\,506\,357\,516\,871\\
+ m_{10} &\ \le\ 406\,730\,186\,550\,368\,431\,141\,713\,371\,238\,387\,509\,476\,834\,423 .
+\end{split}
+\]
+The script \texttt{witness\_check.py} uses rational arithmetic; its JSON includes the exact mass and expectation. The control family increases $S$ through six dyadic resolutions. No negative point configuration of the reported order was enumerated.
+
+\textbf{Off-origin control.} A separate radial Gaussian-polynomial example matches moments through five, $f(0)$, $f''(0)$, and the dimension-four spectral value at zero. At radius $2^{-27}$ its dimension-four spectral ratio is below $-1$ while its dimension-three ratio exceeds $0.99987$ everywhere. The script \texttt{shell\_check.py} verifies six exact nullspace constraints and the global envelopes. Thus including an origin test can miss a strict failure.
+
+\textbf{Evidence and priority.} The sharp-order and finite-information theorems have written proofs (E4). Exact arithmetic for the displayed integers and control checks is E3. The example's underlying input moments and adjacent-dimensional cutoff were verified in Lean [1]; those earlier declarations do not verify the new order bounds. De Iaco and Posa classify admissible differences of two Gaussian kernels [3]. Golinskii, Malamud and Oridoroga study the number of negative squares attainable for a fixed kernel [4]. Agibalova and Oridoroga study finite Schoenberg configurations [5]. Ron and Sun [8] explicitly formulated positivity at a fixed matrix order for spherical configurations. Fixed-size positivity for entrywise polynomials also has a substantial literature [6]. The result requiring priority review is the matching order of the \emph{smallest} negative matrix along these analytic families, even with arbitrary finite linear observations prescribed. An external specialist audit remains open.
+
+{\small [1] I. Walker, \href{Paper-IX-Companion.pdf}{Finite Gaussian moments and exact dimension capacity}, companion draft (2026).\par
+[2] J. Vyb\'iral, \href{https://doi.org/10.1016/j.aim.2020.107140}{A variant of Schur's product theorem and its applications} (2020).\par
+[3] S. De Iaco and D. Posa, \href{https://doi.org/10.1016/j.spasta.2025.100905}{Spatial Statistics 68, 100905}, Thm. 3.1 (2025).\par
+[4] L. Golinskii, M. Malamud and L. Oridoroga, \href{https://doi.org/10.1090/tran/6876}{Radial positive definite functions and Schoenberg matrices with negative eigenvalues} (2018).\par
+[5] A. Agibalova and L. Oridoroga, \href{https://www.mathnet.ru/eng/znsl7615}{On the positive definiteness of Schoenberg matrices} (2025).\par
+[6] A. Belton, D. Guillot, A. Khare and M. Putinar, \href{https://arxiv.org/abs/1504.07674}{Matrix positivity preservers in fixed dimension. I}.\par
+[7] K. Chwialkowski, A. Ramdas, D. Sejdinovic and A. Gretton, \href{https://papers.nips.cc/paper_files/paper/2015/hash/b571ecea16a9824023ee1af16897a582-Abstract.html}{Fast two-sample testing with analytic representations of probability measures} (2015).}
+\newpage
+\section*{5. Holding Gaussian distance exactly fixed}
+Write $G=G_1$ and let $\mathcal A_p$ denote the even probability densities on $\R$ whose radial kernels are admitted in $\R^p$. Distance to this class is the infimum of total variation distance over its members.
+
+\begin{theorem}\label{fixed}
+Let $D\ge3$ be an integer, $p=D+1$, and prescribe any finite list of real linear observations as in Theorem~\ref{main}, with reference $G$. Fix $\eta<2$, $\eta>0$, and a positive tolerance for $\|f/G-1\|_{C^{D-1}}$. There is $r_0>0$ such that for each $0<r<r_0$ there are positive even analytic Schwartz densities $f_S$, for all sufficiently large $S$, satisfying the observations, the tolerance, $-(\log f_S)''\ge\eta$, and
+\[
+ \TV(f_S,G)=r,\quad \mathrm{cap}(f_S)=D,\quad
+ m_p(f_S)\asymp S^p,\quad \mathrm{dist}_{\TV}(f_S,\mathcal A_p)\asymp S^{-p}.
+\]
+In particular there is no finite upper bound on $m_p$ from the fixed observations and the exact value $r$. The constants and radius may depend on the observations and tolerances.
+\end{theorem}
+
+\textbf{Proof.} Include mass in the list of $q$ probes. Choose $q+1$ distinct fixed scales $t_i\ge1$. A nonzero null vector gives $H=\sum b_iG_{t_i}$ annihilating all probes. Distinct exponential rates ensure $H\ne0$. For every $0\le\lambda\le1$, put $B_\lambda=G+\lambda H$. Rescale $H$ so that in both $d=D,p$ the spectra of $B_\lambda$ dominate half the Gaussian spectrum, uniformly in $\lambda$. This follows from $\sum|b_i|t_i^d<1/2$ after rescaling. The derivatives of $H/G$ through $D-1$ are bounded, so further rescaling gives strict positivity, curvature and proximity with slack for all $B_\lambda$. Let $r_0=\|H\|_1/2>0$.
+
+Add the high-scale null perturbation $h_S$ of Section 1, choosing amplitude $A=2U\|V^{-1}\|_\infty$, where $U>0$ bounds the rescaled $p$-spectra of all $B_\lambda$ at the tested shells. The same shell and sign work for all $\lambda$ at a given $S$. Section 1 bounds its relative $D$-spectrum by $O(S^{-1})$ and its input relative derivatives through $D-1$ by $O(S^{-1})$. Thus $B_\lambda+h_S$ has the required shape and capacity uniformly. At $\lambda=0$ its distance from $G$ tends to zero; at $\lambda=1$ it tends to $r_0$. Continuity in $L^1$ gives an exact solution $\lambda_S$ at each fixed $0<r<r_0$.
+
+In dimension $p$, $K_{B_\lambda}\succeq K_G/2$ by spectral domination. Equation (2) with this baseline therefore guarantees $m_p\gtrsim S^p$. The Lipschitz estimate and the strictly negative shell of Section 3 remain uniform in $\lambda$. They give an off-diagonal modulated energy $I_S\le-cS^{-p}$ and $m_p\lesssim S^p$. Since $B_{\lambda_S}\in\mathcal A_p$, the class distance is at most $\|h_S\|_1/2=O(S^{-p})$. For each $g\in\mathcal A_p$ the same continuum energy is nonnegative by its positive spectral representation. Its change under replacing $f_S$ by $g$ is bounded by $\sup_r|K_{f_S}(r)-K_g(r)|\le2\TV(f_S,g)$: the modulating factors have modulus one and the sampling measures have mass one. This proves the class-distance lower bound.\hfill$\square$
+
+\newpage
+\section*{6. A fixed-distance certificate and a two-scale control}
+\textbf{Explicit case.} In Theorem~\ref{fixed} take $D=3$ and fix Gaussian moments of orders zero through five. Put $P(z)=(z-1)(z-1/4)(z-1/16)=\sum_{i=0}^3 b_i z^i$. For $S\ge16$, $0\le t\le10^{-5}$, define
+\[
+ f_{S,t}=G+t\sum_i b_i G_{2^i}
+ -\big(2/P(16)+t\big) S^{-4}\sum_i b_iG_{S2^i}.
+\]
+The three roots give the even-moment cancellations, and symmetry gives the odd ones. The dimension-four origin ratio is exactly $1+tP(16)-(2/P(16)+t)P(16)=-1$. The dimension-three spectral ratio exceeds $0.97$ globally, $f/G>0.999$, and $(\log f)''<-1.8$ by the absolute envelopes of [1].
+
+At $t=0$, the total variation distance is at most $1/92897280$. At $t=10^{-5}$ use the bounded observable $\cos(16\sqrt{\log 2}\,x)$: its response to the stationary correction before multiplication by $t$ is $\sum b_i2^{-64/4^i}>0.417$. Subtract the $L^1$ upper bound on the moving correction and divide by two. This gives a lower bound greater than $2.07\times10^{-6}$. Hence some $t=t(S)$ has distance \emph{exactly} $10^{-6}$. The stationary spectrum in dimension four dominates $1223203/1280000$ times the Gaussian. The moving negative coefficient mass is at most $(521639/725760000) S^{-4}$. By (1), every configuration of at most $1000 S^4$ points in $\R^4$ passes. This gives an unbounded minimum witness size at one specified distance and on the same exact moment fibre. The parameter $t(S)$ is selected by continuity. The script \texttt{fixed\_tv\_control.py} checks the rational endpoint inequalities uniformly for $S\ge16$.
+
+\textbf{Control without measurement constraints.} To assess the contribution of fixing the data, let $a>1$, $p=D+1$ and use $(G-a S^{-p}G_S)/(1-a S^{-p})$ for large $S$. Its dimension-$D$ spectral numerator divided by the baseline is at least $1-a/S$; its dimension-$p$ ratio at the origin is $(1-a)/(1-a S^{-p})<0$. Its distance from $G$ has order $S^{-p}$ since $\TV(G_S,G)\to1$ (use the shrinking interval $[-S^{-1/2},S^{-1/2}]$). Inequality (1) implies a witness requires order at least a constant times $S^p$. For the Section 3 sampling law with zero modulation, the pair expectation times $S^p$ tends to
+\[
+                  t^{-p}-a(1+t^2)^{-p/2}.
+\]
+This is negative for sufficiently large fixed $t$, giving the upper bound. Thus the exponent without data constraints already follows from a two-Gaussian example and known matrix inequalities. The substantive claim in Theorems 1 and 2 is the control available \emph{on each prescribed finite-information fibre}. The resulting profiles can have identical Gaussian distance and arbitrarily different distances to the admissible class.
+
+\textbf{Independent replay.} A separate implementation reconstructs the order-23 weights as the barycentric vector at the 13 inverse-squared scales, normalized at the dimension-ten origin. The moment equations have a one-dimensional nullspace by Vandermonde rank, so this verifies the weights of the Lean example independently of the generating recurrence. Both printed integer bounds, the first unmatched even moment and all four neighboring-integer signs replayed exactly. See \texttt{review\_witness.py}.
+
+\newpage
+\section*{7. What changes if the testing dimension may increase?}
+For a density with the Gaussian second and fourth moments there is a dimension upper bound for admissibility in terms of its Gaussian distance. Unlike Theorem~\ref{fixed}, it permits a test in a higher dimension. The following estimate uses standard quantitative normal approximation on the sphere [9].
+
+\begin{lemma}
+If an even probability density with variance $\sigma^2>0$ and fourth moment $3\sigma^4$ is admitted in dimension $d\ge2$, its total variation distance to $N(0,\sigma^2)$ is at most $2\sqrt2/(d-1)+10/d$.
+\end{lemma}
+\textbf{Proof.} The spherical representing law is $R U$ with $U$ uniform on the unit sphere in $\R^d$ and independent of $R$. By rotational symmetry its first coordinate has the input law. Since $\E U_1^2=1/d$ and $\E U_1^4=3/(d(d+2))$, the variable $A=R^2/(d\sigma^2)$ has mean one and variance $2/d$. In the standardized coordinate replace $\sqrt d U_1$ by a standard normal $Z$. The spherical marginal estimate of Meckes [9] costs at most $2\sqrt2/(d-1)$ in total variation, also after independent scaling by $\sqrt A$.
+
+For $a>0$ write $g_a$ for the centered normal law of variance $a$; put $g_0$ equal to unit mass at zero. In the total mass norm on signed measures, $\|g'_1\|\le1$ and $\|g''_a\|\le3/a^2$: differentiating the density gives factors $(Z^2-1)/(2a)$ and $(Z^4-6Z^2+3)/(4a^2)$ in these norms. For $|a-1|\le1/2$, Taylor's theorem gives $\|g_a-g_1-(a-1)g'_1\|\le6(a-1)^2$. Outside that interval $2+|a-1|\le10(a-1)^2$. Averaging cancels the linear term; divide by two to convert mass norm into TV. The resulting cost is at most $5\operatorname{Var}(A)=10/d$. The triangle inequality proves the estimate.\hfill$\square$
+
+\textbf{One finite configuration suffices in a sufficiently high dimension, by compactness.}
+Fix $r>0$ and $C<\infty$. Consider all even unimodal densities bounded by $C G$, with the Gaussian second and fourth moments and $\TV(f,G)\ge r$. Choose any integer $d\ge2$ with $2\sqrt2/(d-1)+10/d<r$. Helly selection on each bounded half-interval and diagonal extraction give subsequential convergence almost everywhere of monotone representatives; the integrable Gaussian bound gives $L^1$ and moment convergence. This class is therefore compact in $L^1$ (using almost-everywhere equivalence). Each member fails admission in dimension $d$ by the lemma. Each strict finite witness remains negative on an open neighborhood by continuity in $L^1$. Choose a finite subcover and take the union of its point configurations in $\R^d$: a violating principal submatrix makes the union matrix indefinite for every member of the class. This gives no explicit point count. For $r=10^{-6}$, dimension $13{,}000{,}000$ suffices for this existence statement. Theorem~\ref{fixed} concerns testing in $D+1$ and is consistent with this high-dimensional conclusion.
+
+{\small [8] A. Ron and X. Sun, \emph{Strictly positive definite functions on spheres in Euclidean spaces}, Math. Comp. 65 (1996), Definition 1.4 (positivity at fixed matrix order).\par
+[9] E. Meckes, \href{https://pi.math.cornell.edu/~esmeckes/thesis.pdf}{An infinitesimal version of Stein's method of exchangeable pairs}, Chapter 2, equation after (2.6).}
+
+\end{document}
