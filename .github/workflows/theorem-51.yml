@@ -3,6 +3,8 @@ on:
   push:
     branches: ['paper-ix/theorem-5-1-v1']
     paths: ['paper-ix/theorem-5-1/lean/**', '.github/workflows/theorem-51.yml']
+  pull_request:
+    paths: ['paper-ix/theorem-5-1/lean/**', '.github/workflows/theorem-51.yml']
   workflow_dispatch:
 permissions:
   contents: read
