@@ -1,0 +1,119 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{163D53}\definecolor{sea}{HTML}{096961}
+\hypersetup{colorlinks=true,urlcolor=sea,pdfauthor={Ian Walker},pdftitle={Prescribed dimension cutoffs in every Schwartz neighborhood of a Gaussian}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\sffamily\color{sea}GENERAL DIMENSION THEORY\quad / \quad PAPER IX}
+\rhead{\small\sffamily THEOREM 5.1}\lfoot{\small\sffamily Ian Walker \quad / \quad Preprint v1.0}\rfoot{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\R}{\mathbb R}\newcommand{\A}{\mathcal A}
+\newcommand{\head}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\begin{document}
+{\huge\bfseries\color{ink}Prescribed dimension cutoffs in every Schwartz neighborhood of a Gaussian\par}
+\medskip
+{\large Ian Walker}\hfill 3 December 2026\\
+Independent researcher \hfill Research preprint, version 1.0
+
+\textbf{Abstract.} A one-dimensional density can approach a Gaussian in every Schwartz seminorm and in uniform relative error while the radial extension of its characteristic function has a fixed, arbitrarily prescribed finite dimension cutoff. The sequence can match any fixed finite initial segment of Gaussian moments exactly. From dimension three onward it can also satisfy a uniform strong log-concavity bound. We give a construction by analytic perturbations at increasing radii and supply a Lean proof.
+
+\head{1 \quad Statement and conventions}
+Write $\gamma(t)=\pi^{-1/2}e^{-t^2}$, with variance $1/2$. For an even probability density $f$ define $\phi_f(r)=\int_{\R} f(t)\cos(rt)\,dt$. Call $d$ admissible if, for every finite choice of $x_i\in\R^d$ and $a_i\in\R$,
+\[
+                 \sum_{i,j}a_i a_j\phi_f(\|x_i-x_j\|)\geq 0.
+\]
+The largest admissible dimension is the capacity, with value $\infty$ if the set is unbounded. Restrictions to subspaces preserve admissibility. Dimension zero is automatic.
+
+\textbf{Theorem 5.1.} Fix integers $D\geq1$, $K\geq0$ and $0<\eta<2$. Put $M=\max(K,2)$. There exists a sequence of strictly positive, even, real-analytic Schwartz probability densities $f_n$ on $\R$ such that for every $n$
+\begin{itemize}\setlength\itemsep{2pt}
+\item[$\bullet$] $d$ is admissible exactly when $d\leq D$,
+\item[$\bullet$] $\int_{\R}t^k f_n(t)\,dt=\int_{\R}t^k\gamma(t)\,dt$ for $0\leq k\leq M$,
+\item[$\bullet$] if $D\geq3$, then $(\log f_n)''(t)\leq-\eta$ for every $t$.
+\end{itemize}
+For this same sequence, as $n\to\infty$,
+\[
+ \left\|f_n/\gamma-1\right\|_\infty\to0,\qquad
+ \sup_{t\in\R}|t|^j|f_n^{(k)}(t)-\gamma^{(k)}(t)|\to0
+ \quad(j,k\in\mathbb N_0).
+\]
+The orders $j,k$ are fixed before taking the limit. No common convergence rate over all orders is asserted. The theorem concerns Euclidean positive definiteness only.
+\newpage
+\head{2 \quad From a marginal to the dimension test}
+\textbf{Proof.} For $g(x)=f(\sqrt{x})$ on $x\geq0$, write $L=-\partial_x$ and
+\[
+ \A h(x)=\frac1{\sqrt{\pi}}\int_0^\infty h(x+u)\frac{du}{\sqrt u},
+ \qquad T_{2m}=L^m,\qquad T_{2m+1}=\A L^{m+1}.
+\]
+Here the index $q$ of $T_q$ counts the extra coordinates in dimension $q+1$. For an even Schwartz function the profile is smooth up to zero by even Taylor expansion and its derivatives decay rapidly at infinity. All operations here apply in particular to the analytic profiles below.
+
+The signed spectral density in dimension $q+1$ is
+\[
+                 p_{q+1}(w)=\pi^{-q/2}(T_qg)(\|w\|^2).
+\]
+Integrating out one coordinate applies $\sqrt\pi\,\A$ to the profile. By Fubini and $\int_0^v [u(v-u)]^{-1/2}\,du=\pi$, we have $\A^2h(x)=\int_x^\infty h(v)\,dv$. Rapid decay gives absolute integrability and $\A^2Lh=h$. Thus $\A^qT_qg=g$. Rotational invariance gives the Fourier transform $\phi_f(\|\cdot\|)$ in every direction. A nonnegative density implies admissibility by integrating a squared modulus. Conversely, Bochner's theorem and uniqueness of the Fourier transform of finite measures force this signed measure to be positive under admissibility. Continuity then gives pointwise nonnegativity. The formal proof also supplies a direct necessity argument.
+
+\head{3 \quad Moving profiles and exact moment repair}
+Set $w=n^{-12}$ for $n\geq1$ and choose
+\[
+ H(z)=\begin{cases}\log(1+e^{-2z})&D=3,4,\\ e^{-z^2}&D=1,2\text{ or }D\geq5.\end{cases}
+ \qquad F_n(t)=c\,e^{-n^2}w^{D/2}H((t^2-n^2)/w).
+\]
+The nonzero constant $c$ is chosen on the next page. Starting from $F_n$, apply consecutively $C_0,\ldots,C_M$, where
+\[
+ C_k F(t)=F(t)-2^{k+1}F(2t),\qquad
+ \int t^j C_k F(t)\,dt=(1-2^{k-j})\int t^j F(t)\,dt .
+\]
+Each step kills moment $k$ and preserves earlier zeros. The correction $G_n=\sum_{\ell=0}^{M+1}b_\ell F_n(2^\ell t)$ has $b_0=1$ and fixed coefficients. Hence $f_n=\gamma+G_n$ has exactly the required moments, including total mass.
+
+For fixed $n$ the terms are even, analytic and Schwartz. For fixed $j,k$, the weighted derivatives of $F_n$ have supremum at most $e^{-n^2}$ times a polynomial in $n$. Indeed the chain rule produces powers of $t,n,w^{-1}$. For $t^2\leq n^2$ the softplus grows at most linearly in its argument and its positive-order derivatives are bounded. For $t^2\geq n^2$ substitute $t^2=n^2+wz$ and use exponential decay for $z\geq0$. Finite dilation preserves these limits.
+\newpage
+\head{4 \quad Admission in $D$ and failure in $D+1$}
+Write $R_q=T_qH$ on the real line, with the same right-sided integral. Only $q=D-1,D$ are needed. For the Gaussian profile, each integer derivative is a polynomial times a Gaussian. Its Abel transform is bounded on the line by splitting the integral at $u=1$ and using the supremum and $L^1$ norms. On $z\geq0$ the responses are $O(e^{-z})$. Also $R_D$ cannot vanish on the entire positive half-line. For odd $D$ apply $\A$ again to obtain a signed Gaussian derivative, and for even $D$ use that derivative directly.
+
+For the softplus, put $p(z)=(1+e^{2z})^{-1}$ and $s=p(1-p)$. Then
+\[
+                  R_2=2p,\qquad R_3=4\A s,\qquad R_4=4s .
+\]
+These are bounded, decay at least as fast as $e^{-z}$ on the right and are positive at zero. Choose $z_0\geq0$ with $R_D(z_0)\ne0$, taking zero in the softplus cases, and set
+\[
+                       c=-\frac{2}{\sqrt\pi\,R_D(z_0)} .
+\]
+In particular $c<0$ for $D=3,4$. Translation, dilation and $\A e^{-x}=e^{-x}$ give the exact transformed profile for $f_n$ at $x\geq0$:
+\[
+ \frac{e^{-x}}{\sqrt\pi}
+ + c\,e^{-n^2}w^{(D-q)/2}
+ \sum_{\ell=0}^{M+1} b_\ell 2^{\ell q}
+ R_q\left(\frac{4^\ell x-n^2}{w}\right).
+\]
+For $q=D-1$ divide the correction by $e^{-x}$. Each response times $e^{x-n^2}$ is uniformly bounded. If $4^\ell x\leq n^2$, use boundedness. Otherwise use $x-n^2\leq 4^\ell x-n^2$ and right decay with $w\leq1$. The finite sum therefore costs $O(\sqrt w)$ uniformly, giving strict positivity for large $n$.
+
+For $q=D$, evaluate at $x_n=n^2+wz_0$. After division by $e^{-n^2}$ the baseline tends to $1/\sqrt\pi$. The undilated contribution equals $-2/\sqrt\pi$. Every $\ell\geq1$ term tends to zero since its argument goes to positive infinity. The limit is strictly negative. The dimension test and subspace restriction now give the exact cutoff.
+
+\head{5 \quad Relative convergence}
+The same envelope argument with $q=0$ bounds the Gaussian relative error by $O(w^{D/2})$ for the Gaussian seed. For softplus, on the left put $y=n^2-4^\ell t^2\geq0$. The extra factor is bounded by $e^{-y}(\log 2+2y/w)=O(w^{-1})$. Hence the error is $O(w^{D/2-1})$ in these two cases, which also tends to zero. In particular $f_n\geq\gamma/2$ eventually.
+\newpage
+\head{6 \quad Uniform curvature and completion}
+Let $u_n=G_n/\gamma$. For $D\geq3$ it suffices to prove $\sup_t u_n''(t)\leq o(1)$, since
+\[
+ (\log f_n)''=-2+\frac{u_n''}{1+u_n}
+                       -\frac{(u_n')^2}{(1+u_n)^2}.
+\]
+For a dilation $a=4^\ell$, write $z=(at^2-n^2)/w$. Apart from the constant $\sqrt\pi\,c b_\ell$, the second derivative of its relative contribution is
+\[
+ w^{D/2}e^{t^2-n^2}
+ \left[(2+4t^2)H(z)+\frac{2a+8at^2}{w}H'(z)
+                     +\frac{4a^2t^2}{w^2}H''(z)\right].
+\]
+For $D\geq5$ the preceding Gaussian envelope, with $t^2\leq n^2+w\max(z,0)$, bounds the absolute value by $O((1+n^2)w^{D/2-2})=o(1)$. For $D=3,4$ the first two terms are $O((1+n^2)w^{D/2-1})=o(1)$ by the softplus bounds. In the last term the undilated coefficient is negative and $H''=4s\geq0$, so that term can be discarded in an upper bound. For $a\geq4$, use
+\[
+ e^{t^2-n^2}=e^{-(1-1/a)n^2}e^{wz/a}.
+\]
+Exponential decay of $s$ on both sides gives an exponentially small bound times a polynomial in $n$. This proves the required upper bound. Since $\eta<2$, the curvature inequality holds eventually. Discarding a finite prefix and reindexing proves all assertions simultaneously. \hfill$\square$
+
+\head{7 \quad Verification and scope}
+The complete declaration is \code{PaperIX.Theorem51.theorem\_5\_1} in \code{lean/PaperIX.lean}. The proof splits into \code{generic\_case} and \code{exceptional\_case}. The Lean source uses analytic profiles directly. This account follows that construction and supersedes the earlier compact-support proof outline for this release. Run \code{bash lean/verify.sh} with Git and elan. The axiom report lists only \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+
+Adjacent dimension separation is classical. The issue here is simultaneous approximation, moment identities and shape control. Priority for this combination remains open. The result does not settle the separate fixed-distance rates in the companion paper. This is AI-assisted work and has not undergone journal peer review.
+
+{\small\textbf{References.} I. J. Schoenberg, Metric spaces and positive definite functions, \emph{Trans. Amer. Math. Soc.} 44 (1938), 522--536. \quad L. Golinskii, M. Malamud and L. Oridoroga, \href{https://www.ams.org/tran/2018-370-01/S0002-9947-2017-06876-8/}{Radial positive definite functions and Schoenberg matrices with negative eigenvalues}, \emph{Trans. Amer. Math. Soc.} 370 (2018).}
+\end{document}

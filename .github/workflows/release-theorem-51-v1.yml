@@ -1,0 +1,35 @@
+name: Publish verified Paper IX Theorem 5.1 v1.0
+on:
+  pull_request:
+    types: [synchronize]
+    branches: ['paper-ix/audit-fixes-2026-12-01']
+    paths: ['.github/workflows/release-theorem-51-v1.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'iqwalker-debug/xi-positive-definiteness-' && github.event.pull_request.number == 18 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'paper-ix/theorem-5-1-v1' && github.event.before == 'c13ed18f6effd5ed08a4218c0f3e2ce74921404a'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c13ed18f6effd5ed08a4218c0f3e2ce74921404a
+          persist-credentials: false
+      - name: Verify fixed assets and publish exactly one preprint version
+        working-directory: paper-ix/theorem-5-1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "c13ed18f6effd5ed08a4218c0f3e2ce74921404a"
+          sha256sum -c SHA256SUMS
+          echo "cb8417803a05150609095871f6bbbed9dcb7a83f08345bf0d9775b7109765b52  Walker-Theorem-5-1-v1.0.zip" | sha256sum -c -
+          echo "4fcb808c0a3f94b6918545f315b82db81eafef18a5b8b778a0f7355244ecda5e  Theorem-5-1.pdf" | sha256sum -c -
+          test "$(git hash-object lean/PaperIX.lean)" = "c5624baf8c521b4484c0f0a878e64c9ecc59b7cb"
+          gh release create paper-ix-theorem-5.1-v1.0 Theorem-5-1.pdf Walker-Theorem-5-1-v1.0.zip \
+            --target c13ed18f6effd5ed08a4218c0f3e2ce74921404a --latest=false \
+            --title "Paper IX, Theorem 5.1 v1.0 — Prescribed dimension cutoffs in every Schwartz neighborhood of a Gaussian" \
+            --notes "Ian Walker · AI-assisted research preprint. Includes the written proof, Lean 4.35.0 source, exact axiom report and reproduction instructions. [Public Lean replay](https://github.com/iqwalker-debug/xi-positive-definiteness-/actions/runs/47264665516). Independent review and priority remain open."
+          gh release view paper-ix-theorem-5.1-v1.0 --json url,tagName,targetCommitish,assets,isDraft --jq '{url,tagName,targetCommitish,isDraft,files:[.assets[].name]}'
