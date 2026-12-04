@@ -1,0 +1,35 @@
+Public replay, GitHub Actions run 47264665516, job 144812251658
+Excerpt with timestamps stripped. Source commit 00f333acdfc8d8b92846fb3ed068084cead115dd
+
+'PaperIX.Theorem51.theorem_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PaperIX.Theorem51.Theorem_5_1 : Prop :=
+∀ (D K : ℕ), 0 < D → ∀ (η : ℝ), 0 < η → η < 2 → Statement D K η
+def PaperIX.Theorem51.Statement : ℕ → ℕ → ℝ → Prop :=
+fun D K η =>
+  ∃ F,
+    (∀ (n : ℕ), regular D K η (F n) ∧ cutoff D ⇑↑(F n)) ∧
+      (∀ (ε : ℝ), 0 < ε → ∀ᶠ (n : ℕ) in atTop, close (⇑↑(F n)) ε) ∧
+        ∀ (j k : ℕ) (ε : ℝ), 0 < ε → ∀ᶠ (n : ℕ) in atTop, ∀ (t : ℝ), jet (⇑↑(F n)) j k t < ε
+def PaperIX.Theorem51.regular : ℕ → ℕ → ℝ → EvenSchwartzProfile → Prop :=
+fun D K η f =>
+  Integrable (⇑↑f) volume ∧
+    ∫ (t : ℝ), ↑f t = 1 ∧
+      (∀ (t : ℝ), 0 < ↑f t) ∧ (∀ (t : ℝ), AnalyticAt ℝ (fun x => ↑f x) t) ∧ matchesMoments K ⇑↑f ∧ shape D η ⇑↑f
+def PaperIX.Theorem51.cutoff : ℕ → (ℝ → ℝ) → Prop :=
+fun D f => ∀ (j : ℕ), dimensionAdmissible (fun r => ∫ (t : ℝ), f t * Real.cos (r * t)) j ↔ j ≤ D
+def PaperIX.Theorem51.shape : ℕ → ℝ → (ℝ → ℝ) → Prop :=
+fun D η f => 3 ≤ D → ∀ (t : ℝ), deriv (deriv fun x => Real.log (f x)) t ≤ -η
+def PaperIX.Theorem51.close : (ℝ → ℝ) → ℝ → Prop :=
+fun f ε => ∀ (t : ℝ), |f t - gaussian t| < ε * gaussian t
+def PaperIX.Theorem51.jet : (ℝ → ℝ) → ℕ → ℕ → ℝ → ℝ :=
+fun f j k t => |t| ^ j * |iteratedDeriv k f t - iteratedDeriv k gaussian t|
+def PaperIX.Theorem51.matchesMoments : ℕ → (ℝ → ℝ) → Prop :=
+fun K f => ∀ k ≤ max K 2, ∫ (t : ℝ), t ^ k * f t = 1 / √Real.pi * ∫ (t : ℝ), t ^ k * Real.exp (-t ^ 2)
+def PaperIX.dimensionAdmissible : (ℝ → ℝ) → ℕ → Prop :=
+fun K d => realPositiveKernel fun x y => K (euclideanDistance d x y)
+def PaperIX.realPositiveKernel.{u_1} : {X : Type u_1} → (X → X → ℝ) → Prop :=
+fun {X} K => ∀ (n : ℕ) (p : Fin n → X) (a : Fin n → ℝ), 0 ≤ ∑ i, ∑ j, a i * a j * K (p i) (p j)
+def PaperIX.euclideanDistance : (d : ℕ) → (Fin d → ℝ) → (Fin d → ℝ) → ℝ :=
+fun d x y => √(∑ i, (x i - y i) ^ 2)
+def PaperIX.EvenSchwartzProfile : Type :=
+{ f // ∀ (y : ℝ), f (-y) = f y }
