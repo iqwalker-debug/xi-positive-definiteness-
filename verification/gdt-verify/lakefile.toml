@@ -1,0 +1,29 @@
+name = "GDTVerify"
+defaultTargets = ["GDTVerify"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "GDTVerify"
+
+[[lean_lib]]
+name = "XiReplay"
+srcDir = "xi"
+roots = ["PaperIX", "Consequences"]
+
+[[lean_lib]]
+name = "XiPaperI"
+srcDir = "xi-paper-i"
+roots = ["AxiomDraft", "D10Rows", "D9Coverage", "D9DirectSigns", "D9Fourier", "D9Mellin", "PositiveWalk", "ThetaCosine", "ThetaJets", "ThetaSeries", "XiCutoff", "XiProfile", "XiStrict", "XiHeatConsequences"]
+
+[[lean_lib]]
+name = "XiPaperII"
+srcDir = "xi-paper-ii"
+roots = ["EndpointHeat", "EndpointLogic", "EndpointPolynomial", "EndpointSigns", "EndpointTail"]
+
+[[lean_lib]]
+name = "XiVerify"
+roots = ["XiVerify.PaperIII", "XiVerify.Sextic", "XiVerify.Quartic", "XiVerify.PaperII"]

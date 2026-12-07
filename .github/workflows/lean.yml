@@ -1,0 +1,74 @@
+# Lean CI for the Theorem 5.1 proof, using leanprover/lean-action.
+# DRAFT, added 7 Dec 2026. Work Reviewer review first; merging needs Ian's exact-SHA yes.
+#
+# What it checks (Lake package: ci/lean-action, which builds
+# paper-ix/theorem-5-1/lean/PaperIX.lean in place, so no hashed file changes):
+#   1. build      - `lake build` of PaperIX and the AxiomAudit library.
+#   2. axioms     - AxiomAudit.lean prints `#print axioms` for theorem_5_1 and fails
+#                   the build if ANY declaration in PaperIX depends on an axiom other than
+#                   propext, Classical.choice, Quot.sound (sorryAx, Lean.ofReduceBool,
+#                   or a custom `axiom` all fail). A grep step double-checks the log.
+#   3. kernel     - `leanchecker: true`: lean-action's kernel replay of the compiled
+#                   environment. lean4checker (the external repo) is archived; on Lean
+#                   >= v4.28.0-rc1 lean-action uses the `leanchecker` binary bundled with
+#                   Lean (we are on v4.35.0). The `lean4checker` input is a deprecated alias.
+name: Lean (lean-action)
+
+on:
+  push:
+    branches: ['ci/lean-action-2026-12-07']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Build, axiom audit and kernel recheck
+        id: lean-action
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        env:
+          LEAN_NUM_THREADS: "2" # leanchecker on a Mathlib project can exhaust runner memory
+        with:
+          lake-package-directory: ci/lean-action
+          auto-config: false
+          build: true
+          use-mathlib-cache: true
+          leanchecker: true
+          leanchecker-args: "PaperIX AxiomAudit"
+
+      - name: Double-check the axiom report in a clean log
+        working-directory: ci/lean-action
+        run: |
+          lake env lean AxiomAudit.lean 2>&1 | tee axioms.log
+          if grep -E 'sorryAx|declaration uses .sorry|ofReduceBool|axiom audit FAILED' axioms.log; then
+            echo "::error::non-standard axiom or sorry found"; exit 1
+          fi
+          grep -F "'PaperIX.Theorem51.theorem_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]" axioms.log
+          grep -E 'axiom audit OK: [0-9]+ declarations in PaperIX' axioms.log
+
+  gdt-verify:
+    name: GDT and XiVerify
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Build GDTVerify and XiVerify with the Mathlib cache
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        env:
+          LEAN_NUM_THREADS: "2"
+        with:
+          lake-package-directory: verification/gdt-verify
+          auto-config: false
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: true
+          build-args: "GDTVerify XiVerify"

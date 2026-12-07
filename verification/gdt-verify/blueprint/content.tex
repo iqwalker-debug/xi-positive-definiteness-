@@ -1,0 +1,254 @@
+% General Dimension Theory blueprint (leanblueprint format). Written 7 Dec 2026, Chief of Staff.
+% \uses edges: map.md section 2 ("Uses"/"Enables" columns; (inference) items follow map.md).
+% \lean / \leanok: report.md tags in ../report.md.
+%   VERIFIED              -> \lean{..} + \leanok on statement AND proof
+%   VERIFIED-SPECIAL-CASE -> \lean{..} + \leanok on statement only (a named analytic step is a hypothesis)
+%   PARTIAL               -> \lean{..} on statement, no \leanok (some lemmas proved)
+%   BLOCKED / none        -> no \lean
+% Statements are short paraphrases; the papers are the source of truth.
+
+\chapter{General Dimension Theory}
+
+\section{Foundations}
+
+\begin{definition}[Capacity $D(f)$]\label{def:capacity}
+$D(f)$ is the largest $d$ for which the even law $f$ is a coordinate marginal of a rotation-invariant law on $\mathbb{R}^d$ (value $\infty$ allowed). Admissible in $d$ means $r\mapsto\int f(t)\cos(rt)\,dt$ is positive definite on $\mathbb{R}^d$.
+\end{definition}
+
+\section{Paper IX: prescribed cutoffs near a Gaussian}
+
+\begin{theorem}[IX-3.1, Laguerre construction]\label{thm:ix31}
+\uses{def:capacity}
+For every $D\ge1$ and $K$ there is an even, strictly positive, real-analytic Schwartz density with $D(f)=D$ and the first $K$ Gaussian moments.
+\end{theorem}
+
+\begin{theorem}[IX-4.1]\label{thm:ix41}
+\uses{thm:ix31}
+Same with $D\ge3$ and $(\log f)''\le-\eta$, approaching $\gamma$ in uniform Gaussian-relative $C^{D-1}$ norm.
+\end{theorem}
+
+\begin{theorem}[IX-5.1, prescribed dimension cutoffs]\label{thm:ix51}
+\uses{def:capacity, thm:ix41}
+\lean{PaperIX.Theorem51.theorem_5_1}\leanok
+Fix $D\ge1$, $K\ge0$, $0<\eta<2$, $M=\max(K,2)$. There are strictly positive even analytic Schwartz densities $f_n$, admissible in $d$ exactly when $d\le D$, with Gaussian moments $0..M$, $(\log f_n)''\le-\eta$ if $D\ge3$, $f_n/\gamma\to1$ uniformly and every weighted Schwartz seminorm of $f_n-\gamma\to0$.
+\end{theorem}
+\begin{proof}\leanok
+Abel operator, moved Gaussian/softplus seed, moment repair $C_kF(t)=F(t)-2^{k+1}F(2t)$; witness value in $D+1$ tends to $-1/\sqrt\pi$. Lean: \texttt{xi/PaperIX.lean:6051}, public CI and local replay, standard axioms only.
+\end{proof}
+
+\begin{corollary}[IX-C8.1, no local promotion]\label{cor:ix81}
+\uses{thm:ix51}
+\lean{PaperIX.Theorem51.no_promotion, PaperIX.Theorem51.combined}\leanok
+For $D\ge3$, in any Schwartz neighbourhood of $\gamma$ with $K$ moments, curvature $\eta$ and relative error below $\varepsilon$, admission in $D$ does not imply admission in $D+1$.
+\end{corollary}
+\begin{proof}\leanok
+\uses{thm:ix51}
+Direct from 5.1. \texttt{xi/Consequences.lean:14, :185}.
+\end{proof}
+
+\begin{corollary}[IX-C8.2, many negative directions]\label{cor:ix82}
+\uses{thm:ix51}
+\lean{PaperIX.Theorem51.unbounded_index}\leanok
+For each $f_n$ and any $N$, some configuration in $D+1$ has a Gram form with an $N$-dimensional negative-definite block (equivalently, by Courant--Fischer, at least $N$ negative eigenvalues).
+\end{corollary}
+\begin{proof}\leanok
+\uses{thm:ix51}
+\texttt{xi/Consequences.lean:165}; the eigenvalue reading via Courant--Fischer is outside the Lean statement.
+\end{proof}
+
+\begin{theorem}[IX-6.1, relative stability]\label{thm:ix61}
+\uses{def:capacity}
+\lean{GDT.Six.weight_integral_pi, GDT.Six.weight_integral, GDT.Six.leibniz_bound}
+If the relative derivatives up to order $2m$ are below $1/C_m$, $C_m=\sum_j\binom mj j!/(2j)!$, then $D2m$ and $D(2m+1)$ are admitted with strictly positive spectra.
+\end{theorem}
+\begin{proof}
+PARTIAL: the weight integral $j!/(2j)!$ and the Leibniz bound are proved; the $U^{(j)}$ representation, half-order integral step and spectral positivity are not.
+\end{proof}
+
+\begin{theorem}[IX-6.2, sharp order $k^*$]\label{thm:ix62}
+\uses{thm:ix61, thm:ix41}
+\lean{GDT.Six.doubling_sum_le_four, GDT.Six.kstar_even}
+$k^*(D)=D$ ($D$ even) or $D+1$ ($D$ odd): relative $C^{k^*}$ closeness forces admission in $D+1$; conversely cutoff $D$ survives along relative $C^{k^*-1}$ convergence.
+\end{theorem}
+\begin{proof}
+PARTIAL: doubling sum $\le4$ and $k^*$ bookkeeping proved; multiscale construction and spectral perturbation not.
+\end{proof}
+
+\section{No margin: what 5.1 implies about information}
+
+\begin{theorem}[NG-II, minimax error $1-1/M$]\label{thm:ng2}
+\uses{thm:ix51}
+\lean{GDT.Minimax.minimax_identical}\leanok
+Finite fixed information cannot separate $M$ admissible labels: exact randomized minimax error is $1-1/M$.
+\end{theorem}
+\begin{proof}
+VERIFIED-SPECIAL-CASE: exact once the $M$ laws are identical; that they are (5.1-type construction) is a hypothesis.
+\end{proof}
+
+\begin{theorem}[NG-Rv6, success $\le 1/J$]\label{thm:ngrv6}
+\uses{thm:ix51}
+\lean{GDT.Minimax.exists_success_le, GDT.Minimax.limit_success_le, GDT.Minimax.uniform_success}\leanok
+Exact randomized adaptive readings: best worst-case success for $J\ge3$ finite cutoffs is $1/J$.
+\end{theorem}
+\begin{proof}
+VERIFIED-SPECIAL-CASE: transcript laws within $\varepsilon$ give success $\le1/J+\varepsilon$; the approaching-laws construction is a hypothesis.
+\end{proof}
+
+\begin{theorem}[NG-Noisy, $1/2$ and $1/(K+1)$]\label{thm:ngnoisy}
+\uses{thm:ix51, thm:ngrv6}
+\lean{GDT.Minimax.exists_success_le}\leanok
+With Gaussian noise on every reading, best worst-case success is $1/2$, and $1/(K+1)$ for $K$ finite labels plus $\infty$.
+\end{theorem}
+\begin{proof}
+VERIFIED-SPECIAL-CASE with $M=K+1$; noise $\Rightarrow$ approaching laws (KL chain rule, Pinsker) not formalized. The ``probability one'' random-frequency claim is not attempted.
+\end{proof}
+
+\begin{lemma}[NG-Conn, margins of a 5.1 sequence vanish]\label{lem:margin}
+\uses{thm:ix51}
+\lean{GDT.Margin.margin_le_L1, GDT.Margin.kf_diff_le}\leanok
+$|Q_f(\mu)-Q_\gamma(\mu)|\le\|f-\gamma\|_1$ for normalized forms.
+\end{lemma}
+\begin{proof}\leanok
+\texttt{GDTVerify/Margin.lean:54, :26}.
+\end{proof}
+
+\section{Margin side: what restores recovery}
+
+\begin{lemma}[Supplied-witness test]\label{lem:witness}
+\uses{def:capacity}
+\lean{GDT.WitnessTest.type_one, GDT.WitnessTest.type_two, GDT.WitnessTest.sample_size}\leanok
+With a supplied witness of margin $\delta$, both errors are $\le\exp(-N\delta^2/8)$, so $N\ge8\delta^{-2}\log(1/\alpha)$ samples suffice.
+\end{lemma}
+\begin{proof}\leanok
+Hoeffding (Mathlib). \texttt{GDTVerify/WitnessTest.lean:68, :46, :94}.
+\end{proof}
+
+\begin{theorem}[Th-A, adjacent capacities]\label{thm:A}
+\uses{lem:witness}
+Supplied witness: $N\asymp\delta^{-2}\log(1/\alpha)$; searching: $N\asymp\delta^{-2}\{\log(1/\delta)+\log(1/\alpha)\}$. Own lower family, not 5.1.
+\end{theorem}
+\begin{proof}
+\uses{lem:witness}
+Upper bound via the witness lemma. Lower bounds and search rate BLOCKED (Le Cam / chi-square for $J$-point mixtures, Bretagnolle--Huber not usable in Mathlib).
+\end{proof}
+
+\begin{theorem}[Th-B, Fourier-tail envelope]\label{thm:B}
+\uses{thm:A}
+Under $|k_f(r)|\le B e^{-a|r|^\beta}$, $0<\beta<1$: $N_{\rm search}\asymp\delta^{-2}\log\log(1/\delta)+\log(1/\alpha)$.
+\end{theorem}
+\begin{proof}
+BLOCKED (lower bound needs the same missing tools as Th-A).
+\end{proof}
+
+\begin{theorem}[Th-C, radial-mixture LP]\label{thm:C}
+\uses{def:capacity, lem:anchor}
+A one-dimensional LP decides $D(f)\ge d$ versus $d-1$; size independent of $d$; polynomial bit cost.
+\end{theorem}
+\begin{proof}
+BLOCKED: Mathlib has no bit-complexity model for LP.
+\end{proof}
+
+\begin{lemma}[$K\ge4$ anchor]\label{lem:anchor}
+\uses{def:capacity}
+\lean{GDT.Margin.scale_constant}\leanok
+If $EV^2=s$ and $EV^4=s^2$ then $V^2=s$ a.s.; so the infinite-capacity law with 4 Gaussian moments is the Gaussian.
+\end{lemma}
+\begin{proof}
+VERIFIED-SPECIAL-CASE: Schoenberg's scale-mixture representation is a hypothesis.
+\end{proof}
+
+\begin{lemma}[Binary search count]\label{lem:bisect}
+\lean{GDT.BinarySearch.identify_capped, GDT.BinarySearch.bisect_spec}\leanok
+$\lceil\log_2 M\rceil$ correct nested decisions identify $\min(D,M)$.
+\end{lemma}
+\begin{proof}\leanok
+\texttt{GDTVerify/BinarySearch.lean:64, :32}.
+\end{proof}
+
+\begin{corollary}[Cor-D, capped label]\label{cor:D}
+\uses{thm:C, lem:bisect, lem:witness}
+\lean{GDT.BinarySearch.identify_capped}\leanok
+Identify $\min(D,M)$ at order $\delta^{-2}[\log(1/\delta)+\log(1/\alpha)]$ with $\lceil\log_2M\rceil$ LP decisions.
+\end{corollary}
+\begin{proof}
+Decision count VERIFIED; the single concentration event making all decisions correct is not formalized.
+\end{proof}
+
+\begin{lemma}[Beta recursion and sphere step]\label{lem:beta}
+\lean{GDT.Horizon.beta_recursion, GDT.Horizon.xm_lt, GDT.Horizon.tv_bound, GDT.Horizon.q_mono_two, GDT.Horizon.overlap_tv, GDT.Horizon.sphere_step_tv}\leanok
+$(I_{m+2}/I_m)^2=(m+2)^3/(m(m+3)^2)=1+x_m$, $x_m<3/m^2$, and overlap gives TV $\le x_m$.
+\end{lemma}
+\begin{proof}
+PARTIAL overall: algebra proved; the Beta integral $\int q_m=I_m$ and radius mixing are hypotheses.
+\end{proof}
+
+\begin{theorem}[EJS horizon $D<3+\sqrt{3/\delta}$]\label{thm:hor-ejs}
+\uses{lem:beta, def:capacity}
+\lean{GDT.Horizon.ejs_horizon}
+Every finite label with margin $\delta$ satisfies $D<3+\sqrt{3/\delta}$.
+\end{theorem}
+\begin{proof}
+\uses{lem:beta}
+PARTIAL: from $\delta\le x_{D-3}<3/(D-3)^2$; the sphere/Beta integrals are hypotheses.
+\end{proof}
+
+\begin{lemma}[Integer stopping rule]\label{lem:stop}
+\uses{thm:hor-ejs}
+\lean{GDT.Horizon.ejs_stopping_rule}\leanok
+$M=3+z\ge3+\sqrt{3/\delta}$ with $M<4+\sqrt{6/\delta}$, so $M=O(\delta^{-1/2})$.
+\end{lemma}
+\begin{proof}\leanok
+\texttt{GDTVerify/Horizon.lean:308}.
+\end{proof}
+
+\begin{theorem}[Manuscript horizon $D\le4+8/\delta$]\label{thm:hor-ms}
+\uses{def:capacity}
+\lean{GDT.Horizon.manuscript_horizon, GDT.Horizon.manuscript_cap}\leanok
+$D\le4+8/\delta$, cap $M_\delta=\lfloor4+8/\delta\rfloor+1$.
+\end{theorem}
+\begin{proof}
+VERIFIED-SPECIAL-CASE: Diaconis--Freedman (TV $\le8/(D-4)$) is a hypothesis.
+\end{proof}
+
+\begin{lemma}[Elementary horizon $18/\delta$]\label{lem:hor18}
+\uses{def:capacity}
+\lean{GDT.Margin.tv_eighteen, GDT.Margin.horizon_eighteen}\leanok
+$2(e^{9/(2d)}-1)\le18/d$ for $d\ge9$, hence $d\le18/\delta$.
+\end{lemma}
+\begin{proof}
+VERIFIED-SPECIAL-CASE: the $9/(2d)$ density-ratio bound is a hypothesis.
+\end{proof}
+
+\begin{lemma}[The two horizons agree]\label{lem:sharper}
+\uses{thm:hor-ejs, thm:hor-ms}
+\lean{GDT.Horizon.ejs_sharper}\leanok
+$3+\sqrt{3/\delta}<4+8/\delta$ for every $\delta>0$.
+\end{lemma}
+\begin{proof}\leanok
+\texttt{GDTVerify/Horizon.lean:379}.
+\end{proof}
+
+\begin{theorem}[Th-E, whole label including $\infty$]\label{thm:E}
+\uses{cor:D, thm:hor-ejs, lem:stop}
+\lean{GDT.Chain.recover_finite, GDT.Chain.recover_infinite}\leanok
+With known $\delta$ and no user bound, recover $D\in\{1,2,\dots,\infty\}$ at the Cor-D order with $O(\log(1/\delta))$ LP decisions.
+\end{theorem}
+\begin{proof}
+VERIFIED-SPECIAL-CASE: on the concentration event, with the comparator hypothesis, returns $D$ (or the cap for $\infty$) in $\le\lceil\log_2M\rceil$ steps.
+\end{proof}
+
+\begin{corollary}[Cor-F, correlation-matrix reading]\label{cor:F}
+\uses{thm:E}
+The largest $d$ such that every rank-$\le d$ correlation matrix is realizable with marginal $f$ equals $D(f)$.
+\end{corollary}
+\begin{proof}
+BLOCKED (not attempted; needs sphere constructions).
+\end{proof}
+
+\begin{proposition}[Pr-5 / TwoShell-1, sharpness of $\delta^{-1/2}$]\label{prop:sharp}
+\uses{thm:hor-ejs}
+Laws with capacity exactly $d$ and margin of order $d^{-2}$ exist (3 moments, EJS; through degree 5, TwoShell).
+\end{proposition}
+\begin{proof}
+BLOCKED (not attempted).
+\end{proof}
