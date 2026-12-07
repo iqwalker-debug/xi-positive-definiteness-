@@ -1,0 +1,20 @@
+# CI-only Lake package for leanprover/lean-action.
+# It builds the published Theorem 5.1 proof in place (srcDir points at it), so the
+# hashed files under paper-ix/theorem-5-1/lean/ (see SHA256SUMS) stay untouched.
+name = "paperixci"
+version = "0.1.0"
+defaultTargets = ["PaperIX", "AxiomAudit"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "PaperIX"
+srcDir = "../../paper-ix/theorem-5-1/lean"
+roots = ["PaperIX"]
+
+[[lean_lib]]
+name = "AxiomAudit"
+roots = ["AxiomAudit"]
