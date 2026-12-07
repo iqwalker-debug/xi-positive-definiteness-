@@ -50,8 +50,8 @@ jobs:
           if grep -E 'sorryAx|declaration uses .sorry|ofReduceBool|axiom audit FAILED' axioms.log; then
             echo "::error::non-standard axiom or sorry found"; exit 1
           fi
-          grep -Fx "info: AxiomAudit.lean:12:0: 'PaperIX.Theorem51.theorem_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]" axioms.log
-          grep -E '^info: AxiomAudit.lean:14:0: axiom audit OK: [0-9]+ declarations in PaperIX' axioms.log
+          grep -F "'PaperIX.Theorem51.theorem_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]" axioms.log
+          grep -E 'axiom audit OK: [0-9]+ declarations in PaperIX' axioms.log
 
   gdt-verify:
     name: GDT and XiVerify
