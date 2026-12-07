@@ -100,7 +100,7 @@ theorem sample_size (N δ α : ℝ) (hδ : 0 < δ) (hα : 0 < α)
     linarith
   rw [one_div, Real.log_inv] at h1
   calc exp (-(N * δ ^ 2) / 8) ≤ exp (Real.log α) := by
-      e N, (Y exp_le_exp.mpr; linarith
+        apply exp_le_exp.mpr; linarith
     _ = α := exp_log hα
 
 end GDT.WitnessTest

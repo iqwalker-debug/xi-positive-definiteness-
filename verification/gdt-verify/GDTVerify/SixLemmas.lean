@@ -45,7 +45,7 @@ theorem weight_integral (j : ℕ) :
 theorem reindex (j : ℕ) :
     ∏ i ∈ Icc 1 j, (2 * (j - i) + 1) = ∏ i ∈ range j, (2 * i + 1) := by
   rw [← prod_range_reflect (fun i => 2 * i + 1) j]
-  N, (Y prod_nbij (fun i => i - 1)
+  apply prod_nbij (fun i => i - 1)
   · intro i hi; simp at hi ⊢; omega
   · intro a ha b hb hab; simp at ha hb; simp at hab; omega
   · intro i hi; simp at hi ⊢; exact ⟨i + 1, by omega, by omega⟩
@@ -69,7 +69,7 @@ theorem weight_integral_pi (j : ℕ) :
   congr 1
   rw [Fin.prod_univ_eq_prod_range (fun i => 1 / ((2 * (j - (i + 1)) : ℕ) + 1 : ℝ)) j]
   rw [← prod_range_reflect (fun i => 1 / (2 * (i:ℝ) + 1)) j]
-  N, (Y prod_congr rfl
+  apply prod_congr rfl
   intro i hi
   simp at hi
   congr 1
@@ -92,7 +92,7 @@ lemma step (a : ℝ) (ha : 0 < a) : min a (1 / a) + g (2 * a) ≤ g a := by
       have key : a + 1 / a ≤ 4 - 2 * a := by
         rw [← sub_nonneg]
         have e : 4 - 2 * a - (a + 1 / a) = (1 - a) * (3 * a - 1) / a := by field_simp; ring
-        rw [e]; N, (Y div_nonneg _ ha.le
+        rw [e]; apply div_nonneg _ ha.le
         apply mul_nonneg <;> linarith
       linarith
   · rw [if_neg h1, if_neg (by linarith)]
