@@ -23,3 +23,7 @@ roots = ["AxiomDraft", "D10Rows", "D9Coverage", "D9DirectSigns", "D9Fourier", "D
 name = "XiPaperII"
 srcDir = "xi-paper-ii"
 roots = ["EndpointHeat", "EndpointLogic", "EndpointPolynomial", "EndpointSigns", "EndpointTail"]
+
+[[lean_lib]]
+name = "XiVerify"
+roots = ["XiVerify.PaperIII", "XiVerify.Sextic", "XiVerify.Quartic", "XiVerify.PaperII"]

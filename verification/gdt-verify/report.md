@@ -9,6 +9,7 @@ status: "DONE for this pass, 6 Dec 2026, about 11:15 PM to 11:35 PM CT. Nothing 
 Ian's order (typed 11:15 PM CT, 6 Dec 2026): "Now lean verify unverified things yourself". Source map: [../map.md](../map.md). Folder contract: [CONTEXT.md](CONTEXT.md).
 
 ## Toolchain and baseline
+Paths `xi/`, `xi-paper-i/`, and `xi-paper-ii/` (local replay of repo branches; not included in this PR).
 - Lean `leanprover/lean4:v4.35.0` (elan), Mathlib `v4.35.0` at commit `56a005855ea17e0b0958f73ec801ae140b0a1679`, the same revision as the repo's CI run 47264665516. Mathlib came from `lake exe cache get` (9031 files); nothing in Mathlib was built from source.
 - **Baseline PASSED.** `xi/PaperIX.lean` (sha256 `4eb9d6cb…`, byte-identical to the fetched branch `paper-ix/theorem-5-1-v1` copy, 6074 lines) rebuilt locally in 34 s: `'PaperIX.Theorem51.theorem_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]`. This confirms the CI result independently.
 - Whole package rebuilt (`lake build GDTVerify XiReplay`, log `axioms-audit.log`): 253 `#print axioms` reports (52 new, 201 from PaperIX and Consequences), every one only `propext, Classical.choice, Quot.sound`. Grep finds no `sorry`, `admit` or `axiom` in the new files. The only "admit" hits in `xi/PaperIX.lean` are the identifier `hadmit`.
@@ -52,9 +53,62 @@ None of the transcribed statements failed. Small sharpenings came out of the pro
 - Inconsistency 7 (two horizons) is now formally consistent (`ejs_sharper`).
 
 ## Reproduce
-`cd lean-verify && lake exe cache get && lake build GDTVerify XiReplay`, using elan with the pinned toolchain. Axiom reports print during the build (`GDTVerify/Axioms.lean` lists all 52).
+`cd verification/gdt-verify && lake exe cache get && lake build GDTVerify` (XiReplay is a local replay and is not included in this PR), using elan with the pinned toolchain. Axiom reports print during the build (`GDTVerify/Axioms.lean` lists all 52).
 
 ## Dated note, 7 Dec 2026, about 12 AM CT: blueprint and CI draft
 On Ian's typed "Do it all that you recommend" (11:48 PM CT, 6 Dec; ledger DL-2026-12-06-035).
-- **Blueprint:** [blueprint/](blueprint/CONTEXT.md) holds a leanblueprint `content.tex` with 29 nodes and 31 `\uses` edges from map.md section 2; `\lean`/`\leanok` follow the tags above. Graph: [blueprint/dep-graph.png](blueprint/dep-graph.png), rendered by leanblueprint 0.0.20 (plasTeX), laid out with graphviz.
-- **CI:** [ci-draft/](ci-draft/CONTEXT.md) holds a lean-action workflow (build, an axiom audit over all 509 PaperIX declarations, `leanchecker` kernel replay), tested on this box: all pass. Not pushed: this box has no GitHub write path. No tags above changed.
+- **Blueprint:** `verification/gdt-verify/blueprint/content.tex` is a leanblueprint file with 29 nodes and 31 `\uses` edges from map.md section 2; `\lean`/`\leanok` follow the tags above. Graph source: `verification/gdt-verify/blueprint/dep-graph.dot` (rendered locally with leanblueprint 0.0.20 and graphviz; the png is not in this PR).
+- **CI:** `.github/workflows/lean.yml` in this PR is a lean-action workflow (build, an axiom audit over all 509 PaperIX declarations, `leanchecker` kernel replay), tested on this box: all pass. Not pushed: this box has no GitHub write path. No tags above changed.
+
+## Xi papers (dated section, 7 Dec 2026, about 12:10 AM CT)
+Source: the files Ian attached at 11:52 PM CT, 6 Dec (no text; the standing order "Now lean verify unverified things yourself" applies). Repo checked read-only: github.com/iqwalker-debug/xi-positive-definiteness- (main and the branches listed below). Nothing was written to GitHub.
+
+### Zip check
+- `sha256sum -c SHA256SUMS` inside the zip: all 9 files OK.
+- The zip's `lean/PaperIX.lean` has sha256 `4eb9d6cb…` and git blob `c5624baf8c521b4484c0f0a878e64c9ecc59b7cb`. It is byte-identical to [xi/PaperIX.lean](xi/PaperIX.lean), the copy verified above (row 0). The zip pins the same toolchain (v4.35.0) and Mathlib (v4.35.0).
+- The four "Exact PD Dimension" PDFs are byte-identical copies of one file (sha256 `455a3543…`).
+
+### Repo Lean, rebuilt locally
+`xi-paper-i/` and `xi-paper-ii/` (local replay of repo branches; not included in this PR).
+- Repo **main** has only 5 of the 13 Paper I Lean files (XiCutoff, XiStrict, XiProfile, ThetaSeries, ThetaJets). They import modules that are not on main, so main alone does not build.
+- The branches paper-i/referee-revision-nov27, paper-ii/referee-revision-nov27, paper-iii-v2 and verification/xi-heat-consequences contain all 13 Paper I files and the 5 Paper II files (paper-ii/lean). Every blob SHA matches the local copies in [xi-paper-i/](xi-paper-i) and [xi-paper-ii/](xi-paper-ii) (git hash-object). xi-heat-consequences adds `XiHeatConsequences.lean` (blob 66492257…), copied byte-identical.
+- `lake build XiVerify XiPaperI XiPaperII` exit 0, log [xiverify-build.log](xiverify-build.log): 151 axiom reports, all within {propext, Classical.choice, Quot.sound}, plus 4 "does not depend on any axioms"; no sorry.
+- The branch paper/heat-dimension-endpoints has `AnalyticBridges.lean` and `FourierGram.lean`, which `import HeatChecks`. **HeatChecks is not in the repo on any branch fetched**, and code search finds nothing. Its Lean 4.28 log exists only as a local scratch file, not in this PR. Those two files cannot build here.
+- Paper III: the repo (paper-iii-v2) has Python/C++ certificates and a `paper-iii-certificates.yml` workflow. It has no Lean.
+
+### Tags
+VERIFIED-IN-REPO = Lean in the repo (on a branch) and rebuilt here byte-identical. VERIFIED-LOCAL = new Lean written on this box (XiVerify/). PARTIAL / VERIFIED-SPECIAL-CASE / NOT FOUND as named. "std 3" = propext, Classical.choice, Quot.sound.
+
+| # | Paper, result | Tag | Lean declaration | file:line | Notes |
+|---|---|---|---|---|---|
+| X1 | Paper I Th 1: K_d strictly PD for d ≤ 9 | VERIFIED-IN-REPO (branches) + rebuilt | `GenesisTidalMellin.strict_d9` | xi-paper-i/XiStrict.lean:127 | Unconditional, std 3. The profile is `(completedXi(1/2+it)/completedXi(1/2)).re` (AxiomDraft.lean:1137) |
+| X2 | Paper I Th 1: fails at d = 10, Gram form < −0.01259636712 | PARTIAL | `strict_cutoff_of_arb`, `exact_cutoff_of_arb`, `xi_not_radialPSD_d10_of_row_bounds` | XiStrict.lean:143, XiCutoff.lean:139, D10Rows.lean:106 | Lean proves the logic. The Arb row enclosures enter as `List.Forall₂` hypotheses (external Python/Arb). leancert might discharge them; not tried |
+| X3 | Paper I numeric lemmas (π, e^{2/5}, Σ9^k/k! > 8000, P8 signs) | VERIFIED-IN-REPO + rebuilt | D9DirectSigns, D9Coverage | xi-paper-i/ | Already in the repo Lean |
+| X4 | Heat consequences (odd endpoint cutoff, midpoint gap, finite ceiling) | VERIFIED-IN-REPO (branch verification/xi-heat-consequences) + rebuilt | `XiHeat.odd_endpoint_cutoff`, `midpoint_gap`, `finite_ceiling` and 6 more | xi-paper-i/XiHeatConsequences.lean:36, :134, :148 | std 3. Not on main |
+| X5 | Paper II Lemma 2 (downward closure), P′_m = −P_{m−1} | VERIFIED-IN-REPO (branches) + rebuilt | `heatDown`, `derivativeEndpoint` | xi-paper-ii/EndpointHeat, EndpointPolynomial | std 3 |
+| X6 | Paper II Th 4 and Th 5 (brackets, A_{2m+1} = (−∞, λ_m], m ≤ 13) | PARTIAL | `bracketRoot`, `threeRegions`, `exactEndpoint`, `allBracketSigns`, `tailFactorTwo` | xi-paper-ii/ | Region logic and the sign checks on supplied coefficient boxes are proved. The theta-series enclosures are external (Python/Arb) |
+| X7 | Paper II Th 3: λ1 = 9.36345246475; D5 b(0) = 5.91121963944 | NOT FOUND (in Lean) | none | none | The numbers come from Python/Arb scripts on the paper-iii-v2 branch (paper-ii/certify_*.py), not replayed here |
+| X8 | Paper II referee item 3: D19 rounds to −10.97357707941 | VERIFIED-LOCAL (arithmetic only) | `XiVerify.PaperII.d19_rounding` | XiVerify/PaperII.lean:12 | The referee's 20-digit root rounds to …941, not …942. The root itself is not re-derived |
+| X9 | Paper III hand class p ≡ 19 (mod 24): H(4/5) < −1/4 | VERIFIED-LOCAL | `XiVerify.PaperIII.hand_class_19_mod_24` | XiVerify/PaperIII.lean:53 | For any coefficients with \|χ n\| ≤ 1 and χ1 = 1, χ2 = χ3 = −1, χ4 = 1. The tail bound Σ_{n≥5} n(z⁵)ⁿ differs from the paper's ratio series, but the conclusion is the paper's |
+| X10 | Paper III: the paper's own rational bound and ratio step | VERIFIED-LOCAL | `hand_class_paper_expression`, `ratio_step` | XiVerify/PaperIII.lean:132, :137 | The rational expression is ≈ −0.2882 < −1/4; (1+1/n)z^{2n+1} ≤ (6/5)z^{11} for n ≥ 5 |
+| X11 | Paper III §3: for 0 < z ≤ 1/2, A_m(z) ≥ z − Σ_{n≥2} n z^{n²} > 0 | VERIFIED-LOCAL | `small_z_positive` | XiVerify/PaperIII.lean:93 | Proved for the full series H with any \|χ\| ≤ 1, χ1 = 1, using a geometric bound instead of 2z⁴/(1−(3/2)z⁵) |
+| X12 | Paper III Th 1 count arithmetic (2^18 masks, majority 131073, 65927/131072 ≈ 50.2983%, 50.8556%, 132606+709 = 133315, 132606−1461+709 = 131854) | VERIFIED-LOCAL | `count_arithmetic` | XiVerify/PaperIII.lean:148 | The counts are consistent with each other. **The mask counts 131854, 129903 and 133315 themselves are NOT re-derived** (a 262144-mask search; `native_decide` is not allowed) |
+| X13 | Paper III Prop 2 grid numerics: π(45) = 14, 45·46 = 2070, 1/(−log(1999/2000)) < 2000, exponent 35, density 1/16384 | VERIFIED-LOCAL | `prop2_grid_numerics` | XiVerify/PaperIII.lean:158 | The general Prop 2 argument is not formalized |
+| X14 | Paper III examples H2339(999/1000), H20219(1437/1438) | NOT FOUND in Lean; numerical replay [R] | none | [xi-replay/paper3_examples.py](xi-replay/paper3_examples.py) | An independent 80-digit replay of the stated certificate rule (smooth n exact, other n ≤ 300 as +n z^{n²}, tail b z^{N²}/2) gives values below each printed bound by about 1e-18, and both are negative (−0.8757, −2.3701). This is not interval arithmetic |
+| X15 | Quartic: Rodrigues (−1)^m g^{(m)} = H_m(x − λ/2) g, g = e^{−x²+λx}, every m | VERIFIED-LOCAL | `XiVerify.Quartic.rodrigues` | XiVerify/Quartic.lean:34 | Physicists' H_m via H_{m+1} = 2X H_m − H_m′ |
+| X16 | Quartic: E3 = 0, E5 = −√2, E7 = −√6 | VERIFIED-SPECIAL-CASE | `E3`, `E5`, `E7` | XiVerify/Quartic.lean:78, :85, :103 | The odd-dimension criterion (density ∝ (−1)^m g^{(m)} ≥ 0 on x ≥ 0) is the input `OddOk`. The general m (largest Hermite zero) and E_d/√d → −2 are not formalized. Ian's Lean 4.28 `quartic_gram_iff` is not in the repo |
+| X17 | Sextic Freud Th 4: a = 24^{-1/3}, E5(τ) = −√(−2τ) (τ ≤ −3a), −τ²/3 − 9a² (τ ≥ −3a); contact at x = max(0, τ/3 + a); E5(0) = −9a² | VERIFIED-SPECIAL-CASE | `XiVerify.Sextic.theorem4_endpoint`, `theorem4_contact`, `tau_zero` (general form `endpoint_iff_general`) | XiVerify/Sextic.lean:96, :101, :114, :31 | The exact iff, given the d = 3 and d = 5 sign conditions as the criterion `D5ok`. "Unique" contact is not formalized |
+| X18 | 588a Th 1 (finite endpoints E_d decrease strictly to −∞), Paper III Th 1 part 2 (four points certify ≤ 129903) | NOT FOUND / BLOCKED | none | none | Needs Fourier uniqueness, Bernstein, and a mask search. Over the 40-minute budget |
+
+### Paper II referee report (25 Nov) against the 27 Nov draft
+1. Theorem 4 certificate (P′_m < 0 over the whole bracket): **fixed** (Th 4 proof and §5). The direct Arb check of the integer Cauchy radius is **not explicitly mentioned** in the draft text (unclear).
+2. Theorem 5 quantifier (only the derivative bound is uniform in λ): **fixed**.
+3. D19 = −10.97357707941: **fixed** in Table 1; the rounding is confirmed in Lean (X8).
+4. Literature: Csordas Open Problem 4.14 wording, Csordas–Varga pp. 175–198, and the Claude/ChatGPT disclosure: **fixed**.
+- Open, as the referee noted and the draft agrees: downward closure in even dimensions, the even endpoints, and Conjecture 6 (m ≥ 14).
+
+### False statements
+None found. Every statement checked held as written. Two proofs use a different but valid tail bound (X9, X11).
+
+### Reproduce
+`cd verification/gdt-verify && lake exe cache get && lake build XiVerify` (XiPaperI and XiPaperII are local replays and are not included in this PR). The axiom reports are in the build output.
